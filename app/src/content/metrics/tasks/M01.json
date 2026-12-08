@@ -1,0 +1,27 @@
+{
+  "id": "M01",
+  "level": "A",
+  "title": "AOV оплаченных заказов за ноябрь",
+  "source_company": "kaspi",
+  "dataset": "marketplace",
+  "tables": [
+    "orders",
+    "order_items"
+  ],
+  "cards": [
+    "aov"
+  ],
+  "description": "Финансы просят средний чек за ноябрь 2025 года.\n\n- Заказы: `orders.status = 'paid'`, `order_ts` — с 1 по 30 ноября 2025 включительно.\n- Сумма заказа = Σ `qty × price` по его позициям в `order_items`.\n- **AOV** = суммарная выручка этих заказов / их число.\n\nОтвет — в тенге.",
+  "answers": [
+    {
+      "key": "aov",
+      "label": "AOV, ноябрь 2025",
+      "unit": "₸"
+    }
+  ],
+  "hints": [
+    "Выручку заказа считай по `order_items` (`qty * price`). После JOIN заказ повторяется столько раз, сколько в нём позиций, поэтому заказы считай через `COUNT(DISTINCT order_id)`.",
+    "Период удобно задавать полуинтервалом: `order_ts >= '2025-11-01' AND order_ts < '2025-12-01'` — так в выборку целиком попадёт последний день месяца."
+  ],
+  "solution_enc": "A/aMUmPKnzcRMJlHoJiPzrFyGMUnWy3c+u8gWeT/M80HjXPUiEO+eEsCGmNGGscTNfOp0ixy7EUEGxVIr+M0JKUesfUiAVCDWdsl2Sly3SsGMImubaF93+s5DhsDwtFpYa9R/LdciX8gFCbiNgUgTjbZZg+XEnf3bf1QSOmyRteEGOAy67KHTLKsCKzuWuuL6QdlHW3EHrRZzRZCNzxnpcWTSB8D0bK0qbJVp5/7uzcXD6syZhBIfygESUMYgLXRluyNmUxak0xeOGDAXHl2JoR7969tGnYFam22HXU0rT6MYp3mPb+4Wfio9DEk8mFmcFmiNknxIbPexjK9"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "B08",
+  "level": "B",
+  "title": "Рассрочка и red по городам",
+  "source_company": "kaspi",
+  "dataset": "marketplace",
+  "tags": [
+    "conditional-agg",
+    "join"
+  ],
+  "tables": [
+    "orders",
+    "users"
+  ],
+  "description": "Для каждого города покупателя посчитай число оплаченных заказов и доли способов оплаты `installment` и `red` в процентах (2 знака).\n\nСортировка: по доле рассрочки по убыванию.",
+  "expected_columns": [
+    "city",
+    "paid_orders",
+    "installment_pct",
+    "red_pct"
+  ],
+  "ordered": true,
+  "hints": [
+    "Долю удобно считать как среднее индикатора: `AVG(CASE WHEN payment_type = 'installment' THEN 1 ELSE 0 END)`.",
+    "Или через `COUNT(*) FILTER (WHERE ...)` делённый на `COUNT(*)`.",
+    "Не забудь `100.0 *` и фильтр `status = 'paid'`."
+  ],
+  "expected_result_hash": "427253cc0e32d3f09ddc8bf4ba7db125f351cb67c8cfcc712da27bd8faeb0797",
+  "solution_enc": "X28L3TO09Pb5IFNmHjnqLimLmzgdnue8qsWXgwjFLVUt+kRoBBAbnnzOFab0dmUp8UlISOOmS7FfJcaJA5bHhITbBnBm3UXabEI7KT4/hs19GO9Rn0PUMFNT2a/m3cRgIVj3cGMNCfm+6rXIyCjAUtrycW6Glm3khSxLgtxcHNeQ8rLeNVHkMiD9eSWUyxRaZPRqmVomaiqIIuImvaczTh4+gsxS351Ve58hiqu7+J69bMGfEmhkXvYe1kHpMrgIHBJ2GrDljg1bilDy5ibUpFUu55oe9qMgdA8zQksBGU1S/5ACb+qoXhZo6qMADqop+TNmeMbeGnNmi8p+e1bmo4W0R81ocWjWj+R6FD/eTfK2KEC+0lETpGKdgZUqXtGEV9OzKWsyd7JV2meFtoeKHjGBjssg3xNNHN0ei1jK3JS2AkevXmi4Ix4DtV6SxVkjQyoYUnSUF0Zx131zK44HRjEq4qvNPsFl9U16UvkhPM5w3zeKwQ=="
+}

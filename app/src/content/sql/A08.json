@@ -1,0 +1,29 @@
+{
+  "id": "A08",
+  "level": "A",
+  "title": "Продления по планам подписки",
+  "source_company": "zimran",
+  "dataset": "subscriptions",
+  "tags": [
+    "where",
+    "group-by",
+    "subscriptions"
+  ],
+  "tables": [
+    "subscriptions"
+  ],
+  "description": "Возьми оплаченные подписки без рефанда — со статусом `active` или `cancelled`.\n\nДля каждого плана (`plan`) посчитай число таких подписок и среднее число продлений (`renewals_count`), округлённое до 2 знаков.",
+  "expected_columns": [
+    "plan",
+    "subs_cnt",
+    "avg_renewals"
+  ],
+  "ordered": false,
+  "hints": [
+    "Фильтр по списку значений удобно писать через `IN`.",
+    "`WHERE status IN ('active', 'cancelled')`.",
+    "`GROUP BY plan` и `ROUND(AVG(renewals_count), 2)`."
+  ],
+  "expected_result_hash": "860a252f323b14c6c9e101c15fd57ddf9e78b36dabde5cd64bb29d4a6f3dfe6f",
+  "solution_enc": "jHRq0+FTJIpy5xHSTLsLTQ+tqbV38SXQWUe2Fu0otIrEukvObBpAf/gOwKmdZk3hEW0mNLcU08q6/q5J1Ktc120ZuVlvhAEusH3gW0Yxs3TPDnkh4C261SLclNmAtF9ynCy5bBz0hGp/FzZijHoK1yQssDCqgq5jh+rO7sUak0mYN10PukmFzrHf6f/+ZwnVutD2DClnzoDa"
+}

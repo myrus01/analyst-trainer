@@ -1,0 +1,59 @@
+{
+  "id": "P41",
+  "kind": "numeric",
+  "topic": "testing",
+  "level": "A",
+  "title": "Ложные и пропущенные эффекты за год",
+  "source_company": "general",
+  "tags": [
+    "ошибка I рода",
+    "ошибка II рода",
+    "FDR"
+  ],
+  "params": [
+    {
+      "name": "N",
+      "values": [
+        50,
+        100,
+        200
+      ]
+    },
+    {
+      "name": "share",
+      "min": 0.1,
+      "max": 0.4,
+      "step": 0.05
+    },
+    {
+      "name": "alpha",
+      "values": [
+        0.05,
+        0.1
+      ]
+    },
+    {
+      "name": "power",
+      "min": 0.6,
+      "max": 0.9,
+      "step": 0.1
+    }
+  ],
+  "question": "За год команда провела {{N}} A/B-тестов; в {{share|%0}} из них эффект на самом деле есть. α = {{alpha}}, мощность — {{power|%0}}. Сколько в среднем будет ложноположительных и ложноотрицательных результатов?",
+  "hint": "Ложноположительные возникают только там, где эффекта нет (с вероятностью α), ложноотрицательные — где он есть (с вероятностью 1 − мощность).",
+  "answers": [
+    {
+      "key": "fp",
+      "label": "Ложноположительных",
+      "kind": "number",
+      "tol": 0.05
+    },
+    {
+      "key": "fn",
+      "label": "Ложноотрицательных",
+      "kind": "number",
+      "tol": 0.05
+    }
+  ],
+  "solution_enc": "snylBQnOR0OkOCAWW+ia7wSqCbF9lqHzFyEAyAtGX2Ok9s17//wXSBTCv/9N+4EHU+zsJj+PZD98vQ6vPbsHaHMASqYBAtfJPDKxJrObRjeJ24DX4H2tqprtfEKENTDd8xxOaH2YpfeuwEjeor8+o2jkbgJ2h6Idf0VU1Z5/ay3JRkgXiFH2yNlyRJ9HSfv+j6uMK55HE8hf00+Ften/1Ml3fCmpw4fbWlODjsA89qOJl7w5z11KS+p79vy8CWFgmc4QlcMyw/Sj+ywUiUHLkt0VFYJdbFD/gbRV47BR+fcBpcqg3M9m2Z3z89cRw7zqTwzDPZ2fpv/dUhd3bIMZA9gmcohFiFk479q6tOiuDw+5krPm27o+CSAPJRlsDSYSw/wVRdsJXJ1UZ7hUdMCo2Uud2V+lm0SovsT1WehkPoP2o5xw5JVh2cqKOxsJyrOFoyqAZGAnLP/TREgmo1QbmXTlZXPK2MdUzPj6AX7crlGLjK5AfvCGGUX/971lRNY5TIg8RLoRmHsF1c5fy6hHCwwbt4sw0duNR8zTIXNuGmq0R9Xa7qhRu8/v2UDMJH48NYofnnI2ypZLjOyLpr4cBLixFxfRmDwyzNZuMo64W/Tb5tpeKpBQslh1Jo3wE5kl6NlXYGdwVGcnfv2bfYkxZno8eK0wP1SvKdAMn6lPeTJJfB28HGjaq7qIp4OTVBYfygVqT6Un+vJVfKy2dolbMEa3Ts1qKgPOosB9MNydMLsejPiKM+1YETIVjyspotC0epycYVq4yHoyBEdfHGd9SIjLKqq/h+QL/oiwWKXD6oEiswW3nAkEPyZJTkcCE5ujGKhXxCKob8bHBwdprHqbHkQm+W3DOscYqcQ9KTxG2sJJQxvKFlgGvUd7wj7pO2GWxfNUYD5phtURj42rcrSRZKlJ8+gqZxVDV/AFf8w9rXt+9IUVolVxz7pq/7V6iLI8AsSeGpZ5ruIBsw+CKy0HlfH2C2vbdh0PJxa1+kmmeRx49rDjE/ZXJZoznPgsgtXmF3U7ZKFlchCrTKxHrO3juSeVZvvaN3bY8v2oS5+fa9t7B1vgp2vPZLqLlAvYNDohGctQ1+siriLp3QqSwVikMjzk1VpBkt/ZePUaoFdr2zPlySfaEymd9XRo1PpRHOhcdFHxiCnM9dTXrq8zXEBjw72jjfhykiskJy9wHsv46YcF56/0a8nGkQmcKwcixHhOaa88bsc/211fgAPq/pxiMwbeGjr+Zz3C7RWw88gmGZYjK3x2HPV6Dv4KcaLkgVd8atrkupoaCFZfIih5X8u8ze+X47m2bZ4MhOjo/1GJWJHa38lb5OEdQCHBfTmGCn3BLU8FSLN/ic2fN8h8zXMouqXjXn5Scu3iCEr1smyhKcuwFCeWEmqeOCjUXuFmUXfNf7q6WMGlwysTyJPDxLcsmVbEEvEM3IacikyGF6JsxtIDnXsJlUi2rbFyFXZjWhgWv5XPur1SITRZUSrNBg5pqRpurFWvuU/wc1+6N3536y+vJ7U0agInvfncDpYuto7zY9IPpYShjukLHynEirZ3eEbR3v3bb2+zgLHwXOnJNWsfEKQ7409MaoJItGo="
+}

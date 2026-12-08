@@ -1,0 +1,35 @@
+{
+  "id": "M06",
+  "level": "B",
+  "title": "ARPU и ARPPU за октябрь",
+  "source_company": "kaspi",
+  "dataset": "marketplace",
+  "tables": [
+    "orders",
+    "order_items",
+    "events"
+  ],
+  "cards": [
+    "arpu",
+    "arppu",
+    "paying-share"
+  ],
+  "description": "Для модели монетизации нужны ARPU и ARPPU за октябрь 2025.\n\n- Выручка — Σ `qty × price` оплаченных заказов (`status = 'paid'`) с `order_ts` в октябре.\n- **ARPU** = выручка / MAU октября. MAU — уникальные пользователи с хотя бы одним событием в `events` за октябрь.\n- **ARPPU** = выручка / платящие — уникальные покупатели хотя бы одного оплаченного заказа в октябре.\n\nОтветы — в тенге.",
+  "answers": [
+    {
+      "key": "arpu",
+      "label": "ARPU",
+      "unit": "₸"
+    },
+    {
+      "key": "arppu",
+      "label": "ARPPU",
+      "unit": "₸"
+    }
+  ],
+  "hints": [
+    "Нужны три числа — выручка, MAU и число платящих. Посчитай их в отдельных CTE и только потом дели.",
+    "Проверь себя: ARPU / ARPPU должно совпасть с долей платящих (платящие / MAU), а ARPPU должен быть больше ARPU."
+  ],
+  "solution_enc": "C5btsKSRd/NkOFZnleDTaDN46oPNKd8CuXD+FW69fJY0m/5SSmomhK6w3MibPMacGBUUYnXUe0kfciuy3pbSq6RtCbftj5yZj9PEmAQE1leGcHEpeHDCTeWlUTDKkc1cwV7YLIVErN5F1sjuUnQiOaNGSAo9RB7Bi1hm1g2FtgvGYdnFpFBLl8TzQczOJfBSA+wtSdFysBUv92e6O6FQSYkmYDSCNB1F4coTkrdxsSLB+XsrPpLAk7c6EzNEHrMf9LTfvDGmicr3QHXgliGebMaHrcZGUpfDzCtlC7v0f6Q4s2tyvEhlHCT6BR4EiIw55Ls+lWkJhpgRnKkdEv+t3HHT0Gvef7kGFE3bIlXS7J8DeIGm6DS+lnJ1z+2l0B7/qpvXUoaG67Ao8avXJbcynj7V9QZxV6byNFW6KnS2f0MW3oQ2PkufHu+9pS/d+Eu3/59ttESyC8rVJjPbZzfJKFxOj+igkXs+CKVzZ0J2ZPxv2vmyOhTSp/+EOf/695P/43/1IgLDqAM2tNx1nACwCt7icSlUqgfcOD0XYLQTxiN8m6W9nRJYSjB8MkhI5Y47xovEFONuSP6uo68tu2mKeLiHHVxQ/ITdx4s78z43Ngh3jexb9atFN8eiGTTmoYWsVfJM6k/L7pX2v2N1uMM382/7usIBvaxo45ugaE63O8G31GDVr8vnl/mHS4H70G+Ngb4q/0OPHD+WIqra8VD73mvqvVnurEtMDz7FyzqkM0iXHtUPg8crue+KtHm5XqLTy0+hezSLaKQpn5jHLSVX41p1Dw=="
+}

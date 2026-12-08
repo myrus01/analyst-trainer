@@ -1,0 +1,42 @@
+{
+  "id": "P02",
+  "kind": "numeric",
+  "topic": "combinatorics",
+  "level": "A",
+  "title": "Сколько показов нужно для клика",
+  "source_company": "zimran",
+  "tags": [
+    "хотя бы один",
+    "логарифм"
+  ],
+  "params": [
+    {
+      "name": "ctr",
+      "min": 0.005,
+      "max": 0.03,
+      "step": 0.001
+    },
+    {
+      "name": "target",
+      "values": [
+        0.8,
+        0.9,
+        0.95,
+        0.99
+      ]
+    }
+  ],
+  "constraints": [
+    "abs(ln(1 - target) / ln(1 - ctr) - round(ln(1 - target) / ln(1 - ctr))) > 0.001"
+  ],
+  "question": "CTR рекламного креатива приложения — {{ctr|%1}}, показы одному пользователю независимы. Какое минимальное число показов нужно, чтобы вероятность хотя бы одного клика была не меньше {{target|%0}}?",
+  "hint": "Запиши P(ни одного клика за n показов) и реши неравенство относительно n — понадобится логарифм.",
+  "answers": [
+    {
+      "key": "ans",
+      "label": "Число показов",
+      "kind": "int"
+    }
+  ],
+  "solution_enc": "wfuAua7GShWAOqNVqIuQ0urFc1+ZeDSqJL0HqE5vappKnL7AKT+9VmGN/5ZN7N0y+lESiUDOFQvIrbzZ1BjdEq2aS8Z8MjTakloRivibKAtt3KH5HQ2jNd4DumKj1p+tEGXYHRMPhRBQhJvLDcMWi0xA3bSvCrVPpy1qyPZ2sfhW1wHDmnhLkK2TK8hnb+drPBPUP8yTCsn8CMehY7ctraThFJvHyqmKer2ZlOZS/Hf6yuwVbtLF/SPCXPXZmmwrPnj9Tb2miBSgXd5MG9dpume9pGv8KkJNzDEN+NQmFMc2NzPiSeKfN/2fxm39miIdrFyqTNmK725+FoMOY+1mC8lVDWwFmCuvfwLwbNZ+17gM99BkcX11j3vqVBcie9pSyjzZYZcryt3Wpc6TfYlnKJGeIIfWRhzN4GJOI6L465tXThZVITpPOag+xS9n8HhBEYUVfQbFWcyapPQA4+HJv0/GY+6DdoZp11wkB+3SZkbc7N3qMtPN9iE3EMDSE9sTivx2xD6/niPmhw3DYo4dU7EcLO143SUD6Foa70pHhpnGmSQdOa8WWAvL3LxrqsJMscMNT4fkd7qiNcV2RyC3N+PpxJD9LXFO6Cvyjb5eGCR3krzxMBwAlfjppS4I67Wg84yz4kwNeZJnaiMPjRBP9VxKNHRkvyn2oHCfXniG5DdIxV81LOnDlzraKfFpg0gLQc/Dzo3zAf1ZyGfTBL4QNLUAEYcdolQfXz9dBWgOsXS9joAxDgEpCJMc2SmEgA2dGAtJXb9UTIpVy0bo0hsZnHwWOTb6m3bXYHX1G6n2evmbptReUsA6ktXSQcknO4tTYHoueGeC+PfSrwMWJayPXPkwAiRFe9IAoMznV4tO8jeEt7vW12MfAk/zbO+2UJ4tOvNaZmHa8+IA2pApY0sLSq5M97uNhUWIB15NxSMQNmn+q3B10NLTTRgPDUm154CDVTBzopafMiEfg6EXKU4q0KQCiT3eN8FXnx7DpZzg32JYgwsma5vXUWUWwgBbQUQxcWIDHqv+d5vw0qTKt1S+9s8/35q3koMBmcec/a7NNaCZXDekZ1Z4xyxHNkpVQdh9k9O2+BEGBb22QwJ5IgqS6enRTZxttFSicVHhnzqZvNt66jtd2y7aeS15RY7ITQdkQendyxXWhIyVmf6CqnzmoMaE39HhJQ=="
+}

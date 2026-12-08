@@ -1,0 +1,44 @@
+{
+  "id": "P05",
+  "kind": "numeric",
+  "topic": "combinatorics",
+  "level": "B",
+  "title": "Промокоды с цифрой",
+  "source_company": "general",
+  "tags": [
+    "правило произведения",
+    "хотя бы один"
+  ],
+  "params": [
+    {
+      "name": "L",
+      "min": 4,
+      "max": 8
+    },
+    {
+      "name": "letters",
+      "values": [
+        20,
+        24,
+        26
+      ]
+    },
+    {
+      "name": "digits",
+      "values": [
+        8,
+        10
+      ]
+    }
+  ],
+  "question": "Промокод — строка длины {{L}}. Каждый символ выбирается независимо и равновероятно из алфавита: {{letters}} заглавных букв и {{digits}} цифр. Какая доля всех возможных промокодов содержит хотя бы одну цифру?",
+  "hint": "Посчитай промокоды совсем без цифр.",
+  "answers": [
+    {
+      "key": "ans",
+      "label": "Доля",
+      "kind": "prob"
+    }
+  ],
+  "solution_enc": "PBi1KZ1SPa6fnNAOiy9rWdCqg7Sg32dUyNj09O+ikMXr/HTT7qxd6rxHjpwYtiHOz07ZMhJ2EpDdtCma4DgCYixqEfpw8+isDlGAsbSe9yKi6fhnJG8xUe2NSVr6j62T45D5/s+q7Cmm+KMRid9AYYgCjZ/bqey1828uCv9dBVVmUQTgucYgqXyNq7Exx8gyFuTqC25RwWJa/6iH9QIY4XuB+M5dPpextg0fOGyOi6F/b9wp1eY5NKzR6LJnmyqwxUpk7OqXNcG2jkDtdhBu2z2gvYpHUimSj5b+jXUVOme0DUofSu9wJ2kX+17ZKbjfKAHwcqwmt+L3i5Tl5jv8bIN5ZS+9GP4CcIDerkc5X1m0mXJsFrsaqr3kwObCzCcvLMs1VnMNhAGjMYYmRqZ1X0skDbQdUI/sr7km9/OeJYmKNxaOjA6BpBqgje1XEhp1cDuhs+DZ6zuVuzXW+hJ9zkHXVohH9cPbV37CWuJUGrNT22U6IQ9pS+onvX+hTouOUd4Mm0fyt+Rg/YDmUjZhbS0P5OwMMVF+ItU3zIjr2uJ3kj2upF3i2grlatj+8/R9rWkVZZ5N1qkDEWhJqeY68hy6fkMKYidKRsbj0JMiSaB/gjEp6QY0kKm8BOS9nxmOSUEgKfyzGJnXhr0DHvD0stlKKUZO3m/zSvCeIBb6RtJvhcAZiKBKWZqlA6iIbRcy4zLhNADyDoZ0j+rGrvaDNhzEvmUphQICjrpbj5DIPccbzRJUOzuT7T8hL81hVDV5i6oahLZ2w5xg1kelig/vbytuTtb9RizY7aqPG34uyh+MuNXE97cATaEiwsG+ZlTLZA8Ish6nEYVmCq1qT40qdNplvhelybWBi8f9PpdBFy9c63c+1TV58NjQY3Z0bFQYexSMSMPLQTa4y7vawDeRSoobEV7K5zC3vFSBoCyI5Zot3h55DqI5W5cEGelIkbiLOJiZXRt6UmnRDy8GiuZ7eQg2rQgSfbx+IwR7gifV2AW76qY9enactr6Bk6Mn8aW3ieGlr2DK3WGay0af/Wybjaxpi8OmDPFkQ3bl0hvtzim56PFIk+RZ9ELc4qIyXWDD/B3e/pMv0huMt53MBo7YZFbXC6Lg6Q9E3jp+Gr5mx5OCpc8uEnWgg9EMr9QG++KA1yCXPAO2M+nuHQQRCdhYx+u1oFSg2PTBSodskzGn57uTO1aZnbH6VOV7FdpfObRLlCe+CyZlF3JHBmF6jLH9/lbZoEfwgiIFW1CFke/A4Sdw0ioYAZyNdYjYdE1FE3ZB+vp+QzUx"
+}

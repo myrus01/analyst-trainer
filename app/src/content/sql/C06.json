@@ -1,0 +1,33 @@
+{
+  "id": "C06",
+  "level": "C",
+  "title": "Где упала конверсия в покупку",
+  "source_company": "kaspi",
+  "dataset": "marketplace",
+  "tags": [
+    "investigation",
+    "funnel",
+    "conditional-agg",
+    "dates"
+  ],
+  "tables": [
+    "events"
+  ],
+  "description": "В августе 2025 конверсия `checkout → purchase` на маркетплейсе просела. Найди, где именно.\n\nДля каждого дня **августа 2025** и каждой пары (`platform`, `app_version`) посчитай число **событий** `checkout`, число событий `purchase` и конверсию purchase / checkout в процентах (2 знака).\n\nВыведи только строки, где `checkouts >= 50` и конверсия **ниже 70%**. Сортировка: день, платформа, версия.",
+  "expected_columns": [
+    "day",
+    "platform",
+    "app_version",
+    "checkouts",
+    "purchases",
+    "cr_pct"
+  ],
+  "ordered": true,
+  "hints": [
+    "Группировка по трём полям: `event_ts::DATE`, `platform`, `app_version`.",
+    "Числа событий — условной агрегацией: `COUNT(*) FILTER (WHERE event_name = 'checkout')`.",
+    "Фильтр по агрегатам — в `HAVING` (или во внешнем запросе); проценты сравнивай как `100.0 * purchases / checkouts < 70`."
+  ],
+  "expected_result_hash": "ce175090a1524c19e1f0b25cf8e40d3a7cae138adf1be11082c50201456b59d9",
+  "solution_enc": "iigAlozVdy0eekomjspS9ypRf1xTEbVIRV4w/SS1Cx9ZD5s5VEn/atyvzT6pW5xuLC+c09scxv6UThz+RMWdzGhKrppEzo3t5MPkjliR6Ul38LMt0ZkQh4ULqK9xTB4IXmmH5/Csf/h+3pSxLxAFuuikrVVdKXmSSiH99kxY/X0yygijDyphhxWbQGOSQ2YesMFxhuA1Wn+2c/qoT74cXk7AlPDaimhkQZ406fBgKQzHSjO0jB4SoXEfku35zUytubCvs+3CP5QJ3KMRkP/VrnGeqSsXkDwVrD7ThIpqh/9HJbsFqasZHxGOnXdHFw326r4HpHrsBm09GiafKfQI7o2HwMlxXcNEy0S3TaqDbovpU2/paB09rdsvG/sp24GpfxEVyNj/q1B38FclMdWdZMhKu3/0b3+4tAfJbCsCklxlrYbLHBQZY9gKKeIj3eQBPaxt1nieZnh7hDAM3t4vJGDxp5N3YwyDRowitzNahoKl7khvwvuthUP8q6M5amiwokKdzizbdywZSQoEiLg4j6dIamv/Ud3yUEkTuSuQvs4a7O7FdlkiD2qNfZ0Let74EGwT5Qb2iY3NFF0PX3Pk3/jBJOZOJlcX27loPaC/5B9C0x2AwyQ33Fu5gEt74/1cHDKU2MCIFpXCgmkdkb0Loq9qAVG8aOVlXg1lWxqtuBvdHLtdujRGMisPioPKshKOzKDg"
+}

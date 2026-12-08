@@ -1,0 +1,31 @@
+{
+  "id": "B15",
+  "level": "B",
+  "title": "Расход по неделям и WoW",
+  "source_company": "zimran",
+  "dataset": "subscriptions",
+  "tags": [
+    "dates",
+    "lag",
+    "window"
+  ],
+  "tables": [
+    "ad_daily",
+    "campaigns"
+  ],
+  "description": "Для каждого канала посчитай расход по неделям (неделя с понедельника: `date_trunc('week', date)`) и изменение к предыдущей неделе **того же канала** в процентах (2 знака). Для первой недели канала — NULL.\n\nРасход — 2 знака; изменение считай по неокруглённым суммам. Сортировка: канал, неделя.",
+  "expected_columns": [
+    "channel",
+    "week",
+    "cost",
+    "wow_pct"
+  ],
+  "ordered": true,
+  "hints": [
+    "Сначала CTE: канал, неделя, сумма расхода.",
+    "Предыдущая неделя внутри канала: `LAG(cost) OVER (PARTITION BY channel ORDER BY week)`.",
+    "`ROUND(100 * (cost / LAG(...) - 1), 2)`."
+  ],
+  "expected_result_hash": "bb49e4e9abf736fa70479c7393da82d6d803eee923bed09ca6af5304d2371d4b",
+  "solution_enc": "eH4OsM6cRietMY8EX1bB+9ujDI+9eR25LZWMFuQOz1+h23X70x8JNymoNhtXmHETnCrm7C97/khjDHbwiEdoy5ZP8vLCIPmOrN85mdPD3PXE7zqhF2VskJ66Q9LMJDpUC4kz0l6g+0S60GjeXDy0M5fJ5Sk4WQzM1SPa2/fKVZgh8vgM+jA92FUmHmhyCqh5YYQJEoQgrBBSFcq3vxa4Wt3ITw6DSFvEb0f6ZKraCAiW/zgrJWylIFAQ8Vz5BvhN1kM4YSGlmnmFZ/Wi3TqB5r7pD8rq2uG0wU7aMl0hCvZzblr0P8lhP+m11d3BjpPfSRs5r/No/YqvnZNnt0+FkYIbe4MNlpNRoVfb7WFo3Yy3ZNQ7NZnfwx+c/COvHN1qsAboWW+8RaQLMSRKBhVvNpxYe/ftumFkpP87oBP4qmg0N6TrGs6W2hSNrbrqjYoFrZmuRODVex3TdrPtzvA="
+}

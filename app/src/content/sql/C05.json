@@ -1,0 +1,32 @@
+{
+  "id": "C05",
+  "level": "C",
+  "title": "RFM-сегментация через NTILE",
+  "source_company": "kaspi",
+  "dataset": "marketplace",
+  "tags": [
+    "rfm",
+    "ntile",
+    "window",
+    "cte"
+  ],
+  "tables": [
+    "orders",
+    "order_items"
+  ],
+  "description": "Посчитай RFM для пользователей с оплаченными заказами:\n\n- **recency** = `date_diff('day', MAX(order_ts)::DATE, DATE '2026-01-01')`;\n- **frequency** — число оплаченных заказов;\n- **monetary** — выручка пользователя (сумма `qty * price`).\n\nБаллы 1–5 через `NTILE(5)` с такими правилами (порядок важен для одинаковых значений):\n\n- R: `NTILE(5) OVER (ORDER BY recency DESC, user_id)` — чем свежее покупка, тем выше балл;\n- F: `NTILE(5) OVER (ORDER BY frequency, user_id)`;\n- M: `NTILE(5) OVER (ORDER BY monetary, user_id)`.\n\nВыведи для каждой пары (r_score, f_score) число пользователей и средний monetary (2 знака). Сортировка: r_score, f_score.",
+  "expected_columns": [
+    "r_score",
+    "f_score",
+    "users_cnt",
+    "avg_monetary"
+  ],
+  "ordered": true,
+  "hints": [
+    "CTE 1: выручка каждого оплаченного заказа. CTE 2: R, F, M на пользователя. CTE 3: баллы оконными NTILE.",
+    "Не считай frequency как `COUNT(*)` после JOIN с `order_items` — получишь число позиций, а не заказов.",
+    "Финал: `GROUP BY r_score, f_score` и `ROUND(AVG(monetary), 2)`."
+  ],
+  "expected_result_hash": "676e9dc4665d58667c7cd7fe6f23bdb6acb431856e834df684a77a499b68b4c6",
+  "solution_enc": "oVP85NHURZFADDma9PfpecgpCUPD9x5jvaCMWxEnmzeo2C2ahYGk2eaOSfWoL8r5WIF4euBcblqsfpmuG/XjwlNr1KQQT+RnQp8d2xt205E8jAiuq6Hx8sTWgRHS30NbYJpeKf3blMT6+dYC+oQ3CjhGd2YGTxzcagDWOc4XwL+Zn9PcH9XEeTx8wFce1Im+Gx8dPfOxrcnzRx9nVwqJxWKpJ7/Khut4E7PCrpM79zHq1FvaThwbQYEWuMUgb1ijUvt6cGreo/tBj2hBLW2a/UMKk0f/egfU6U+vo9XAvD/NN8nljZtsCf9NFlvxKpuhBWH/PoYzLgdA8o5kjZzIGv4Ew0eISyQXypYbKemd1b9jmV0g7BOLoePpwYjvbs3s9a5+9v+qzXCWuHX5a6fexP8dvXBvafsrdWWbn5MOewPzQAUFZUZSgmEuSr5hK38dn1SU2qhvhouTlCGgbIA1daCC0LuEq3ZXTgP2a7hZ8+Mh5UCAYosohxl2bKwuxVWN8cDybQ6Jate8FL1izjCrVQueD5anigiLq0ILFI8FTqd+1NXJaN51lgoPUVZxByW0WJ5AU20by8kqd7bAOc8bvs/ipy7m6IEenS82886r+QNDDWVZAoWj4WzO15j4gDBV+0s5bQeSx4JbD1m1VRpI5qNsSsgVsTqHHo34dputKWsZGv2lH+ZNG2WyeXAyLEKFEcYmQ3pu3Drs58qDvgFd9i8Iqdy0G+KvJm8Yknvi1deGa+PIFYbDUt3xTjPn4hy/C2PNuDQ6kcdbrsgpP10O+v7+13nk22yjJ/dLxailpT0GiJct6HkHJ0Blh/9uUJFppkdgPI+OvkLbZekIEOPnroIAD0t3hBeRrZNL8y7gfF9h2XmbGz3mw+nuG/dX6i1eTiXAhI94IyjXeL/yBc0d90DQF9KZSb3swLAAXOdwzh8v1S1XRVbhixz90TWRfVQjy9/yETZr/Qrj0Rm7Y6yxwVg4lIl/P6dSkBK9jdTQq90una/6ozOCG3vjQvqNXVoy2sbgWH/WXeFnR3c1hqSP9K56VRagmXYDpNgK2XiXiNdMk5YxB0yF4CSDDpazkGYLiJdSh/Oy0saLQTddpJbBKg=="
+}

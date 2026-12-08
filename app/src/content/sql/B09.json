@@ -1,0 +1,31 @@
+{
+  "id": "B09",
+  "level": "B",
+  "title": "Доли категорий и кривая Парето",
+  "source_company": "kaspi",
+  "dataset": "marketplace",
+  "tags": [
+    "window",
+    "running-total"
+  ],
+  "tables": [
+    "orders",
+    "order_items",
+    "products"
+  ],
+  "description": "Для каждой категории товаров посчитай выручку по оплаченным заказам, её долю в общей выручке и **накопительную долю** при сортировке категорий по убыванию выручки. Обе доли — в процентах, 2 знака.\n\nСортировка: по убыванию выручки.",
+  "expected_columns": [
+    "category",
+    "revenue",
+    "share_pct",
+    "cum_share_pct"
+  ],
+  "ordered": true,
+  "hints": [
+    "Общая сумма по всем строкам: `SUM(revenue) OVER ()`.",
+    "Накопительная сумма в порядке убывания: `SUM(revenue) OVER (ORDER BY revenue DESC)`.",
+    "Оконные функции применяются после GROUP BY — их можно писать прямо поверх агрегата: `SUM(SUM(qty * price)) OVER ()`."
+  ],
+  "expected_result_hash": "431ee39c8045efaeccd1ebb8b5059fea45de7b1a17cda5d973d92ecaf8801305",
+  "solution_enc": "Eyf+TP0GWazjrmvqb3ZtTBMSL+omLT4RjcR07LIMP5PsyUwfl9Vt5whPG9Ea0G6ioalSVEF7a/6kYtOSevsWSfx+o+qtPVn2sVUg/CO622O0JLjoGNzXJUC/suYxoRj9YmbYmWNDEtoWwGg6u08dMprlLZw5D1Cw6S1Pxx34uy0LwrYorvlMR1Iy4OVr2FyGVKJ/eN5wdv8p7SZQ8M5/ZX89mk5291iiQdwm1tUEacj0wqMdAt/Q1q5knqribZ85rD1dYvl/3+h4vlyl/GwKvH7G3CkqfGB1/KSr5bGU6thdQ6fg631QhF3D6djiSCg9JIqG6961wU/pyCaz3d5WSz/beKARnczxW/0ivYCBZxp9JtO3Xkt9/wBr/xPZ53UwBzN8umkUDzRI+KFkYb2zz/FbcD15XxvXalo0KcIbcS2Pr/Thn8jNjAfYE+IiyJnKYkkj8Sarew1PsMrzAbiTwVb9paZE+6gr+kS06ESMS6FHpBzYxuR1st7d7oWnnd1blc9hWlJJDvbTAmn0Wo4x3iJ0ZxCVtbkA4ZGGGxuKkiWiB70jPSNOLe396cWaWkZpKrVDue7AZtPsqUNWwPDGAot8bw3LKph56iwOcnyU4N0="
+}

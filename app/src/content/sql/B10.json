@@ -1,0 +1,28 @@
+{
+  "id": "B10",
+  "level": "B",
+  "title": "Заказы по часам суток",
+  "source_company": "kaspi",
+  "dataset": "marketplace",
+  "tags": [
+    "dates",
+    "window"
+  ],
+  "tables": [
+    "orders"
+  ],
+  "description": "Распредели оплаченные заказы по часу суток (0–23, по `order_ts`): число заказов и доля от всех оплаченных заказов в процентах (2 знака).\n\nСортировка по часу.",
+  "expected_columns": [
+    "hour",
+    "orders_cnt",
+    "share_pct"
+  ],
+  "ordered": true,
+  "hints": [
+    "Час: `hour(order_ts)` или `EXTRACT(hour FROM order_ts)`.",
+    "Общее число заказов в той же выборке — `SUM(COUNT(*)) OVER ()`.",
+    "`ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2)`."
+  ],
+  "expected_result_hash": "eccb07b583498b5765cc54e68fc41e3aef82b082edf3b03fa9c7cad52c7191d1",
+  "solution_enc": "wJugyK0BuMRKtd04FM8tnPsGfRT5b1KJTzZAjZpvz0GMu6SQSInFjBLMSxCgJYybmU95Q4Ki+s5bzPTFPlVteHDyIZiTt4y/j5cP/R1urs1m+sSSRrdsHkj2OHl37DFGw6AbUqGDYZR7WG3jmposXeUiYWcJFc+QTfcfMB/gzuc7TVTdrdkA02pY8CvtNoEV3sIXbrjAhYJnbNqklz4qBq61S/JhW8F+vVSIFt9ZnU1VUjXhfzUe7tbLZm0="
+}

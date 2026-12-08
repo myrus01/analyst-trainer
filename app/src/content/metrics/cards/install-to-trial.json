@@ -1,0 +1,17 @@
+{
+  "id": "install-to-trial",
+  "term": "Install→trial",
+  "name": "Install-to-trial rate",
+  "ru": "Конверсия из установки в триал",
+  "group": "subscription",
+  "order": 41,
+  "formula": "Install→trial = начавшие триал / установившие (или вошедшие в онбординг)",
+  "meaning": "Насколько онбординг и пейвол убеждают попробовать. В квиз-воронках смотрят пошагово: лендинг → квиз → пейвол → триал.",
+  "counter": "Trial→paid и refund rate: лёгкий триал (без карты) резко поднимает install→trial, но снижает конверсию в оплату.",
+  "note": "Сквозная конверсия установка → оплата = install→trial × trial→paid.",
+  "related": [
+    "trial-to-paid",
+    "cr",
+    "cpi"
+  ]
+}

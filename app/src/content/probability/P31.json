@@ -1,0 +1,55 @@
+{
+  "id": "P31",
+  "kind": "numeric",
+  "topic": "clt",
+  "level": "A",
+  "title": "ДИ для конверсии пейвола",
+  "source_company": "zimran",
+  "tags": [
+    "доверительный интервал",
+    "доля",
+    "Вальд"
+  ],
+  "params": [
+    {
+      "name": "n",
+      "min": 400,
+      "max": 5000,
+      "step": 100
+    },
+    {
+      "name": "pt",
+      "min": 0.05,
+      "max": 0.3,
+      "step": 0.01
+    },
+    {
+      "name": "x",
+      "expr": "round(n * pt)"
+    },
+    {
+      "name": "conf",
+      "values": [
+        0.9,
+        0.95
+      ]
+    }
+  ],
+  "question": "Из {{n|int}} пользователей, увидевших новый пейвол, подписку оформили {{x|int}}. Построй {{conf|%0}} доверительный интервал для конверсии (метод Вальда).",
+  "hint": "p̂ ± z·√(p̂(1 − p̂)/n).",
+  "answers": [
+    {
+      "key": "lo",
+      "label": "Нижняя граница",
+      "kind": "prob",
+      "tol": 0.001
+    },
+    {
+      "key": "hi",
+      "label": "Верхняя граница",
+      "kind": "prob",
+      "tol": 0.001
+    }
+  ],
+  "solution_enc": "uj1OmWWaKrfeiAv2jR1qGkUxwsSGm7AaeXjHQErEMt16/Um0E9T4piyXF0dnFWoszsrhqWzrhm5LNkkREAFtkAbwURWRt2dcdunx9spuv64eNn8+tkRu3DhuzLYqtUb0QjQ77EGIIcEUnwktTEuRq3KznP0B0LR/gZuS66MVoYSQAsZzSmR8JTUIeXdgOvb6KBvzMg6MeT7Zuily41x2MgsKECoGp8XePjdnTD3LcC2LD5waW4hoLYhMoxqrIwnHXlBp/GGuYk4VInMFxznhEHtq0paP02jSmd6AAn1nWiRHCLdGH5YWIoQ/3NmGwKcUzxRDJOa4mAokOcYQGoVZwVqrGIWKWJsDs9G+/hZnZyuLfsXDxl+NvWdXLA3RSfHn5qX7nhlXl+uJof+NGJOZ1jPzqxv/nZOqzcXWx3y4bLucQ44gQ9brb+29w6/HtzVqsojP1nSiG/YdFqhpz6sjcOnwZBMR9PogHFZdWhOZdqV40TVSfQmg7dBMjd7QbFNb4DCYltKyNv29x4QKYTMGB1Pj2/CJJbk8y6zlKi1bQCinjimsqv/TFNyw7BGtgICkc/FT0kpjsBRsYoi6ll2VUf0ylNKilC/omG59DxODv9DtC1R59oIrjAOHJfQefaUxenh4jZBBthjLVk1uQywQhsHfEPxvFs8zqLUaPmrE7oIJ06Bhn/7tpkmw4IHXR961ROGzy47deMkcJzJnHoW35N+KZWFTsttQO2tjQ6suxzKhmpaJKm6nx/x87yEHoP9TGjcqQpwheDCQjpyt4g0a73APMKQxy4LL1TUr2hJ5wrqKnPdLI29G94pdq3P6Vr8FsnZ+SzULx84be3tY2VlnmPk7QYudyqMYizmWVc5TSBzqSd+Q2j+39v4Dv8Qtm0E2CHRc0YRdBHSNbzhVIIw2KKjpHx6wXU1wIVeuYs/ledNu60IJTDxofrV1zfFe4v7jUNEWChXiWMzDBqRFtrMmfs33sQyR9ZR36YkEJyq4sqU7k7NTgIEoy6KMar5sTs9OPovg8J3lGINisxt57Vw95LlaMWxkVygphhJKxrFkPY3UZbcByQfTPi6pfJbunx5s72hjeKHtuXPzjd0VYMD4e/ApWZlQqYSCb1RZJKQih4oNE1HWG/kroteOo2aDWA0tzbihd02K8BG1WD+bdV0s3n26IQAV4N8IJ1Wqg9aQtXxVp2nwULBTDtVp8+Zqjz3wqOAQ9fJxLhzmFl5xOhlDNeArQDv5AXc2XMuDrQOicG0UsSG1hDPwEPdix3ooAVoQxUwkDKGzmjBSCjBTunKZyT0rhGCYeO0XxEotKRafLljV3DK71xl2nDHyICs7dTZFofN2vnu1onW2OLfKheQcQEoAmiJSCAmQQ2RD8vtJFmtBRqg0gMrG7qYo3CnTnUhqT4YazmncagwZgQY="
+}

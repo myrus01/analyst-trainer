@@ -1,0 +1,45 @@
+{
+  "id": "P29",
+  "kind": "numeric",
+  "topic": "clt",
+  "level": "A",
+  "title": "Во сколько раз увеличить выборку",
+  "source_company": "general",
+  "tags": [
+    "стандартная ошибка",
+    "размер выборки"
+  ],
+  "params": [
+    {
+      "name": "f",
+      "values": [
+        1.5,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "name": "n0",
+      "min": 500,
+      "max": 5000,
+      "step": 500
+    }
+  ],
+  "question": "Сейчас в тесте {{n0|int}} пользователей на группу. Хотим, чтобы стандартная ошибка среднего стала в {{f}} {{?f >= 5|раз|раза}} меньше.\n\n1) Во сколько раз нужно увеличить выборку?\n2) Сколько пользователей на группу это будет?",
+  "hint": "SE = σ/√n.",
+  "answers": [
+    {
+      "key": "mult",
+      "label": "Во сколько раз",
+      "kind": "number"
+    },
+    {
+      "key": "n",
+      "label": "Пользователей на группу",
+      "kind": "int"
+    }
+  ],
+  "solution_enc": "Y1fASijPOKUXoXrmYXW0ImQqL0hhYUnV6jeMW8FLWMr8BagjeOROFH1H7WSU3dDHmYAukDXqyaEOPrrBgv4PU91B1h9pJH31//iV1k8LyZfsrvlmycF4Rxb24EigVEAJNAm84XForXbeHyu3YzbsMFCIo9lxmorw4TVbzJZX7E9CIUmd6tj0hmiplQMdY+S2qaaXS2W1Ac1JSdcUUuOKi2iIaKiY0j7zCgLfTwpCwrWEpGtFmqyGe9MR/QVQqx1PUUqy+EPSAW1o07BTDf/lzuYbcd5gnBf3hTLKOYkfQ9uliXGAMVEIGCXuGzXyCJ5eamoIUCVXXowuff+WBRuOQA/s1gfJAjOTMIZZFGcsfiFxU6r4XiK3JsVwOsHTzPzvEdoKIq+vYpyjo76JMUy+2+xsjp9SQqZpQKbmMr/aR1h6W1eajTvruX04vz1uypZyjAX9oJdzFu79ZPVzALf3KVSD4U3YP2d/XkiPpyrWeV4/nLAl4L7KZIAiiNonT/LWMp70jFGMvVWz9di4tQMkCe9oVmcEZ5cNLf5FFsMlw1KzPzWbCQQcAYClTFBd9c3oRt248Cw9Ix6tZvywHlESs2ZOwDjicmXDz620MygHhgYJ0gdJ7NR2lhUcrNMAx6Cu9WVrYsUrndmcB2tIaIsjIZBUFLnMZPhv+ViHCPnbcrlUwzbYYeSKnp1S85vuvG5f0xaBB3SNGtYWq7r8EF1TVD6Lx2LBL6sLjGYpkRYrH0sUpHLF0iuGFH08LGAcnb/LC9Q4wOueS4zvy7JiV7zHxI0DC/X5s5LHnRE9FbhNa0cqxTasWtn/ykYS02qP7lyumH/n6+v2Wt7v8sSW4vEKO6H7zZWOvjc7T9sEwmDng+Q68DLBQk/+PxU4sfvsq17KD3+xP78C2oCNWR1o1LMfvgcNY0dHXGoEkdUcWgPU/HPb8UGoOPItbMir1c/gL5YDaXXjfi7xkanbUMX67kXi6T3NzU0P8qMEqM4dexVzkfiojQnNP4tlt61NdPitbGCQLm9EaWclgEPH20IjmQKOn0JmiM6o9mPb1fE0KGHMUdXAZsAifx3hul47syFz6wR3zkfUxK5GSTDlvt7qxo8zYa72Wf6wvNPVBW3/HxjEaw53RJmimX1gPb6Bd5nLWc5a6sJu5N0bc0Fk"
+}

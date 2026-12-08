@@ -1,0 +1,51 @@
+{
+  "id": "P39",
+  "kind": "numeric",
+  "topic": "testing",
+  "level": "C",
+  "title": "Мощность теста конверсии",
+  "source_company": "kaspi",
+  "tags": [
+    "мощность",
+    "z-тест",
+    "A/B"
+  ],
+  "params": [
+    {
+      "name": "p0",
+      "min": 0.05,
+      "max": 0.2,
+      "step": 0.01
+    },
+    {
+      "name": "lift",
+      "min": 0.05,
+      "max": 0.2,
+      "step": 0.05
+    },
+    {
+      "name": "p1",
+      "expr": "round(p0 * (1 + lift), 4)"
+    },
+    {
+      "name": "n",
+      "min": 2000,
+      "max": 20000,
+      "step": 1000
+    }
+  ],
+  "constraints": [
+    "normCdf(abs(p1 - p0) / sqrt(p0 * (1 - p0) / n + p1 * (1 - p1) / n) - normInv(0.975)) >= 0.1",
+    "normCdf(abs(p1 - p0) / sqrt(p0 * (1 - p0) / n + p1 * (1 - p1) / n) - normInv(0.975)) <= 0.97"
+  ],
+  "question": "Базовая конверсия — {{p0|%0}}, ожидаем рост до {{p1|%}}. В каждой группе по {{n|int}} пользователей, тест двусторонний, α = 0,05. Оцени мощность теста (нормальное приближение).",
+  "hint": "Мощность ≈ Φ(|p₁ − p₀|/SE − z₁₋α/₂), где SE = √(p₀(1 − p₀)/n + p₁(1 − p₁)/n). Вторым хвостом можно пренебречь.",
+  "answers": [
+    {
+      "key": "ans",
+      "label": "Мощность",
+      "kind": "prob"
+    }
+  ],
+  "solution_enc": "QlAZe8UXjk07zH+bSYy6ttf4eLKEXST7d1sqvhjBER1M9Ygqjpd6aP2H7OqIPWNhlToxkcJWhBFRof4KKYihhpEnZhzPSLFf4LHqmddGIA655M2TyaieoEM3srCAL2Kvzcr8lONAgcVDSyLa6vvTb7P6ezNeD0SK1lCdVgES07hmstjKU6dYs3qZ7mpoKg3Gw8E7xGFIczqx8eczKCELrEQzivNZl4ZafStM85QtnwW4M5GRzKjKUWrp+1F7P0W2P/JSox+9m3e06vihC9CkT2Z0K+a7gEFim+LmRwBnK8Y2o+pWgL4W2jHRx4kEiFph5lBaLhVlvzIt2H1LmD9FzZNMTwTsNNebXlMdvt3SFXWaXXpaME2zmnTJvbRge8F5R97vpRxoetpPXrwDpwm9IR8NiovFmZAMpDNALVkEQLXwC7n7APwllXLD3Dv0gMO5/hnRgqF3B2spqiqI9+3sYQWtzaetRjA961L9zsDBgKjwnEyjFSiEW2MuT3WYCKaaKUA0uSOFriyjete1qTrluUWC+lBa/GhGzcSaSiVP8cr9963U0qUWB+9dtokCc/fSRh1/VHfSpmA4asL9MnNq2LobU4xMn2o4carSl2k2EWbiijQb0xhs8nwyipqwk4kVai0JT4fiGmkDnJYqo91OjjPTMSTr+IDAddjFpmyFgkBC5+3A8XpCnMdjfNyb5koWE3AzwI0UCqgz2Mc2FpvthYQtEaPZlHGuBiM6hLk7z5w+IdwiHDfm/kSIDBVDTIR3FTiDHb6yCda6zLb0EhWTe5omm/6EjFj7KTYUAtBVRjUqBzA/i1csUIQopsIV+l9OQ1ZelDLT+49bs9xXgqBHXMOrA/OQ7cxxOJPTaQox5cPfC1pJeuKgl/1uDzGbR6fktn1FYbMcEmmNZO/8+EhBwSAynSIgsxedF60CCViGR2mpM+V5lI4Xuv6mVD20ahPYjeoIvbtI0Ql2gNV4afIZy1fZpFW46fYvIiN7vQ/U21CmddHKAuVZdExw834oLnA3H7TOyU5OX1fcwIV20KFYEAFZ53iO8qs1n3y9YO9BBnPyH+g3kS5dYC6dnqhPuszkZNv48NZjKaJR/pB4LnRCH58XI7Ir/og+P+UrCi+PcBEbyiwLbwlOli7ogdHzGQwJv5m5TaAMicYHLtxPnCx2AM81lmeuLDy60K8AXKpD2YmIo27YZm6RCMp8FomI+nvmi2YnWdh+6icGkEyyN+h0BuBSybwTWZVyZMQ37kvBqDT6fn0ehLhujbtKwGNOvCwOziGEVEOkiIG4MAOBwlz6ZfY6cZ9Y1+ydqSNyuNomuqWSdnDwsMGoWDjTcMgMBQDWfQIbdDDGoQknwdv03rj+aspHdmzu/8+flLKsNWSthiHFEgnSNIgIkjtA1HTzkPQRtCsmyjiT5vbI2ZyaWu88CEzSE8Sam7NO5yd8mIRSSQHqclG7UGeeOrFMcUu9aEgwa61Hxctn+RQzjN38hN3+XAyhxdzmVSNXgvj3b8o9mi7GMbWg8k0qsrufLyBPLwm+udK1iWvz1eDVtJMDxQQeXZ2+5UYRDaYqvWaxWwjQTKK6DNNOnhuvsxzxkA=="
+}

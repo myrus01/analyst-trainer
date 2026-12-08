@@ -1,0 +1,200 @@
+{
+  "datasets": {
+    "marketplace": {
+      "title": "Marketplace (Kaspi-like)",
+      "period": "2025-01-01 … 2025-12-31",
+      "description": "Маркетплейс и платежи: пользователи, продавцы, товары, заказы, события в приложении, A/B-тесты, поддержка."
+    },
+    "subscriptions": {
+      "title": "Subscriptions (Zimran-like)",
+      "period": "2025-06-01 … 2025-11-30",
+      "description": "Подписочное EdTech-приложение: реклама, креативы, квиз-воронка, триалы, подписки, платежи."
+    }
+  },
+  "tables": [
+    {
+      "name": "users",
+      "dataset": "marketplace",
+      "description": "Пользователи маркетплейса (часть зарегистрировалась в 2024 году).",
+      "columns": [
+        { "name": "user_id", "type": "INTEGER", "description": "ID пользователя (PK)" },
+        { "name": "signup_date", "type": "DATE", "description": "Дата регистрации" },
+        { "name": "city", "type": "VARCHAR", "description": "Город" },
+        { "name": "platform", "type": "VARCHAR", "description": "ios / android / web" },
+        { "name": "age_group", "type": "VARCHAR", "description": "Возрастная группа" },
+        { "name": "acquisition_channel", "type": "VARCHAR", "description": "Канал привлечения" }
+      ]
+    },
+    {
+      "name": "sellers",
+      "dataset": "marketplace",
+      "description": "Продавцы.",
+      "columns": [
+        { "name": "seller_id", "type": "INTEGER", "description": "ID продавца (PK)" },
+        { "name": "city", "type": "VARCHAR", "description": "Город продавца" },
+        { "name": "category_main", "type": "VARCHAR", "description": "Основная категория" },
+        { "name": "joined_date", "type": "DATE", "description": "Дата подключения" },
+        { "name": "rating", "type": "DOUBLE", "description": "Рейтинг 2.5–5" }
+      ]
+    },
+    {
+      "name": "products",
+      "dataset": "marketplace",
+      "description": "Каталог товаров.",
+      "columns": [
+        { "name": "product_id", "type": "INTEGER", "description": "ID товара (PK)" },
+        { "name": "seller_id", "type": "INTEGER", "description": "Продавец → sellers" },
+        { "name": "category", "type": "VARCHAR", "description": "Категория" },
+        { "name": "subcategory", "type": "VARCHAR", "description": "Подкатегория" },
+        { "name": "price", "type": "DOUBLE", "description": "Цена в каталоге, ₸" }
+      ]
+    },
+    {
+      "name": "orders",
+      "dataset": "marketplace",
+      "description": "Заказы. Выручку считай по order_items.",
+      "columns": [
+        { "name": "order_id", "type": "INTEGER", "description": "ID заказа (PK)" },
+        { "name": "user_id", "type": "INTEGER", "description": "Покупатель → users" },
+        { "name": "order_ts", "type": "TIMESTAMP", "description": "Время заказа (= событие purchase)" },
+        { "name": "status", "type": "VARCHAR", "description": "paid / cancelled / returned" },
+        { "name": "payment_type", "type": "VARCHAR", "description": "card / installment / red" },
+        { "name": "delivery_type", "type": "VARCHAR", "description": "courier / pickup / postomat" }
+      ]
+    },
+    {
+      "name": "order_items",
+      "dataset": "marketplace",
+      "description": "Позиции заказа. Сумма позиции = qty * price.",
+      "columns": [
+        { "name": "order_id", "type": "INTEGER", "description": "Заказ → orders" },
+        { "name": "product_id", "type": "INTEGER", "description": "Товар → products" },
+        { "name": "qty", "type": "SMALLINT", "description": "Количество штук" },
+        { "name": "price", "type": "DOUBLE", "description": "Цена за штуку в момент покупки, ₸" }
+      ]
+    },
+    {
+      "name": "events",
+      "dataset": "marketplace",
+      "description": "События в приложении (~2 млн строк).",
+      "columns": [
+        { "name": "event_id", "type": "INTEGER", "description": "ID события (PK)" },
+        { "name": "user_id", "type": "INTEGER", "description": "Пользователь → users" },
+        { "name": "event_ts", "type": "TIMESTAMP", "description": "Время события" },
+        { "name": "event_name", "type": "VARCHAR", "description": "app_open, search, view_item, add_to_cart, checkout, purchase" },
+        { "name": "platform", "type": "VARCHAR", "description": "ios / android / web" },
+        { "name": "app_version", "type": "VARCHAR", "description": "Версия приложения (web для веба)" }
+      ]
+    },
+    {
+      "name": "ab_assignments",
+      "dataset": "marketplace",
+      "description": "Назначения в A/B-тесты: exp_banner, exp_reco_block, exp_checkout_v2.",
+      "columns": [
+        { "name": "user_id", "type": "INTEGER", "description": "Пользователь → users" },
+        { "name": "experiment_id", "type": "VARCHAR", "description": "ID эксперимента" },
+        { "name": "variant", "type": "VARCHAR", "description": "control / test" },
+        { "name": "assigned_ts", "type": "TIMESTAMP", "description": "Момент назначения" }
+      ]
+    },
+    {
+      "name": "support_tickets",
+      "dataset": "marketplace",
+      "description": "Обращения в поддержку.",
+      "columns": [
+        { "name": "ticket_id", "type": "INTEGER", "description": "ID обращения (PK)" },
+        { "name": "user_id", "type": "INTEGER", "description": "Пользователь → users" },
+        { "name": "created_ts", "type": "TIMESTAMP", "description": "Время создания" },
+        { "name": "topic", "type": "VARCHAR", "description": "delivery / payment / return / app / other" },
+        { "name": "csat", "type": "TINYINT", "description": "Оценка 1–5" },
+        { "name": "resolved_hours", "type": "DOUBLE", "description": "Часов до решения" }
+      ]
+    },
+    {
+      "name": "campaigns",
+      "dataset": "subscriptions",
+      "description": "Рекламные кампании.",
+      "columns": [
+        { "name": "campaign_id", "type": "VARCHAR", "description": "ID кампании (PK)" },
+        { "name": "channel", "type": "VARCHAR", "description": "meta / tiktok / google" },
+        { "name": "country", "type": "VARCHAR", "description": "US / UK / CA / AU / DE" },
+        { "name": "creative_id", "type": "VARCHAR", "description": "Креатив → creatives" },
+        { "name": "start_date", "type": "DATE", "description": "Дата запуска" }
+      ]
+    },
+    {
+      "name": "ad_daily",
+      "dataset": "subscriptions",
+      "description": "Дневная статистика рекламы. Каждый клик = один лендинг в funnel_events.",
+      "columns": [
+        { "name": "date", "type": "DATE", "description": "День" },
+        { "name": "campaign_id", "type": "VARCHAR", "description": "Кампания → campaigns" },
+        { "name": "creative_id", "type": "VARCHAR", "description": "Креатив → creatives" },
+        { "name": "impressions", "type": "INTEGER", "description": "Показы" },
+        { "name": "clicks", "type": "INTEGER", "description": "Клики" },
+        { "name": "cost", "type": "DOUBLE", "description": "Расход, $" }
+      ]
+    },
+    {
+      "name": "creatives",
+      "dataset": "subscriptions",
+      "description": "Рекламные креативы.",
+      "columns": [
+        { "name": "creative_id", "type": "VARCHAR", "description": "ID креатива (PK)" },
+        { "name": "format", "type": "VARCHAR", "description": "static / video" },
+        { "name": "hook_type", "type": "VARCHAR", "description": "Тип зацепки" },
+        { "name": "duration_s", "type": "SMALLINT", "description": "Длительность видео, с (0 для static)" }
+      ]
+    },
+    {
+      "name": "funnel_events",
+      "dataset": "subscriptions",
+      "description": "Шаги воронки: landing → quiz_start → quiz_complete → paywall_view → trial_start → paid.",
+      "columns": [
+        { "name": "user_id", "type": "INTEGER", "description": "ID лида" },
+        { "name": "ts", "type": "TIMESTAMP", "description": "Время шага" },
+        { "name": "step", "type": "VARCHAR", "description": "Шаг воронки" },
+        { "name": "creative_id", "type": "VARCHAR", "description": "Креатив, который привёл пользователя" },
+        { "name": "country", "type": "VARCHAR", "description": "Страна" }
+      ]
+    },
+    {
+      "name": "subscriptions",
+      "dataset": "subscriptions",
+      "description": "Подписка создаётся при старте триала (3 дня).",
+      "columns": [
+        { "name": "sub_id", "type": "INTEGER", "description": "ID подписки (PK)" },
+        { "name": "user_id", "type": "INTEGER", "description": "Пользователь (user_id из funnel_events)" },
+        { "name": "plan", "type": "VARCHAR", "description": "1w / 4w / 12w" },
+        { "name": "price", "type": "DOUBLE", "description": "Цена периода, $" },
+        { "name": "start_ts", "type": "TIMESTAMP", "description": "Старт триала" },
+        { "name": "status", "type": "VARCHAR", "description": "trial_cancelled / active / cancelled / refunded" },
+        { "name": "renewals_count", "type": "SMALLINT", "description": "Число продлений" },
+        { "name": "refunded", "type": "BOOLEAN", "description": "Был ли рефанд" }
+      ]
+    },
+    {
+      "name": "payments",
+      "dataset": "subscriptions",
+      "description": "Платежи. Рефанд — отрицательная сумма.",
+      "columns": [
+        { "name": "payment_id", "type": "INTEGER", "description": "ID платежа (PK)" },
+        { "name": "sub_id", "type": "INTEGER", "description": "Подписка → subscriptions" },
+        { "name": "ts", "type": "TIMESTAMP", "description": "Время платежа" },
+        { "name": "amount", "type": "DOUBLE", "description": "Сумма, $" },
+        { "name": "type", "type": "VARCHAR", "description": "initial / renewal / refund" }
+      ]
+    },
+    {
+      "name": "sub_ab_assignments",
+      "dataset": "subscriptions",
+      "description": "Назначения в эксперимент exp_paywall (в момент показа пейвола).",
+      "columns": [
+        { "name": "user_id", "type": "INTEGER", "description": "ID лида" },
+        { "name": "experiment_id", "type": "VARCHAR", "description": "exp_paywall" },
+        { "name": "variant", "type": "VARCHAR", "description": "control / test" },
+        { "name": "assigned_ts", "type": "TIMESTAMP", "description": "Момент назначения" }
+      ]
+    }
+  ]
+}

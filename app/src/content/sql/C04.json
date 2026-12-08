@@ -1,0 +1,32 @@
+{
+  "id": "C04",
+  "level": "C",
+  "title": "Проверка SRM в экспериментах",
+  "source_company": "kaspi",
+  "dataset": "marketplace",
+  "tags": [
+    "ab-test",
+    "srm",
+    "stats"
+  ],
+  "tables": [
+    "ab_assignments"
+  ],
+  "description": "Проверь сплит всех экспериментов на **SRM** (sample ratio mismatch). Ожидаемый сплит — 50/50.\n\n- `test_share` — доля test (4 знака);\n- `chi2` = Σ (наблюдаемое − ожидаемое)² / ожидаемое по двум группам, где ожидаемое = (n_control + n_test) / 2 (3 знака);\n- `srm` — флаг `chi2 > 6.635` (критическое значение χ² для p = 0.01 при 1 степени свободы).\n\nСортировка по `experiment_id`.",
+  "expected_columns": [
+    "experiment_id",
+    "n_control",
+    "n_test",
+    "test_share",
+    "chi2",
+    "srm"
+  ],
+  "ordered": true,
+  "hints": [
+    "Сначала разверни варианты в колонки: `COUNT(*) FILTER (WHERE variant = 'control')`.",
+    "С двумя группами и ожидаемым e = n/2: χ² = (n_c − e)²/e + (n_t − e)²/e.",
+    "Флаг — просто логическое выражение в SELECT: `chi2 > 6.635`. Считай его по неокруглённому χ²."
+  ],
+  "expected_result_hash": "dc573c0e14eff420ad870c4f4dceadf526e1b1f9a73fd26eab666ff3ac76f2ac",
+  "solution_enc": "sprtJfn/PR1bC2NyO7CY1HEuMdpkgwN+sGoYINDE4JwJ3dhzfUPE3oFuUY4s42QezWETZAXjz8joMOESSK53VvzXDGapPlTkadAEcv/evOY1bnJqxJNXdF1i1BSRX6DvDAUurAUyL2snA1rpf+mdGIls6bXGlCez6eQZEA2z2H9RQJcIcO04nxg4n1RR0qFomxdchn9Z9Xh12pJoOGFe3WHd3kuCKtJe4P13UAqEvKvLt6MtvbKnu/X69OsCNr0lC07HERWX8KeNq9smCjXek8H/AKnOPp37dVCYWUQ2Qge3t1NjBTVGZ7x3vOOdTW+m+MnyoP17Rh+BltXvybI9RsfrCQZ6SF226ua2Vy6lW18FIASKojSzJ7vTW8rk8adyEgnk/Awfienqe3i83bMsOVY78rIOGb8D3xXEyLK8QIQwwixTA/QUTseFWZBF0G/tuOCAu+E95Ak+4r26Ip3yC9D5HNUm6N8CVgcPlcFLffE85DVUYxFMb9SSADUJQpkAVIMUk6VTKywlC+asuPcT5Ao/Bdw9sNr3MEIvufT0zhlDJzLBcGMHvFnXoVEwDZVfJQEBSN299WVT59aeXzbqvwIgxLoTyBh7pUZ/piG+TFirjz6Wgfds3VoNjbwIo7m3K+byZ399An/ftVu9fK7JLihw8BBUrLM1kFIMQ57wTnEZaJHuPtq5KGJhebflEDRV+QUavLW3J7+EVKjBrLXwR63PLQ=="
+}

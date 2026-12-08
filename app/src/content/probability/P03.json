@@ -1,0 +1,46 @@
+{
+  "id": "P03",
+  "kind": "numeric",
+  "topic": "combinatorics",
+  "level": "B",
+  "title": "Совпадение промокодов",
+  "source_company": "general",
+  "tags": [
+    "хотя бы один",
+    "парадокс дней рождения"
+  ],
+  "params": [
+    {
+      "name": "N",
+      "values": [
+        1000,
+        2000,
+        5000,
+        10000,
+        50000,
+        100000
+      ]
+    },
+    {
+      "name": "k",
+      "min": 20,
+      "max": 400,
+      "step": 10
+    }
+  ],
+  "constraints": [
+    "k < N",
+    "1 - exp(lgamma(N + 1) - lgamma(N - k + 1) - k * ln(N)) >= 0.05",
+    "1 - exp(lgamma(N + 1) - lgamma(N - k + 1) - k * ln(N)) <= 0.95"
+  ],
+  "question": "Сервис генерирует одноразовые промокоды случайно и независимо: каждый — одно из {{N|int}} равновероятных значений. За день выдано {{k}} промокодов. Какова вероятность, что хотя бы два из них совпали?",
+  "hint": "Посчитай вероятность, что все промокоды разные: первый — любой, второй — не как первый, третий — не как первые два…",
+  "answers": [
+    {
+      "key": "ans",
+      "label": "Вероятность",
+      "kind": "prob"
+    }
+  ],
+  "solution_enc": "pQSQYVb6ZFO1G+6QCjdteNcF3XY9K/onGxPihg5LiC2k0UTJ1+c80XdoTN9egO3VVEXVEZ8l0/v3SQyXejJrO4kyr0dUvdzObOAPrYp2gXMGuFqnLEYzeGYL1SJVJfKxpIdSNrtssiYkH4zEmObUByFnBbJNwjr0ytWrDPTuxbsW6Dgu9SzBIYc+nJs+AVUqXvcLkr7wuRxYU4LpCrcbeuiRF3wfzspikJ3oksIJDIQ+SPncZ7uGJFRj1IJIu3JkqCh+sS/VNi9CnBYHqPju0Xj+LclnQUuc2lbYEdGB2q3owMySsMP6lftSjXQqlvJ9Jyt2aYfCf9ZAHjgMykTFsqdo9mx1giN7D10F/dmVS+AtIT/tI1gWkng9zuiuBtcX2yJo7h6Y5c/ms/dWWdqhv9WNuPXyM6AHhVQsGnd4ZDlz2WKj+XNJz9+UQ6Ygi3GCnOih1f7MPpMD1qlV/0eBubRuXc30lDR51WcvBsqM2Gw1huiP9dyOyLVwepGpTfYJhsEm23fka84rl8Bi6n/0HDfs+El31mBphAO0BFwrdyF16yNfH5yQrf1BPzKQQJ+R02TmE9yXHXr7q5Lzm6PMgtF6HdcWS8EcTtFjq/tcDK2OPKHTkfc7dFfAn9dl01Ci7KpIcs35oEHJp8z3LpZiyraGdd3wYb0f7EerJq+RLHdDKAciGHcQojqpGcidBFhEGxMyOnq5gnHW5lERrz7lhQwajr6Pd5n68hB/NMagaVbQfBHB8S+pwGBgfMSb5m8Tl7GaESOXUdzD42jFtm0b9wphu4n5omBSY6cyx2s+Oc7aaloU+Yg1XRD0SoG2ZXasJBKOR8k4XHJFGa+yaXOKWqXuYxMYYLmoEn+EiBlFlqotyerB3pRF/FJtw+ocPdcY0H9Ej5j9hNt61Mp9zwsAQB456pVrnwaR0soeXv+4fRKczAqUhEsI4vjKwE//cIz91rwp1Tr0hw1sd6rMGxTdRjmwYwqjEK53lKNaK+QzdGi5IQVz8KL8gvnentKIBBbwTcr639yQKNUpdJqa5TJj3XrfBOmmnRo14W+26/ccPvEAus/7VqsfxVr9zfQswWOtAZpuPm6E/hfpwNTPU0qYUT0TQEl30yauLl+p72eF3K3AnoHhHNIZVu03SLzQpYns4uKAk08Ffe+BAqDtwCiRipzIit1GYm4+KVmb7EJSuJbJ8PdwQvqWXrtWNJMhp0olSlW8S4nnCZ9w3c51n+y7O+g/aLedEqhW4uedhQCrl7gz1vVcYdzoh5kp4nYCEqAI2jmscMUi9yggCt/nYxsf0VdPgaLfPDyhKzJp2k5fhxnlSco8XWQg8Xtfq+WgwVXvDMlLbRR3b/heMp08twCTLkUBj4w="
+}

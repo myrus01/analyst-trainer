@@ -1,0 +1,32 @@
+{
+  "id": "M08",
+  "level": "B",
+  "title": "Trial→paid и refund rate июльских триалов",
+  "source_company": "zimran",
+  "dataset": "subscriptions",
+  "tables": [
+    "subscriptions"
+  ],
+  "cards": [
+    "trial-to-paid",
+    "refund-rate"
+  ],
+  "description": "Оцени качество июльской когорты триалов.\n\n- Когорта — подписки с `start_ts` (старт триала) в июле 2025. Каждая подписка начинается с триала.\n- **Trial→paid** = доля подписок когорты, перешедших в оплату, — со статусом не `trial_cancelled`.\n- **Refund rate** = доля подписок с `refunded = true` среди перешедших в оплату.\n\nОтветы — в процентах.",
+  "answers": [
+    {
+      "key": "trial_to_paid",
+      "label": "Trial→paid",
+      "unit": "%"
+    },
+    {
+      "key": "refund_rate",
+      "label": "Refund rate среди оплативших",
+      "unit": "%"
+    }
+  ],
+  "hints": [
+    "Перешедшие в оплату — все статусы, кроме `trial_cancelled`: `active`, `cancelled` и `refunded`.",
+    "У refund rate знаменатель — только перешедшие в оплату: `AVG(…) FILTER (WHERE status <> 'trial_cancelled')`."
+  ],
+  "solution_enc": "VKg2qOgimp4C3V/CGHtKYKfqjAjtaU850SZ0L1XHPqGey3CaDblTabXdQ1A7ujIacnx17R/WCXMR/0ioTOYv8E/udyh4qb+2AlQq7MEJTZ7LlQqw8vh63FrPJKpPD5amZ4LZOWB3/6s/2dRXbE8JoGAMZ/L4mkU/Sq90jrxMP8Px6lZa3l3d3dSdTZP4oj3epS5TugX6NchCt8KguRqI0prdB4BUfcgWc6K/4JgGtZFD1yfisAbw7wIDFHXkfwRQd2EezWaHtlIIwPs+QkfadJpOLDX7V7OrbNO+amDkpHjMGHu1f1A7TuTsxpzcH9jZPa/w/QBfUK+OQr64mwdtI5DbvU8SXazCpUhp+4SuEKl7D1xdCRZZCBWkMFPxfvzrJPoyORLJjml7NZwjZdAqV0CzRNfH+RixJ9AS9G+g2NOtOma5avb4B2TYl0GAsvnoXudkzhOpG13f1ttyn+wgJkPHK5s8K8UcFlmG+vRNcfYPHfTaOYDf"
+}

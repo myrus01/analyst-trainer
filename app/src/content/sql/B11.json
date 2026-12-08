@@ -1,0 +1,32 @@
+{
+  "id": "B11",
+  "level": "B",
+  "title": "Жалобы на доставку на 1000 заказов",
+  "source_company": "kaspi",
+  "dataset": "marketplace",
+  "tags": [
+    "cte",
+    "join",
+    "dates"
+  ],
+  "tables": [
+    "support_tickets",
+    "orders",
+    "users"
+  ],
+  "description": "Сравни города по жалобам на доставку в **IV квартале 2025**:\n\n- `delivery_tickets` — обращения с темой `delivery`, созданные в квартале (`created_ts`);\n- `paid_orders` — оплаченные заказы, оформленные в квартале (`order_ts`);\n- `tickets_per_1000` = 1000 × обращения / заказы (1 знак).\n\nГород — из профиля пользователя. Сортировка: по `tickets_per_1000` по убыванию.",
+  "expected_columns": [
+    "city",
+    "delivery_tickets",
+    "paid_orders",
+    "tickets_per_1000"
+  ],
+  "ordered": true,
+  "hints": [
+    "Числитель и знаменатель живут в разных таблицах — посчитай их в двух CTE по городу.",
+    "Квартал: `>= DATE '2025-10-01' AND < DATE '2026-01-01'`.",
+    "Соедини CTE по `city` и раздели: `ROUND(1000.0 * t.n / o.n, 1)`."
+  ],
+  "expected_result_hash": "5f8dd12ada6e912385bf36efac00d99e54cf75e07bf910b02b101be890e3e54c",
+  "solution_enc": "BdHT4yvDpE4+JJmcbS5cBraXPO9UVDxsj2V2oTXQwwf0g2U5ZxKw4BhecqwsdxmMhGWFQafV4V/6e1R/eg1l6fEiK7XFjxZ4H472Sf1R8XcAOxul2JF8qN5WG3e85vJ+RfJuA0L0vX21599oNLxdVW0NeQGZyyP1LO389TA50y43GexOkN3MytsLWab5LcuU70EQTui3ZzsMdXL3OW5u8x2apueI+e2IbJnhRv4nRbfdCcT2X/eDtbGe0DiTyh99r6drNlKEcmnKInMR5C5g91yqFEZY14vLHyOhDaGVZH1sq7b1mFUl8MB2ADjTsOV4ew1SEZQHVVmL5GszSGSK2+jMpz9rTzjsOQbvhcomveNeH42JVCmSbMbyiA3M7A+BLtJWgmkgVf7sIZxkNisRev9S/eGz2lWdRVd9Z7GpmpToFKhxl0b5a0csEXgmIk9W8W/WfPmjXi1paaUpuMCkA6V3UtcdnEveafgnY1ixMu45SItl0GqVsJEXbHFVz46CS92h2RPWa83WZuEAHks8v4diUtrHp/XOYg8b3NUkqlVN+4Lo9qUKwDBd5IJ7VQdqtZ6o4KVnlEmVYBVNCCbjQuvd/VTir9MPls7Si8IiK7YaI206p0o0n9Fr/4yeVCj2ccHQFG/Em0zWyTOd9SkkQ4h4KZ5qjJtvWpjh/MB3iBEDct+jGHDgA+mN1VcRDZM+Vdth+aAw/wbJTfjmCDLEgvhHJAc6Xoo4JXxSgntH7ny2fVLdpqEK1x2F8lIusAsxYgEVRanDiAO1J0KMb4GwPzvXTLH8RxN0lfT0714VktWeMRmE7z2nc2pUJeKRQSmIweWlZLHl2mOAK1jwkCR/ht6hlfyp2i/YcMCImgkJXHENc5r+Lx9SKnGtfuc9CHk="
+}

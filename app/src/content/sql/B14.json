@@ -1,0 +1,29 @@
+{
+  "id": "B14",
+  "level": "B",
+  "title": "Refund rate по планам",
+  "source_company": "zimran",
+  "dataset": "subscriptions",
+  "tags": [
+    "conditional-agg",
+    "subscriptions"
+  ],
+  "tables": [
+    "subscriptions"
+  ],
+  "description": "Оплаченная подписка — любая, кроме `trial_cancelled`. Для каждого плана выведи число оплаченных подписок, из них возвращённых (`refunded = true`) и **refund rate** в процентах (2 знака).",
+  "expected_columns": [
+    "plan",
+    "paid_subs",
+    "refunded_subs",
+    "refund_rate_pct"
+  ],
+  "ordered": false,
+  "hints": [
+    "Знаменатель refund rate — оплаченные подписки, а не все триалы.",
+    "`WHERE status <> 'trial_cancelled'`, затем `COUNT(*) FILTER (WHERE refunded)`.",
+    "`ROUND(100.0 * refunded_subs / paid_subs, 2)`."
+  ],
+  "expected_result_hash": "c0a638e9a82d3bef9d434870ad57fe9b679fa4f8a0a47d79dd4262e25b31770e",
+  "solution_enc": "THbufRCS4lIwVmfNSuIZqGgxqlQfhGd6Jm2Po8XGWyzKc242CHFl7B6kRapj2E1FiPIzef6yYbuK6kWCTbFHf5KGdi0TY9nRY7sx148YhoW+3yQ3t66C/00bT6QwZAqoqkseDcw7SRQ++0q3DesZgX/9iTv37INM/wE6mq0WU/l02rZdkh8oRj18IvErMXogEOksUHhAgUOPya8CwSHCHsR2Gjvz1/Vtgchd0AAX44/mgjbJPjepZccBNV9oxTylIA4wHbKfspXdWWKMD1XJ5SvJ4clXnpzK45RjYiB/aSQpyNzz5tXCKsMBQsnl2q3mmZarRt1HkI7YRAxb5plo"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "C12",
+  "level": "C",
+  "title": "Сессии пользователей",
+  "source_company": "kaspi",
+  "dataset": "marketplace",
+  "tags": [
+    "sessionization",
+    "window",
+    "dates"
+  ],
+  "tables": [
+    "events"
+  ],
+  "description": "Раздели события на **сессии**: новая сессия начинается, если с предыдущего события пользователя прошло **больше 30 минут** (или это его первое событие в выборке).\n\nВозьми события с **1 по 7 декабря 2025** включительно (сначала отфильтруй по `event_ts`, потом дели на сессии). По платформам посчитай:\n\n- число сессий;\n- среднее число событий в сессии (2 знака);\n- среднюю длительность сессии в секундах — от первого до последнего события (1 знак).",
+  "expected_columns": [
+    "platform",
+    "sessions",
+    "avg_events",
+    "avg_duration_s"
+  ],
+  "ordered": false,
+  "hints": [
+    "Время предыдущего события пользователя: `LAG(event_ts) OVER (PARTITION BY user_id ORDER BY event_ts, event_id)`.",
+    "Флаг начала сессии (1/0), а номер сессии — накопительная сумма флагов: `SUM(is_new) OVER (PARTITION BY user_id ORDER BY event_ts, event_id)`.",
+    "Длительность: `date_diff('second', MIN(event_ts), MAX(event_ts))` по (user_id, номер сессии). Платформа события одинакова внутри сессии."
+  ],
+  "expected_result_hash": "80cc4f1324660780080d7a0a44906730a80c870ee730e0264e125392f6929f7f",
+  "solution_enc": "GD9Jplfw/Nn5K/p5wMJNXBn91qFUCP1tcp3a/r42GFXvQliHADyzeUobiHt7YtP6fDjPrwePlxyrJq6bDYHI7M6DNBF2Eho4vhGLXoR/nRFS5DJ9XWcRT9WwUDLdEirilDT7y2wP1mNZ8tdV2Sp5MVPuT5OPERSEklBO/pdzRmq24oCO57+9HLLfn2gCapjdCNvnj2TkbUONb+Ztt9VlsCG4X/BLv+WJnG/K+ynIQCjThcv8FDrnboauTPefIdDW9zuyiIsRNxYQJZ5dHPFBOB8cb6bFqei9r6jqhrcddLyfJ0BZdoN9wSI4HpurF7mqMI+0VRLL7KR4wEaOHD2N/7eYlxqEGth6KuZftpgCqReiqzp3iYWcc4YtpITAht96JMrLpHTS/eSQmD5syX8AjhqlOwxY7qMqna/gx4TEfbYA3ZGKC3B8k5xVWvLrtUONx10pieHuzOTFDACS6QTva6eDv5D2AV1JQYtQoSDJ5Wd8aOWrMR+AgSbRNaXXnUEvm75cESIcPrKXLNdvKKjYjx7RZwIhahM9bQYAdtkC5r1WHtQ1EnW2/0LFKKxszucmOa9eKT/z+yIdGbccp82XeC/rzD9rHfPBvk4DRRFmpQX+5poXzFa55Cg85T8XrqDHeugSi9UcqZW80IVGrOy8ZcI9EmmuHqNvBM4PgGN35Z+vW+1KGzoYhgxUk0lMPpD+Ii6700xx+cwc6Xh68pWUk+f95P9chaUjSeJvJ+Pj1FR6bKVpwfn4Wo4fKcbvTjF57p8Oqwg4eze+sasjSLgnUFDHLgV48K8MPQNY0Ec939VAgSbNbwFr4lB5DpTgfD2ciEA1/JgjD3EG3QOi2EvVzbOFFoC//Y3QSPV+t6AVYApGLDkPvVzMkrRFIpcOrDMmZy2hZhh4hIHxU8hXfvJ4py0SYbM/4apuLDYlh8rNBHhwupatKsgE9iTKvKKNXyTzH6QLHUAOm4vJY8+lfwJ0J/2eKa0VI9Z1DhGbMaPYyfy4lW1FC35cWprjqq6X2I52tzZwSE5zzlON26Yrd210SU2WsYn9Dv+Zn6PqPJ72NjoFEnRCXqJFUzblLO96u8ImSnAIFFONjCImO6GrJu8HJDoz13jR4zg6WOMjgRIzWYjj4cL0Kfo26sXRxZ7+yLlx8onRRbHdBvbfS35RnD0T/s/cVmx5NwX5nIHfMWI="
+}

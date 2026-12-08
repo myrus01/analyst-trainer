@@ -1,0 +1,32 @@
+{
+  "id": "C09",
+  "level": "C",
+  "title": "exp_banner — z-тест для конверсии",
+  "source_company": "kaspi",
+  "dataset": "marketplace",
+  "tags": [
+    "ab-test",
+    "stats",
+    "cte"
+  ],
+  "tables": [
+    "ab_assignments",
+    "orders"
+  ],
+  "description": "Эксперимент `exp_banner` шёл со 2 июня по 13 июля 2025. **Конверсия** — доля участников, сделавших хотя бы один **оплаченный** заказ в период от момента назначения (`order_ts >= assigned_ts`) до конца теста (`order_ts < '2025-07-14'`).\n\nВыведи одну строку: число участников и конверсию в каждой группе (4 знака) и z-статистику для разницы долей (3 знака):\n\nz = (p_t − p_c) / √(p̂(1 − p̂)(1/n_t + 1/n_c)), где p̂ — общая конверсия обеих групп.",
+  "expected_columns": [
+    "users_control",
+    "users_test",
+    "conv_control",
+    "conv_test",
+    "z"
+  ],
+  "ordered": false,
+  "hints": [
+    "Сначала флаг конверсии на участника: `EXISTS (...)` или `LEFT JOIN` с агрегатом по заказам в окне.",
+    "Конверсия группы — `AVG(converted::INT)` по участникам этой группы; p̂ — то же по всем участникам.",
+    "Не забудь, что участник без заказов тоже входит в знаменатель — не теряй его INNER JOIN-ом."
+  ],
+  "expected_result_hash": "f6b974a686f872f243299dc194b1e7b6e7379575fa8624f0778cdecc432d5aab",
+  "solution_enc": "lHqHBeOHnLptfPybhJpSdAZhcKU0ube9doanviMul4gJFElTepjemqD165HF/6iFRqloNn88t908SBS3wybyO4SdT0hdJz90tTdp98qu2NHuMUQMOeHGrSVujbx4ozRy8TEXGtJYPV7ikG2XrXVtsYUpFUjNUvHyZudjclUfvf3mOUo3FjgC7cyBw7hGPKgvTi9lfnJ7SArY70MB9UXetNIFjfB6+Ss/rEoCcTB3iJCxVkorg1sTpeM0QXPQq0F7uZvOcCzZQikhCEgS1bFLDy+rWXRc6zQEinMpvp6Cxu0Y8ieqfAZNT28Uoede9gdNdh6n7FxV3qOiOK8Tx8VWe0dvik9eDh6P8Ld356eMDKBtLvN3f8dmQI8TwbtbiD5EowMezO24mcSORnN6Y6li6zoMlXKSOzCCJNhw/6CvMI6gF6FOXPwmF42wJ9TCjWChp3KHCdH+A+MXE5jlHwRPOSeZ9T5IFRGsvEKqjEHhAT5HYJAUmV4oJyAMAbk04dVGtiOMLAKN81Cs430KFZDgrhwz0HXtjvPrdHxdLJx8QOA2HE3CFBTfNnZ3Ei3NuhsKD+WS4+meCy7sAMWJa6wYj+8z+S+ETl0fs9955auqY5C2H1v3n9WFmgyKvVSptImVw7UmTxOc2/9keiw2JF1VZxZKx359SibzuU1Vg0sqWwBi1jHXiyntISRgZUZHUD3Renjq4FzzlMVDpMpcM2x8/3Icc2elWzq8hbUe1i2nw3sGITsaVtOQrRa5mV7tZtZVeVzxe/tF5jgWZDDf6RWJB7l8oEaUu5+u4RYtc1EzTIym/ycwn16AqJ6gyujqkxMaqNPFSVrJaO+ZUw07l+k6GW1MGipO+XRqbwDjBawe3TbV0U0hyJ+khU1u7V0O5wKnHp7PCo3vqkTPAA3O4m3O+oYG4msm41MpDiHKCjlDuQzADttuY6dYhid+Y6mEHeuPRrwobh3H08wTS66PBlw+LuCxpid8OVQnM3jUISkMfstNHXP6v+ia3NlTGwILKANp+8Nwd3fEKW/Cqohxhp0UudcPu368nktc6mtfKFmbtuhw5Lo9vQYoKRaGH+hoUACNI7HxRWsNqA6cM51A9K4tJp81CFw153UhImgXVn0YDe8ontyWs5+8kQWiKDRtK/S0nwemx39Oi8gFXL1nFjONJbYmHWDjUgCMP0yTU3DlYvcL0Fz2aA=="
+}

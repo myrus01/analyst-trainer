@@ -1,0 +1,58 @@
+{
+  "id": "P28",
+  "kind": "numeric",
+  "topic": "expectation",
+  "level": "A",
+  "title": "Чек после скидки",
+  "source_company": "kaspi",
+  "tags": [
+    "линейное преобразование",
+    "матожидание",
+    "дисперсия"
+  ],
+  "params": [
+    {
+      "name": "mu",
+      "min": 10000,
+      "max": 30000,
+      "step": 1000
+    },
+    {
+      "name": "sigma",
+      "min": 2000,
+      "max": 8000,
+      "step": 500
+    },
+    {
+      "name": "d",
+      "min": 0.05,
+      "max": 0.3,
+      "step": 0.05
+    },
+    {
+      "name": "B",
+      "min": 500,
+      "max": 2000,
+      "step": 250
+    }
+  ],
+  "question": "Средний чек — {{mu|₸}}, стандартное отклонение — {{sigma|₸}}. В акции на каждый чек сначала действует скидка {{d|%0}}, а затем ещё купон на {{B|₸}}. Найди среднее и стандартное отклонение чека после акции.",
+  "hint": "Y = a·X − b. Сдвиг на константу меняет среднее, но не разброс.",
+  "answers": [
+    {
+      "key": "mean",
+      "label": "Средний чек",
+      "kind": "number",
+      "rel": 0.002,
+      "unit": "₸"
+    },
+    {
+      "key": "sd",
+      "label": "σ",
+      "kind": "number",
+      "rel": 0.002,
+      "unit": "₸"
+    }
+  ],
+  "solution_enc": "aUIV23OLqaXF+AuEB5AO3x+idZ9hdwXhLzZ4vxmpChWuwsMbnM1QeBhGG/vu/VpAUB5YCezU3e3grUVV77tyLimBSt8xKdhxQMPseOran6VB/XCF48SeY8gF1zAJCs4WVGTHznABGexHQDrvFd95OhcPPpYVlIqSNCmoUqieVzdFPu88Juzf3SDPuQodYx1YT/i9BUuZyG67+8ft85Pyk+Wn4BFlmkfUfJ4q60P09yyudT90uuAcV8opo5iyFkI0gtuUPDWMeN3Q0G7lBxJAqBGwWi4VPYV3okxIkdjwRw9JU2Z6d5mV/SVqF1n/7Am94mUS92NnHPXFZE3d7s6ihmHLcYPa9KKwbAO0lGSHobOxKpglMJMO9VxndB+WjqUwy9Ze0sKvdxGXvVkHMpQvOEm73lUd3Ns4v1G2rUim8bx0uXSiPoQpdghQHZIDsjKmfNG2MWQEqrcguOXvE26xWnWLuRRr7crR+lqIBsN8wpKg6pteR0SjfS+ZJMoTmYyFZFqZMKzGtTW11k48ls54df+dffVj7ya9TSxQzoNCNYQEuXSS9FqEFqRO+iqUEjxcloZTkJD+IqJ5AXlsjECb+DISyEtfbWIHONnJcxzqLXZJlz6Sh8wGlrMjZ5OdX252OiXpMdXjzn3i3f1v7HTE3/DbycROj/HilMH0/uUXBEikPWQ2GdNGOZ89DmXBrngop8gOzg1wiXW+arJPPNAyEOhLJgdTp1CPDQnR1bPK79IwGqogPMbAGy08T+Fu8VvpzVJZ2Klbu1jRodsvUo/kYsPQ4hGG1+fWgKWjXPzi2y64QQnLpcXSpP/CQJ1rMDWBZWNKma7Jmi3HNFrANYsyD6MAwZXNpQI/cbQxy//lpcWUTWSVYu1pj5SO4Z7EQ1vqDfEZ7C24B9CUsl5JnilyByDIAFSCxB+Prcln71SBJUcNxXyByJY4Pokc5do3jEvgxBk+3nacfaOYKC3JS9KLgk8VCNoV1fOwizVtzeYgk3IKNSe9uXm5eSaP+7uiSIlrPnoEGs8qpC3SUvdGFJoxa5KypoF19vUwiZ9jBQ9mYUjBu2D7QZIsEKlg0NporIn6+LMtvLiIW5Uf+fMrRoJ8l31jbxnJC2jwc/W6KYxCmG6DVMjRb4VnXpeFAzu2v/IkABEaPO4hEwHIDacfac21WJ41yL1bscchE8TSgAGmUuVOiAKyBYFgwxoq0qwbcL3MscZfa2IJ0dBwoF5fJJ0zL0o4z4Yn9lIyrrM6KpnEO4zjD4kO"
+}

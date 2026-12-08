@@ -1,0 +1,31 @@
+{
+  "id": "B05",
+  "level": "B",
+  "title": "Воронка view → cart → purchase",
+  "source_company": "kaspi",
+  "dataset": "marketplace",
+  "tags": [
+    "funnel",
+    "conditional-agg"
+  ],
+  "tables": [
+    "events"
+  ],
+  "description": "Посчитай пользовательскую воронку за **ноябрь 2025** по каждой платформе (`events.platform`):\n\n- `viewers` — уникальные пользователи с событием `view_item`;\n- `carters` — с `add_to_cart`;\n- `buyers` — с `purchase`;\n- конверсии view → cart и cart → purchase в процентах (2 знака) — как отношение уникальных пользователей.",
+  "expected_columns": [
+    "platform",
+    "viewers",
+    "carters",
+    "buyers",
+    "view_to_cart_pct",
+    "cart_to_purchase_pct"
+  ],
+  "ordered": false,
+  "hints": [
+    "Одним проходом по `events` посчитай несколько метрик условной агрегацией.",
+    "`COUNT(DISTINCT user_id) FILTER (WHERE event_name = 'view_item')` или `COUNT(DISTINCT CASE WHEN ... THEN user_id END)`.",
+    "Ноябрь: `event_ts >= DATE '2025-11-01' AND event_ts < DATE '2025-12-01'`."
+  ],
+  "expected_result_hash": "c17132a4a6187433203bf8c7d69a4489ab864c580719c118975996668e5d9e94",
+  "solution_enc": "xxbc9cHN0iYnCl6XdZbsMJsPxFJ3CpVeAuQYw1LGVehLdiNjlnpxc7IX8O/NhYzdpPVvpdxPIKzZA43YRgcznRVqLOaUzuC/u3YbHiWOXTG42hViP2ciw9jQgz+/bqdM8Ks24sv67iY+aplcheKDzdlDy9nLbODPd9wj2csZfrkaowyTl0IeKrazdbCFTt6Mch9kMFVK6HMplll3vGa21I9e2qFSCM59ZmtkWtj/fFPG2BxUxE5JeQuK5m2ovccGJWbE3R/a5+QaVpAIN5ybOTTbnsiwSWoBLeNqWS71Q/OD3caFniqhRL1JdlYDiMaL0WLyD9pz65NNkq+IdpFtEZVKoIBTj/v+3zc3luASGbPnfLKv5evvkL9XUI2cAR8fU6/DllsYb+2J5WaWZck3El7sKwcvKTZjJSvDI9xB2PImRwcGe/MLMk7+S704CnFlkAUZEAWyFEQAEOfK97F4QhUND7Jce6jm3s3eGcj+fK219X4bcVGbBRhE11iwlsW3qfkhxscBJLOj2jb97zQWBshiJaHiCYbGdQZ951COdkkDYq3crbMFVAIMjsaORvmc2oeNzScV2EzIvn6lqzogCOwr5c5qcuah06lhRYUmn103r4zxeC3TUcllj/zHBJUfmrlmCPoJv6hriGGasxBpvJlB5OnubcN29ct+UPM4oZ1IJz7qMu91ZAqAn5f+GiyRRer8tKBKObCzKi4+YRpBXccQE1AjZSgiH+7RlyoCl5TVsjaLHcKlEw7nXQ=="
+}

@@ -1,0 +1,30 @@
+{
+  "id": "M12",
+  "level": "C",
+  "title": "ROAS креатива cr_13",
+  "source_company": "zimran",
+  "dataset": "subscriptions",
+  "tables": [
+    "ad_daily",
+    "funnel_events",
+    "subscriptions",
+    "payments"
+  ],
+  "cards": [
+    "roas",
+    "roi"
+  ],
+  "description": "Окупилась ли июльская закупка на креатив `cr_13`?\n\n- **Расход** — Σ `cost` в `ad_daily` по `cr_13` за июль 2025.\n- **Привлечённые** — уникальные пользователи с шагом `landing` через `cr_13` и `ts` в июле.\n- **Выручка** — все платежи (`payments.amount`, вместе с возвратами) по подпискам этих пользователей за всё время данных.\n- **ROAS** = выручка / расход.\n\nОтвет — число «во сколько раз» (например, 1,25), не в процентах.",
+  "answers": [
+    {
+      "key": "roas",
+      "label": "ROAS, раз",
+      "unit": ""
+    }
+  ],
+  "hints": [
+    "Три шага: расход из `ad_daily`; пользователи с `landing` через `cr_13` в июле из `funnel_events`; их платежи через `payments` → `subscriptions` → `user_id`.",
+    "Платежи берутся за всё время, даже если оплата прошла в августе и позже: это ROAS когорты июльских кликов, а не выручка июля."
+  ],
+  "solution_enc": "Am+w9pNRZVcfoU/hKIW/lLXcRHJM+HbEGzaogT2MLOzxTSCXcO0om+cgvYvfi86SsqAFSO9rOYJ8HyvLz0d/qncX1oTdkbsXySfSVX/k4Qfi8IF28Afuc77uIx6ietijeDo5doSkyYGeUBxqTmuNnCSEL5JgBRODEpD/8gZFbJNcL5nnQcUkE6VlG5N3JngL7ZmmOIlGiStjOo/FM58ZcNsUJkoBbJU4OXOJa2hkeEipg5sJ+eEY+8+2AZw/SWypKB/S1eFMbcuc6vkYewWVh9SJmbyLfbAhcLcVzqp2BFjXb0aHQyC8wpeYxij8H14Q3kVSIT5C8HwChkPDzcy6Q5DGugHQq4jlQSbqlmj/v1Mznrm6PkOkFLfGHOoLUaO1vEcrvRoICHB4OQOObL01ZDyzOt1Ns2iLQ3MeCxS/YtsXrKk+2Q9yNb9hrsxAmICGgSKlX2eaRkq5nMZeaJmXTLKmeKAQDHuT1HlqSxq4sKV8o53Kb3zNzzGmErMuzh6VLDQOQgAuO0hCAkSckltIVsWJJtJ/Y3R3RP9xe9ZJja+ztDc+RuUjk3B0jwwM6+WNjPdeosZO4GIVOV4ZUgsO1BG7ZRIz506JNqGymc8iCMgE2wqezgIXzA4yFGqrTcSLvOCvxueejbepnDjrutBpItzINTU2KllIzRi+yAv0+VriQcg/6qPmbDTqCUvqvV53UZorYxUiOSekhsRYjzZq8l2yan6JZcE="
+}

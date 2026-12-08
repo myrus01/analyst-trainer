@@ -1,0 +1,17 @@
+{
+  "id": "mrr",
+  "term": "MRR",
+  "name": "Monthly Recurring Revenue",
+  "ru": "Ежемесячная регулярная выручка",
+  "group": "subscription",
+  "order": 30,
+  "formula": "MRR = Σ месячная стоимость всех активных подписок (годовую цену делят на 12)",
+  "meaning": "Пульс подписочного бизнеса. Изменение раскладывают на new, expansion, contraction и churned MRR. ARR = MRR × 12.",
+  "counter": "Churned MRR и net revenue retention: рост MRR только за счёт новых при высоком оттоке не устойчив. Деньги на счёте: годовая подписка даёт всю сумму сразу, а в MRR — по 1/12.",
+  "note": "Разовые платежи и возвраты в MRR не входят.",
+  "related": [
+    "churn",
+    "renewal-rate",
+    "arppu"
+  ]
+}

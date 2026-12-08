@@ -1,0 +1,14 @@
+-- Витрина sales_lines: одна строка = одна строка заказа из order_items
+--
+-- Колонки (на эти имена опираются тесты и дашборд):
+--   order_id, order_ts, order_date (DATE), status, payment_type, delivery_type,
+--   user_id, city, platform, acquisition_channel,
+--   product_id, category, subcategory, seller_id,
+--   qty, price, amount            -- amount = qty * price
+--
+-- Правила:
+--   * строк ровно столько, сколько в order_items: join не теряет и не размножает строки;
+--   * price — цена из order_items (по ней прошла продажа), а не из products.
+--
+-- Источники: orders, order_items, products, users.
+-- Проверка:  pytest tests/test_marts.py -k sales_lines

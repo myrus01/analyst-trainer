@@ -1,0 +1,32 @@
+{
+  "id": "C02",
+  "level": "C",
+  "title": "trial → paid → renewal по когортам",
+  "source_company": "zimran",
+  "dataset": "subscriptions",
+  "tags": [
+    "cohort",
+    "subscriptions",
+    "conditional-agg"
+  ],
+  "tables": [
+    "subscriptions"
+  ],
+  "description": "Когорта — месяц старта триала (`date_trunc('month', start_ts)`). Возьми когорты **июня — сентября 2025** (более поздние ещё не успели продлиться).\n\nДля каждой когорты:\n\n- `trials` — число триалов;\n- `paid` — оплатившие (статус не `trial_cancelled`), `trial_to_paid_pct` — их доля от триалов, %;\n- `renewed` — продлившиеся хотя бы раз (`renewals_count >= 1`), `renewal_rate_pct` — их доля от **оплативших**, %.\n\nПроценты — 2 знака. Сортировка по когорте.",
+  "expected_columns": [
+    "cohort_month",
+    "trials",
+    "paid",
+    "trial_to_paid_pct",
+    "renewed",
+    "renewal_rate_pct"
+  ],
+  "ordered": true,
+  "hints": [
+    "Всё считается в одном GROUP BY по месяцу с условными агрегатами.",
+    "Обрати внимание на знаменатели: trial→paid делим на триалы, renewal rate — на оплативших.",
+    "Фильтр когорт: `start_ts >= DATE '2025-06-01' AND start_ts < DATE '2025-10-01'`."
+  ],
+  "expected_result_hash": "2cc52a1b50d4ea61e1bc3bee02be415ec52833fd0c79f4d0c3c1b2390cd95214",
+  "solution_enc": "NSPeCEH7K3ZSw2bdSjA63oxLDrhu1iO3ud15u93+Urxar4D1n0gsv7WO5zK1A7eL4Wyh6Ej9RYK/Mn7cG1OZuji3GIQPezf24pesIx/A5jemNzNFZ5095CGEh0WahMQ6p3YjXGZ7KRgsHowDPkl0ML8OPu2nuHACE21M9mE0Z7JxS6A236SwXvWWY3bD/lt5arorx31Nn2P3KY5ZeAohO/32/wQRg9PT5asJShjGGFBM/SSeDtm10Njdk+Ii8Y0ECpfnXCsTTMqEEN6+hG6UA5cBIRv5mUFROC544OIxxLVjlj1uRnzspdkOQ8IgRmWZtS5v0pRxlk0tYaO98Jqc0pjfXyss7IX4NseO+zgXXrMTVBaWwEnvIvrH4uFBAV2IBTG4nLOY9/Pr8i4IYdUA14LFxqpUGpPR3o2s8yMdk+9dqIXiI8lTlLplD5MER7h7shhPP+DFi1omUOoZSOgifKGUe1TbTUz1QBo6pRX1TUEbtTM6w3ar+6coeFn8VkrVPP4OoaYjFKB281/lGkC8wYx2bmP87+UYWRd+KTmer8SA7rXxH53lN+rtbSbq9tW4Kst8QgwRFgh8XQ/vpLmfOruQkrtRI4reJ8kDc56gvL7gePUE0HWYEcOpm3OqdjeeqHmX/aIevbDzzO9nbPBKaoAcVB0DcdHYQ5y/ib6uXLjJd+FH9XUWSUeryr17gF2N+Tf4zjVFJzHyTEBSOlCfiIn+eIiHlvBZEYGT3+jaWDArcBEKFNWQGPfD9UFWluIQMkkYSuRsPdXb3oM="
+}

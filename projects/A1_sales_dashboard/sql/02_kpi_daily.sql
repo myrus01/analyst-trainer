@@ -1,0 +1,14 @@
+-- Витрина kpi_daily: одна строка = один день, в который был хотя бы один заказ
+--
+-- Колонки:
+--   order_date                      -- день заказа (DATE)
+--   orders                          -- все заказы дня, любой статус
+--   paid_orders, cancelled_orders, returned_orders
+--   buyers                          -- уникальные покупатели с оплаченным заказом в этот день
+--   gmv                             -- сумма amount по всем заказам дня
+--   revenue                         -- сумма amount по оплаченным (paid); 0, если оплаченных нет
+--   aov                             -- revenue / paid_orders; NULL, если оплаченных нет
+--   cancel_rate, return_rate        -- доли от orders, 0..1
+--
+-- Удобно строить поверх sales_lines: она уже собрана предыдущим шагом.
+-- Проверка:  pytest tests/test_marts.py -k kpi_daily

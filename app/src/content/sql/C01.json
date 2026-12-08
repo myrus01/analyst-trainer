@@ -1,0 +1,33 @@
+{
+  "id": "C01",
+  "level": "C",
+  "title": "Недельный когортный retention",
+  "source_company": "kaspi",
+  "dataset": "marketplace",
+  "tags": [
+    "cohort",
+    "retention",
+    "dates",
+    "cte"
+  ],
+  "tables": [
+    "users",
+    "events"
+  ],
+  "description": "Построй недельный когортный retention.\n\n- **Когорта** — неделя регистрации: `date_trunc('week', signup_date)` (неделя с понедельника). Берём пользователей, зарегистрированных с **1 сентября по 26 октября 2025** включительно — это 8 когорт.\n- **Номер недели** события = (понедельник недели события − понедельник недели когорты) / 7.\n- Пользователь **активен** на неделе N, если у него есть хотя бы одно событие в эту неделю.\n\nДля недель 0–4 выведи когорту, номер недели, размер когорты, число активных и retention в процентах (2 знака).\n\nСортировка: когорта, номер недели.",
+  "expected_columns": [
+    "cohort_week",
+    "week_number",
+    "cohort_size",
+    "active_users",
+    "retention_pct"
+  ],
+  "ordered": true,
+  "hints": [
+    "Шаг 1: когорта и её размер для каждого пользователя. Шаг 2: уникальные пары (user_id, неделя события). Шаг 3: соединить и сгруппировать.",
+    "Номер недели: `date_diff('day', cohort_week, date_trunc('week', event_ts::DATE)) / 7` — разница понедельников всегда кратна 7.",
+    "Размер когорты посчитай отдельным CTE (`COUNT(*)` по cohort_week), а активных — `COUNT(DISTINCT user_id)`."
+  ],
+  "expected_result_hash": "d842823d21c2309e51da4d31c5bdcd8d6f8c987f7728728731fac63c1e96ec95",
+  "solution_enc": "/ONXfmmO/BVK14RHVtqowZ65NeAUc2w8Fvc4F7SnZwmIl/IjA6nEz1QPSwakPEH3Sjp9lDlt22F6k4BcLcOYp1gDwoz/4gtrVzT42hXqFQ/+0x4vXEQ+BhzryauElvo991J6jt7/WX8A4w03d9gU3oiK5oq8gD/aJL2FlNjG6aP5z3ATUd2yH0lOXUrmYEFDZMwLKKf97I2SLU1S5hF5ZpFdoGr/C1UusD/pod0JONrTGuWr9ly88z2eCcWHbqBGVZykf0CGVFgXbgiZz8e+gehftC7ELPVMmmOfui4yig6PkWv5iA3lvzTMySvBG+E3t1FLXB3i6rDxbxbSZQNv/kk4I2VaAKL2otvxWG/mMjv5/9eJgemlVmhI9aBpNu1RWPsPz/mmc5SDBe2Xt3cM9z5qa7YrTQ77yO8xsuvvYC5QfTNWM+Asxt3WsBjMoswfK+WRBAHGxmOiYutHqilzBDTKfdy1ZVfelkYUKvetYFWCJM4AcmmtbpTdeoRuCcV/KDZ3PXNjmb2S5pPJMVvUC4T96KFOjqGYnMk9+ZPP5ERdYUQcbrMDLcWRWJsWahVI4GoIBJYzKkvoRunE7xzemB/DSxiV42gmknHkceCxh+Fu/iklo9WIXwjgUGCc/dtdpilTTW6Je9OKFNboEFdcieovbvO3arLslCR8WjGWXGx851FMQnoIf+ebZM/qPSiLZGBBKG7D2Ly9O6VhPXbua2QuPCfsbyzWH3lHXrfWogFuXxzwdjWkXUXunE8Bvd1NsdVTFhxDZNegYD+vwf5wBskCWvq74LwJ708guWJXGXrfGcVFghmmAf2NC+IKUjIdWte4+qttsEM5Dh/ABVHjSDjgI/DngRAwbzm45sfd/YqqGtc2BIVC/vuyr1WtPRkiVF1wAoJf4aTfJWiBbPTB1osQwEnYczvLm5KAGae7FA40eYqwyT5esU3Sh+LCyN5rmUsWo19YX7x9fc2lnkI+SkBeUvMR9AhmoGxblz7IhUDjsAB5g8ZPNa29FhsGAAv9p8vfKVFApORsvKu5SaTtevfXJ1UZ71y6uHgezyIlZmNywhtE1uyp9iyyLTNyzjIXgwPs021ZNU34WdWEj+TMMimSzTOWuXY="
+}

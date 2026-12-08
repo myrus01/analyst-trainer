@@ -1,0 +1,30 @@
+{
+  "id": "B13",
+  "level": "B",
+  "title": "Деньги по месяцам и типам платежей",
+  "source_company": "zimran",
+  "dataset": "subscriptions",
+  "tags": [
+    "conditional-agg",
+    "dates"
+  ],
+  "tables": [
+    "payments"
+  ],
+  "description": "По месяцам платежа (`payments.ts`, первый день месяца) выведи суммы:\n\n- первых платежей (`initial`), продлений (`renewal`), рефандов (`refund` — суммы отрицательные, выводи как есть);\n- чистую выручку — сумму всех платежей месяца.\n\nЕсли платежей какого-то типа в месяце нет — выводи 0. Все суммы — 2 знака. Сортировка по месяцу.",
+  "expected_columns": [
+    "month",
+    "initial_amount",
+    "renewal_amount",
+    "refund_amount",
+    "net_revenue"
+  ],
+  "ordered": true,
+  "hints": [
+    "Разверни типы в колонки условной агрегацией: `SUM(amount) FILTER (WHERE type = 'renewal')`.",
+    "Сумма по пустому набору — NULL. Замени на 0 через `COALESCE(..., 0)`.",
+    "Чистая выручка — просто `SUM(amount)` без фильтра."
+  ],
+  "expected_result_hash": "e677d8f6872fb462c894b288cd7e9b8cc8eb1361537263fa3f003d0d5d61887e",
+  "solution_enc": "trZJ4CXlMErGgXzyJ93k4dY8n6hMjmAK/h+YL9hIoCD6XeLsIUhrfGbZxcrFNWX2z1Ji66F7O0MFBwFHP2nUNln87Vq6WAfvwlcJhB0RH/UbsWHXknCO2+8cU64eh7qE2YLDS4LfRxUZYGjT58qIOiz5HXyftPnPhaqrCYYigS7eu2zCBY32S0VlmyXCiB9VFeQ72soQzgbs1TsK7s9Jui58robIq0ok639qW8bjE75qtRSmuQX15YlX1GtwCTOlBjk4Sg84q3ZGqGAzZYDFD/q0BFCGseDGTrEe/doEL6ZTCoSu0ziWntRoHpAnXburFR4zcPOpG84hdDfb3BaQS1dgQPiNqgiiUc1zV7SomJKLGbqBnPqk6wuLlj22scjg8b2XKRYyskeZ5WPiYhyVvQB/8pthgat7GLo96T4F4NgZBQidBxPLA3+GPPXGwaLDUawDhVhBE3ObjTvnw8uv+g+bW0CB2OlkQ/QdW0kc3VsK8yreWxT1jfz+DKzdFASvfRgLTLUfWZLXR+43wQ=="
+}

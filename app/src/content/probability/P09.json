@@ -1,0 +1,68 @@
+{
+  "id": "P09",
+  "kind": "numeric",
+  "topic": "bayes",
+  "level": "B",
+  "title": "Каналы привлечения и триал",
+  "source_company": "zimran",
+  "tags": [
+    "полная вероятность",
+    "Байес",
+    "каналы"
+  ],
+  "params": [
+    {
+      "name": "a",
+      "min": 0.3,
+      "max": 0.6,
+      "step": 0.05
+    },
+    {
+      "name": "b",
+      "min": 0.2,
+      "max": 0.4,
+      "step": 0.05
+    },
+    {
+      "name": "c",
+      "expr": "round(1 - a - b, 2)"
+    },
+    {
+      "name": "ta",
+      "min": 0.05,
+      "max": 0.12,
+      "step": 0.01
+    },
+    {
+      "name": "tb",
+      "min": 0.08,
+      "max": 0.15,
+      "step": 0.01
+    },
+    {
+      "name": "tc",
+      "min": 0.15,
+      "max": 0.3,
+      "step": 0.01
+    }
+  ],
+  "constraints": [
+    "c >= 0.1"
+  ],
+  "question": "Установки приложения: {{a|%0}} — из TikTok, {{b|%0}} — из Meta, остальные {{c|%0}} — органика. Триал начинают {{ta|%0}}, {{tb|%0}} и {{tc|%0}} установок из этих каналов соответственно.\n\n1) Какая доля всех установок начинает триал?\n2) Пользователь начал триал. Какова вероятность, что он пришёл из органики?",
+  "hint": "1) Формула полной вероятности по каналам. 2) Байес: доля «органика и триал» среди всех триалов.",
+  "answers": [
+    {
+      "key": "total",
+      "label": "P(триал)",
+      "kind": "prob",
+      "tol": 0.005
+    },
+    {
+      "key": "org",
+      "label": "P(органика | триал)",
+      "kind": "prob"
+    }
+  ],
+  "solution_enc": "S8PSc3V6zgD219FMjfbcqe48Q4SWepA2GXjnCDmmsg6v91o284CxnweiAl9GorvwEl5TZ7ufiwtTfSEgCWz93f0GFkJ/GQSTR1HI+Y/gv9TY7uRQnY9gmSV04TXBFBbt9My3XAaS877oBZdorb9NHLA3/6eKvoF+AiLDiLxkOcH+NyqE6iHDKJb+x94MnZNAFTHqatxD4tccnERlPe0i42DelY7PK6mzZxXWj87hJQazyoGP6UyWaQ1VTv5TXYArXkEqmfANMr0YEl3B1j3voLDQpdmcnCKzCn9mzk1UtgO07ZiBvTDT4kgi/d/RvobAAEBYZqqQ/79iuyuKwB4ua205ITpWPp5xQOBIOOh62wEKZYKkDxlRAHHFCF/KsiwiLqnnDCeQ5o0QE5nj0i2haZ3ZU/PCVne2+QgW2cpyDCaS8H1ynHk6f1DGRH7Gg6EZah5xbYvkNWpszevBBDefneM0UqjftEAtPlsk4y42pjoQKtZU9epmVykzXpDmhHYD4CcCxaCrd15xQfG3LDGQZJN8zPpMeHVj8kvSoALW0BZ4RY5xVGZ0UX+Pkvo6b/b1HmL770u991GXf+Dw/dS58Hsbt0qMKVoGdM7CJZ766pkgZD0bW6DxMrgX+UQMROllbQvI6gOgjA3kxkntmZ7kfJ+85XJDvqsUGT7lS/nekFct9KUcIgvRg3riwS/kT4imkRHClaVJ8zPu8vlSzBpRlKcMRMKCg6PV1xiVj+aI3UUS1swkSyvOTDjg7a1IVlFlRL76L1knKLF4PTtINUI/tmQ2iZwJn1Yztb9Cbd8C/sI8mXwV7AGl//0HtjVvg9DeqJVOdwDbNtDwW3sWxHzJPENyWm8XA6KeH+DMSbOBvDhQn77LIPPHkz+zb8bF74Ka3xjKjwKuFepitOwKCf9MkHP/ogL8zeiI4CGEM15qFVnwn0OpunUGm/5DGcrX+KLTC3EFYCwUw7iz6yvWZBy1CtvR+gGrhDcafdDHKqaDaHOQ1HUdUX1Dy8MhQFUCmn8zZ9xv92AKuncX5T5+/olt+NhUd/mrRpcXue2uvjZmld2v6fZp/zyGLEN1Y73vngbly44vEuG0k9QK8bSbUQbc3Zfx46Cp9RlUzoOWk3pFFhnxwKqtxLFkzT3OL63cUjpoK9RfAvpn+y5CjzKQnS3hlyLGSAWGNYmxK37b8RFJ+VcoiZkWLHrR86exyztYvX6HvdAGMWUCoXtdPo5clecLDI9jgwSMxo+bON6/6A9jFrHuQR0+iodcvy9dgyFuPvo6fxBWXsq2XekSduH1YguaoexnjBCGcOK9I3p4jUlmLNpa0RT/xhfCmzvZ9RxF3E/CAYhf66aBxXemdMZMXXGte2NfYiLa1vQxtfZ2K+mZMww/K0/mQFGoRe55KaUHEKdc7k1FnBcGwdmZZsCklMFCNwdX6gp5aIIsKbtlrH0Is1mFkGqMPVQxhwajehajSByw9qRJxg5jwnfmGKlCxsrtSjjAGM2OUrtKMRwXVUAC+eLHNKaDSvJgdliOZZMRLPyYjt0iH1mCyBOyVA8OMTF+xSv/4u+ZwsIgzhUCM2S0CHEf8xARMpRiRXJnAoLF8yULnnPDWEc7TnQTbvU1cuLSHbTsZ6TadDB+pfmTjBSgNUS9HyQaFs0yeiWAdPoWcGYNM79frB3tSOeWDOubbqzD5gk5QN161/e5SOyjtO82sAMawg=="
+}

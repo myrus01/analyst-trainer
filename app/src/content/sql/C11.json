@@ -1,0 +1,33 @@
+{
+  "id": "C11",
+  "level": "C",
+  "title": "LTV когорты на 30/60/90 день",
+  "source_company": "zimran",
+  "dataset": "subscriptions",
+  "tags": [
+    "ltv",
+    "cohort",
+    "cte",
+    "dates"
+  ],
+  "tables": [
+    "subscriptions",
+    "payments"
+  ],
+  "description": "Когорта — месяц старта триала. Для когорт **июня — августа 2025** посчитай накопленную **чистую** выручку (все типы платежей, рефанды со знаком минус) на одного триального пользователя к 30-му, 60-му и 90-му дню от старта триала.\n\nПлатёж попадает в окно N дней, если `payments.ts < subscriptions.start_ts + INTERVAL N DAY`. Значения LTV — 2 знака.\n\nСортировка по когорте.",
+  "expected_columns": [
+    "cohort_month",
+    "trials",
+    "ltv_30",
+    "ltv_60",
+    "ltv_90"
+  ],
+  "ordered": true,
+  "hints": [
+    "Знаменатель — все триалы когорты, включая тех, кто не заплатил. Считай его отдельно от платежей.",
+    "Присоедини `payments` к `subscriptions` через LEFT JOIN, а окна посчитай условной агрегацией: `SUM(amount) FILTER (WHERE ts < start_ts + INTERVAL 30 DAY)`.",
+    "После LEFT JOIN строк станет больше, чем подписок: число триалов считай как `COUNT(DISTINCT sub_id)`; пустые суммы замени на 0."
+  ],
+  "expected_result_hash": "2a428c44b8b29835d81938b657e01f9405126b964106a4cf0b672e5c402ff9e0",
+  "solution_enc": "/EhTa9nEnthPInNrDsi3nS1HMz6LFoyNQ4JB3xiqU1ig/hQlpnuIvwTf0T51Qyfl+pHVg8i1Nwo1+iNYjQMaWGtlqpuda1IMA5xSq1ersQ2rPTwPxDsFM8lvRi9TpNQLTavzGylaD+j1XPW0MGupRm5CnPTnOqDgPeoesYkUaylYX3aD2agx0j1o53208+jqtURsEIl2eJ+QxR54UUNHkLzqNPChTnh0ELRIs/Q5rV9XhOK9XwY4tg+z9O5kKNttfecoo353Pz3H4EktpuXR8eYtLu2yAaxnUf7pove9nppiLu9CAvfH4KJdWVIgPeCQKekRuvJYU0M/m9eZS76ZXDg7IUdZ6K7spTrYB+75FGD7tBvCb7orIUHaiII3fcr4bkm30trNXZxLl8OtaehsdR2CKPzRbXeKvYiIyvgOEw12CnCMcBy4yOs69eoHO4O6nNtNSWztA0Spp/Yo5lMnoRSvJa/5UdzanWs8E0jouPvIGyjV4HaQEB9yL2gW83XUkC9hmzMZwIiozlCs0o7oGVxd8UyqW3OYo5+OG4eh6u1+UlA0z7O3mmxzrsWajtge9pDVQobGjxj6aph4VlkK2SKr7tv4xuqda2OISninJfvhl1FsT4f3xg4eH1tKNoOgFsPMQ0NYl8j4TTgXJa386xjiDuW0t9F45nD28FdiP0WJ4vuWCB2hAhFQX+EVHxZJ97oW8fymg9ieWVH2uRDrO0vY+qJORbn7c4DO7wWqPfW29UALGA0hxyfBiKs0j79FTVo5pQzQbamyc/MIQukTq4tX9/8hdtqkWo/kS6GTrk+Wsmp7rPACfJB5bshCM8ARAjQDeY2LThvDzqrzKNETIUFhQdCMnxbisMGVCFYbYoICA2UkzU0s2Jlf2osWyvS4HFmdxQeOb9EyWvrbKd8zlksy5B9C61vBCJW4IP4/sVjxPm9ppxNzng5xe0B7e5GFWT7pxniMRhSWM7FpWzwMRUJa024n"
+}

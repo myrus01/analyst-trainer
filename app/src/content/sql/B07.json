@@ -1,0 +1,30 @@
+{
+  "id": "B07",
+  "level": "B",
+  "title": "Доля повторных покупателей по каналу",
+  "source_company": "kaspi",
+  "dataset": "marketplace",
+  "tags": [
+    "cte",
+    "conditional-agg"
+  ],
+  "tables": [
+    "orders",
+    "users"
+  ],
+  "description": "Покупатель — пользователь хотя бы с одним оплаченным заказом. Повторный покупатель — с **двумя и более** оплаченными заказами.\n\nПо каждому каналу привлечения (`users.acquisition_channel`) выведи число покупателей, повторных покупателей и долю повторных в процентах (2 знака).",
+  "expected_columns": [
+    "acquisition_channel",
+    "buyers",
+    "repeat_buyers",
+    "repeat_share_pct"
+  ],
+  "ordered": false,
+  "hints": [
+    "Сначала посчитай число оплаченных заказов на пользователя в CTE.",
+    "Затем присоедини `users` и посчитай условно: `COUNT(*) FILTER (WHERE paid_orders >= 2)`.",
+    "Доля: `ROUND(100.0 * repeat_buyers / buyers, 2)`."
+  ],
+  "expected_result_hash": "2dc285c2459737bb9c0e1c5c64e3a57b939187295d228b1e28d6df3f307aa9cb",
+  "solution_enc": "qhevD/bLJK0Wj/8/77Ap3855zo9AAd3uSwN5T/oDgJLQ/f2DW4R7iC8E14rrli1GLJZSNgjoRcM7JVZWsG3q54D/Pjin43xSpJxjIvFEAYB4zpGtmd0YGpYDj0eDB8fepwtrSFrcsXBgjTQ3FPHMM64VQTPxhOr6j8R1m46ktaJepblSsJyM9+9/vtpI8hACeleNdYh1oqAc/0+u1L2IRgkCrWetcZvQKIm4D5F+mH8q7GzONTU2OA6CBRo8YexatiP6jEmYTeJgdjeuUteaGj4dsOztUdQwvk4uSEW/Rtjf5xGikedyPCCfgAxPzLc42EqEbr/wKEIIebT4KSTLtc+nDWAe2x4EJJYcikrWtrN0U5zpnxxV4+dduGdXn8oTJk/D01NZy+9jzvvNIKbXm7ByourJNdaHOEOcPLurX0U9snMG5WdmFYRQuKg+nvldGjoblLzdig7YddsfHmvco7N3e2+UUhmxK3V3J0EHSmTGzJIdfzAJsVrtQ5mRMlCPFzZzWhENlIaiwbkVVaEBi8aX74PkxkQlxTdaQ31oKUf+BK8U6p++XTkCGK4="
+}

@@ -1,0 +1,46 @@
+{
+  "id": "P21",
+  "kind": "numeric",
+  "topic": "distributions",
+  "level": "B",
+  "title": "Порог для бейджа активных",
+  "source_company": "zimran",
+  "tags": [
+    "нормальное",
+    "квантиль"
+  ],
+  "params": [
+    {
+      "name": "mu",
+      "min": 8,
+      "max": 20
+    },
+    {
+      "name": "sigma",
+      "min": 2,
+      "max": 6,
+      "step": 0.5
+    },
+    {
+      "name": "q",
+      "values": [
+        0.05,
+        0.1,
+        0.2,
+        0.25
+      ]
+    }
+  ],
+  "question": "Время в приложении за день приближённо нормально: среднее — {{mu}} мин, стандартное отклонение — {{sigma}} мин. Бейдж получают {{q|%0}} самых активных пользователей. С какого времени в приложении (в минутах) выдаётся бейдж?",
+  "hint": "Нужен квантиль уровня 1 − q: x = μ + z·σ, где Φ(z) = 1 − q.",
+  "answers": [
+    {
+      "key": "ans",
+      "label": "Порог",
+      "kind": "number",
+      "tol": 0.05,
+      "unit": "мин"
+    }
+  ],
+  "solution_enc": "p6eQhkYFCgSDC34ip/ABZsxa4fxjcAukpJRBWErNT0VCz7Vxpup0+Xfv8quwBAtUa8J8ejezBa5VcKkIm22JS/+Q6yNXcLP+2ZZlRl17ulE7KU+Pp45mfL3lfys92MgIJEVeVhDZvbtmwM8BumgPvnL0BfyhDqfm/n+X9lVVm9bu5KEnCPevUDLiMn8ld4gRi5cNrFkUz59Q6A2jP3Z9dPY9S/H7BnEdYskujKlK2Ypd+HwPVh1wf5UOXxEReXkM4WBFnleq0BjPmNimcuFKg/DcDMCQHu2k37SsYI1kzSHczei00tJe/o5H5plq/pqn6aL+e+GSGlElt3zkkxnetwQJIVDe0lKe5GBh5O26QOV18MJ5sqgHimyqLxF+i837GErUtvM209S5Dk8Gpl6AV24Ml8WgmSsbeiwoln+t3K91A54sFzPRWlK9X4ujT22OBGe/jVpsUKECBWrrhTQaAprSflcdJHF2CIWifgoiAV28Zbn0yvxLsUfDQ5gEzwZ6tO6RxanuKx99umnvfmT7ApSB5gr46VAqKVyK2ME/Za7rxZQxHaMCd+poU3dCClQzjJ3YTiTOWofVvNUBk6uaAyJhYnS7jQmMLA1J2Wong/6nRdPKUGSzn4B3Z7NHPg/qEbsNu84I3uHdLpGUvJUI8aTv739ifRHCK6DVHuPzf62wKRIAkfzZGiuMIb+dd9FhZF4C8E6KZZLZj2nYdvslK/Fi6EbL7ed58xfqt4ORZPtGQ/cQTFi+adyl9wu/AAj+amBxqW9LWxlse+n3sLOzdKtZLFM7FXmNwiIw3fq0YyMj4gw1H0HTOv3o2my0YTq8oZqFl6hAoj/8xUdYTUsQN+zrmCX9zhDtgt3apOYUmEk7O7AXPPIS241Ep6rbx1dRAnSyNm2iOJu7cKsjQ12feAECVd2C1zlitQn2cpe9v2pW5WQwZ8zB5r2E+cnJL/EV2o/a3dWW5IF3xU60kHZr2eHrw+6J8eCArPQQRl1w4Em3ZJdu"
+}

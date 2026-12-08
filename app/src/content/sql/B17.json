@@ -1,0 +1,28 @@
+{
+  "id": "B17",
+  "level": "B",
+  "title": "Последняя версия приложения у Android-пользователей",
+  "source_company": "kaspi",
+  "dataset": "marketplace",
+  "tags": [
+    "dedup",
+    "window",
+    "qualify"
+  ],
+  "tables": [
+    "events"
+  ],
+  "description": "Для каждого пользователя, у которого есть события с `platform = 'android'`, возьми версию приложения (`app_version`) из его **последнего** Android-события. При одинаковом времени последним считается событие с бо́льшим `event_id`.\n\nПосчитай, сколько пользователей на каждой версии.",
+  "expected_columns": [
+    "app_version",
+    "users_cnt"
+  ],
+  "ordered": false,
+  "hints": [
+    "Классическая дедупликация: оставить одну «последнюю» строку на пользователя.",
+    "`ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY event_ts DESC, event_id DESC) = 1` — через подзапрос или `QUALIFY`.",
+    "В DuckDB есть и короткий путь: `arg_max(app_version, (event_ts, event_id))`."
+  ],
+  "expected_result_hash": "3fb6a123b969839d9c88db73c42a07812d8615e763f7eb95d2501fd7c7b0ff60",
+  "solution_enc": "YRJSiIx9oHrAEd1BEzkEugMRcQKNl4H8S/+g8KsJociLhycKk4N0KzNSku6t2CaYYKktAJv/w0JPmq9tAAzKwnuxiM19rldT/q4+IKCd6t03HYT+yVDH0bcRrkPvzSL7S76Vek0wuGXcJ/cmEPSle2Dd7rPu2kwZUQnRVu4uEAdmuXgbcweTAwAsqLqENDmJzAvhf9BqvrvdKU/8cMSh43sXL5/fxblqcQfF5IFdnRg7f9aidkRTeYtzcb9L1eorW1+jIrXQOg65IlRBKLAHbZIVsUITzq3omqVyEf1AnTfBxtuemlbLvTEWTP9FGeUDfAXCPZ451S+vpoR8Mh9fmACEqvpE"
+}

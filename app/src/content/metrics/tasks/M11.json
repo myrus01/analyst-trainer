@@ -1,0 +1,28 @@
+{
+  "id": "M11",
+  "level": "C",
+  "title": "Фактический LTV июньской когорты",
+  "source_company": "zimran",
+  "dataset": "subscriptions",
+  "tables": [
+    "subscriptions",
+    "payments"
+  ],
+  "cards": [
+    "ltv",
+    "arppu"
+  ],
+  "description": "Сколько денег на сегодня принесла одна платящая подписка из июньской когорты?\n\n- Когорта — подписки с `start_ts` в июне 2025, перешедшие в оплату (статус не `trial_cancelled`).\n- Выручка — Σ `payments.amount` по подпискам когорты за всё время данных: первые платежи, продления и возвраты (они записаны отрицательными суммами).\n- **LTV** (фактический, на конец данных) = выручка / число подписок в когорте.\n\nОтвет — в долларах.",
+  "answers": [
+    {
+      "key": "ltv",
+      "label": "LTV на подписку",
+      "unit": "$"
+    }
+  ],
+  "hints": [
+    "Возвраты в `payments` уже со знаком минус — достаточно просуммировать `amount`, ничего не вычитая отдельно.",
+    "Делить нужно на число подписок в когорте, а не на число платежей: после JOIN `COUNT(*)` посчитает платежи. Надёжнее найти размер когорты отдельно."
+  ],
+  "solution_enc": "2DH5mXEmr5rVXCu7Bz7s2qGN0q9tyuFAEqEmlJO6z55RjJtxZ80Kbu9fRuz2JAKXcKu8M+0tKetWVKWnvwqwU6k+TOr31GzW3JLElblLR7MFtCePu8QFb9cyyiNyNDrUmWedBORsfYiHHVBojH/h66TNwVefdgNQ4CI2zFqtziiLfZkEuu6Mnfl9Jfrx8KmdkPvj+4luZn20Hv5tapiTqYysnbBBL9YYdVMt/l7IMzyTxKKv0s5AKoV0yfrC2CLt7XST51Djada03ixo75V6AghryQslDriOPzFckr253N0yAdBaddq038wWO0mHlsNx0EeT+Wse7Ao8ASfgaFylyQk1seMmMysIt9uiwZk5ZeJ0nYkCwhKeHhQXdLanyc8RNAX1pOPTsKWpmJoeD2rILgNOV8vHPedgGDJZewt7OogKG1TPyqg18nM="
+}

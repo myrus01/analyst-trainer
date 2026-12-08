@@ -1,0 +1,32 @@
+{
+  "id": "M09",
+  "level": "B",
+  "title": "Первое продление: US против DE",
+  "source_company": "zimran",
+  "dataset": "subscriptions",
+  "tables": [
+    "subscriptions",
+    "funnel_events"
+  ],
+  "cards": [
+    "renewal-rate"
+  ],
+  "description": "Команда локализации спорит, удерживает ли продукт немецких подписчиков хуже американских. Сравни долю первого продления.\n\n- Подписки с `plan = '4w'`, стартовавшие в июле 2025 и перешедшие в оплату (статус не `trial_cancelled`).\n- Страна пользователя — из `funnel_events.country` (у каждого пользователя одна страна).\n- **Renewal rate первого продления** = доля таких подписок с `renewals_count >= 1`.\n\nПосчитай отдельно для `US` и `DE`, ответы — в процентах.",
+  "answers": [
+    {
+      "key": "renewal_us",
+      "label": "Renewal rate, US",
+      "unit": "%"
+    },
+    {
+      "key": "renewal_de",
+      "label": "Renewal rate, DE",
+      "unit": "%"
+    }
+  ],
+  "hints": [
+    "Страна хранится в `funnel_events`: возьми `SELECT DISTINCT user_id, country` и соедини с `subscriptions` по `user_id` — без DISTINCT подписки размножатся по числу шагов воронки.",
+    "Фильтры: `plan = '4w'`, старт в июле, статус не `trial_cancelled`. Доля продливших — среднее индикатора `renewals_count >= 1` по каждой стране (`GROUP BY country` или `FILTER`)."
+  ],
+  "solution_enc": "iMBhsuy4ldB4p9yCFyFbAx/1JWTI3x7jk76MLGJQMw8xD6sbqsWSonpUO8wey8xzuNcesA4TYlJfqV70mGxzyr56fgTfvas+wEYhi8YITsYiZOHJqURIh2vOGw2g0QUtLvJppHqhlL8w5s9Opsvu2ZUHQChXORn/BDEao+Lmsh7g5ZOCcRZGvB+Uj1mC/8AzaWOO/I/lsqs+tzJZ81DmDj7th7lD2aYboyFU9rTGaRhT9aubuNbF1V0zsT/q/sfTFd4y7HSBvR0PVWcdKfhoVMJvAjzaAS/L/311yA2QJrzkMWOV8hfhdylxoK2XkZsRiNb37SM14SmBPpd3ob9usP+od1UZ5H+kH8xY3pDVOCGyjUMcgMHdSHXM/HD5vow1fYP/fhUiULEIUtQHjxphUzSvzKuNd+Nd62vjP8AAEmnV0BjyjqMZmFkaJwNRKh9dDmBpsTdFic8mvwHD7JY8HP/H5DpjSQvQhmNisqCEVwsuowzXW3x/+hdN7xsXZZN3zlgpn0xvr2tTpFyhb2y5m86tgJdwt9ISSssRvx7+uUvfv9fGOWU40Mrov1xX8xXJghDAqr2Ei11KFw67K8jK48C3qLL2WVN2GAmQwt2vcvF9rgKoajQNP7guMhIJzyjW2+uzgeZQyaaFlDda5ENtFqwjDd7AtqHYAGbmLCyV6UhNNI6XzZSwB/SyFcyGRFIP/Fw1lpzQzGAAX7HzECbUa+1QXOergfTkVeKLmBn3fMt6ozek6/yCTS1NpqxAug=="
+}

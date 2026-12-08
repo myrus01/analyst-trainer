@@ -1,0 +1,54 @@
+{
+  "id": "P08",
+  "kind": "numeric",
+  "topic": "bayes",
+  "level": "C",
+  "title": "Сработали оба фильтра",
+  "source_company": "kaspi",
+  "tags": [
+    "Байес",
+    "условная независимость"
+  ],
+  "params": [
+    {
+      "name": "base",
+      "min": 0.005,
+      "max": 0.03,
+      "step": 0.005
+    },
+    {
+      "name": "s1",
+      "min": 0.8,
+      "max": 0.95,
+      "step": 0.05
+    },
+    {
+      "name": "f1",
+      "min": 0.02,
+      "max": 0.1,
+      "step": 0.01
+    },
+    {
+      "name": "s2",
+      "min": 0.6,
+      "max": 0.9,
+      "step": 0.05
+    },
+    {
+      "name": "f2",
+      "min": 0.01,
+      "max": 0.05,
+      "step": 0.01
+    }
+  ],
+  "question": "Заказ проверяют два фильтра, независимых при условии класса заказа. Доля мошенничества — {{base|%}}. Фильтр 1 ловит {{s1|%0}} мошенников и ложно срабатывает на {{f1|%0}} честных заказов, фильтр 2 — {{s2|%0}} и {{f2|%0}} соответственно. Сработали оба фильтра. Какова вероятность, что заказ мошеннический?",
+  "hint": "При условной независимости P(оба | класс) = P(фильтр 1 | класс)·P(фильтр 2 | класс) — отдельно для мошенников и для честных.",
+  "answers": [
+    {
+      "key": "ans",
+      "label": "P(фрод | оба)",
+      "kind": "prob"
+    }
+  ],
+  "solution_enc": "HoouyCFGdQfTY2L8ucMJw8WHpkEi2xj4kVzvtB1wHsXnvec38I2FTcY3Sfx6tmn7+JFR1V1QjTs4ybmCgDkr+FxZNigSakoQVHVk82U36hY+L1MpfkjLUpdckdwYugLmZlmcH6THDntOyW7ME+Q17laFskBtB1u4LJCVBE+nI0gsRGeIzNp0KGzvXRfYdSnmkk9vp60AE/MzXhPY2h0m2oLJzfn9raDvIruVXe7vJlKpbZABSZqCCZ6y0NNrJNrlGTXgVsaXuHU3Z5wZNpZAzjhHcAneTCXLLihWlr6QLA1ehKm4D6LSdONED/LiYOIbz2ze+gcShlVqYuJ0NyAgZ3iEzBOer6gNvo7rZJBVseqR00VEKd9W5g37IhUrKOVrypQ5+T012zfXsnmPnKgbNf9a+ipxKe3j8Q/rw75+7aXkpD65pQt3/NYfDX+2cSuC0V58FfrM28rCT4KLMbYk/fBcmkaSREPLBoelZf1/LZqf3sQ8eNwp1B3vvZ5+KZ6k8Ref9bWMbTCv3wuDbiaNxmmr4wlE+7V2ynUb4bZJRobw/JSxQUtDjsytr0OIWmcHIAU0vDWmgzHGtBHxo8lrnP+3li56iuBVjoBICZb5MtkMvl82wCuYrdlFrMtehcJ8odkntlvpQjicuPSFQeAuitHDUWchcrYElg6TsDUCDrNPKmduA1bQMqwTr05z/bN/JEqrUu860kErhinUSwBT0+21obA3FlOi+KfoFv5MiPV/N+z0xikmQKNdr0aEkuyVauhJCzaWWU+j6XWK0CYYM2z4XKiXYHjswErcGdp6z+/HanWJ0BR+kOdpZgygvKA9SJlobYHphUAiJbkvMbU/RzmeATbobcZqxj1bfV8xlHUu7wTr2HViXCi14ZTEtbpl7YPOB8vZcLbLNXRJDmPuCw7UCbT4zWWBUvsRQ3JPtA31TySNplzvm4xjitT5p2HKSseWUWzq6sOLeGITBqjRrTlX4jwkHbzDNXP2x+9kSMmsqhWZcV3jpChHDlgV+Cowke4P94M6jEg9ZNNsXCh5AY7ua96+6HUO5FEE7Fagd10T+opPqsQA6jhiN2rij0ugvRRonuwa9FbSxb2Ev9f1kKGjJiA2rWxIBJdg1qY+HKN2AELk9vW773+Lg0rVZQNa6U2xS9r5rwIRJbGBc8dxC5Kd0utXQNuO+PAVIM/FbBbpHkm+b47Mo8EDa5gKQVwfURcJDazMV3bywkoNK0IxdX9LEgWFwBHaiJGhLxCYcQ4+q/1kQnmuW0rnjWP9UKrd3W2oi9kATA6nrOMexMbBix6jQeeOggR3RJYvklTwTiSFon0eas2AGAjFKPoVnOPx/yeMsMLNDQB/qN5CPlvRcY29vqAXcyrGI+7RR2zqxZ79H7qtfnQMhvoCQ20Af59TAGeLZWAp14O+lfKVBQLx23XO7AVsyX2vYTV5jkdE/zF1dApEAYKdYziKjWpMUOhmuHDjUtaH3YxbnuyF5N3BhsqElbc0Gkt0T1SiYuQbr0gGIyjWRM9stjjcxfTxj+jgVYhUfjlGWtdnTZskPrh/Brw46TVob8QBE72zoz68Pw6cDgJbM3Iu6/itxsCoH4KUX552S9kxGnS7F6Nd2xwdZmSSgTkg3merHTMFf6HNxC9tjnM="
+}

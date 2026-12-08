@@ -1,0 +1,28 @@
+{
+  "id": "M07",
+  "level": "B",
+  "title": "CAC креатива cr_11",
+  "source_company": "zimran",
+  "dataset": "subscriptions",
+  "tables": [
+    "ad_daily",
+    "funnel_events"
+  ],
+  "cards": [
+    "cac",
+    "cpa"
+  ],
+  "description": "Сколько стоил один платящий пользователь, пришедший через креатив `cr_11` в сентябре 2025?\n\n- **Расход** — Σ `cost` в `ad_daily` по `cr_11` за сентябрь.\n- **Клиенты** — уникальные пользователи, у которых в `funnel_events` есть шаг `landing` с `creative_id = 'cr_11'` и `ts` в сентябре и у которых есть шаг `paid` (оплата могла случиться и в октябре).\n- **CAC** = расход / клиенты.",
+  "answers": [
+    {
+      "key": "cac",
+      "label": "CAC",
+      "unit": "$"
+    }
+  ],
+  "hints": [
+    "Расход берётся из `ad_daily`, клиенты — из `funnel_events`. Это две независимые агрегации: посчитай их в разных CTE и раздели одну на другую.",
+    "Клиенты: `DISTINCT user_id` с шагом `landing` через `cr_11` в сентябре, для которых существует строка `step = 'paid'` без ограничения по дате — подойдёт `IN (SELECT user_id … WHERE step = 'paid')`."
+  ],
+  "solution_enc": "qsUSWOiUZf0lI88Iq4e8UsbKhXlTGT9Bxdq7e9DpjbAvc9ZJLT3SIhFcxvvu6zi1NLWLbruxpQj88/uVvFiiikr2SSFibviKasfcLiWZR435jKKi1yK2V3BSrAPPq3P82MmL4JE0AMsvaNZjzsBGu2hHTxljK7WqHN/ZOv52ipi9Od6u0FqkhXwoiZJDWwFNcrSgBB9Cb4zgo28kVkMCGekYnLvDd6W+3SxKm3m3MafNuQCCGQa4XVTwZkqqpU2QefgeLhH70S9WVRTPprryfVVCw0RZSHUDhrpCwdVFA6ex1wV8b+22G91akFrUaUhgBPzu9iWY41OQdUquFvJoZlXIacUOu4Ka6AZOFEL67pOUHIrZfw1Tqn58CzBz5rwKjQIwkVluRbL89gxZqZHf4g7zussaE8BJAkr7T9mCkX4pgSbp4Nwd56D9iB7wqWTgPEynj5SpjUwt4J5jxMbxFyLBlc0A6kVHFhZxFZEWRhgAA//TaIAtrlxXe4+Pm/E9fj7JW2OIQZ2TfVEeiWWfq2G/1mHLhNN7+2pjci/13GgZ0Zu7Qf94DqnE3VzwI+6KXoN8lANt7kIOEjXtb4IwrvlhMwYyrJl6G8Bz2KOjEkO1LPPQFQ6nMYXjIaOc0J8Uj5OBJC0Qsk2+brhWOYvm2M7reQrvPHxJxawTXW5ihia7imBYz9cOlT39ETtgZxCQBZZx"
+}

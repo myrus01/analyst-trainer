@@ -1,0 +1,116 @@
+{
+  "id": "cac",
+  "order": 2,
+  "title": "CAC подписочного приложения",
+  "source_company": "zimran",
+  "description": "**CAC = CPM / (1000 × CTR × CR)** — цепочка от цены показа до цены платящего: сначала CPC = CPM / (1000 × CTR), затем CAC = CPC / CR. CR — сквозная конверсия клика в оплату: клик → триал → оплата. Числа условные. Все множители — сомножители, поэтому рост CTR на 10% снижает CAC так же, как падение CPM на 9%.",
+  "root": "cac",
+  "nodes": [
+    {
+      "id": "cac",
+      "label": "CAC",
+      "hint": "Стоимость платящего пользователя",
+      "formula": "cpc / cr",
+      "display": "CPC / CR",
+      "children": [
+        "cpc",
+        "cr"
+      ],
+      "format": "money",
+      "unit": "$",
+      "better": "down"
+    },
+    {
+      "id": "cpc",
+      "label": "CPC",
+      "hint": "Стоимость клика",
+      "formula": "cpm / (1000 * ctr)",
+      "display": "CPM / (1000 × CTR)",
+      "children": [
+        "cpm",
+        "ctr"
+      ],
+      "format": "money",
+      "unit": "$",
+      "better": "down"
+    },
+    {
+      "id": "cr",
+      "label": "CR",
+      "hint": "Клик → оплата",
+      "formula": "cr_trial * trial_paid",
+      "display": "Клик→триал × Триал→оплата",
+      "children": [
+        "cr_trial",
+        "trial_paid"
+      ],
+      "format": "pct"
+    },
+    {
+      "id": "cpm",
+      "label": "CPM",
+      "hint": "Цена 1000 показов",
+      "value": 12,
+      "min": 3,
+      "max": 40,
+      "step": 0.5,
+      "format": "money",
+      "unit": "$",
+      "better": "down"
+    },
+    {
+      "id": "ctr",
+      "label": "CTR",
+      "hint": "Клики / показы",
+      "value": 0.015,
+      "min": 0.002,
+      "max": 0.04,
+      "step": 0.0005,
+      "format": "pct"
+    },
+    {
+      "id": "cr_trial",
+      "label": "Клик → триал",
+      "hint": "Лендинг, квиз и пейвол",
+      "value": 0.1,
+      "min": 0.01,
+      "max": 0.3,
+      "step": 0.005,
+      "format": "pct"
+    },
+    {
+      "id": "trial_paid",
+      "label": "Триал → оплата",
+      "hint": "Trial→paid",
+      "value": 0.4,
+      "min": 0.1,
+      "max": 0.8,
+      "step": 0.01,
+      "format": "pct"
+    }
+  ],
+  "presets": [
+    {
+      "label": "Креатив выгорел",
+      "description": "Аудитория устала от креатива: CTR упал с 1,5% до 0,9%.",
+      "values": {
+        "ctr": 0.009
+      }
+    },
+    {
+      "label": "Дорогой Q4",
+      "description": "Перед праздниками аукцион дорожает: CPM вырос с $12 до $16.",
+      "values": {
+        "cpm": 16
+      }
+    },
+    {
+      "label": "Новый пейвол",
+      "description": "Больше людей начинают триал (10% → 12%), но платит меньшая их доля (40% → 36%).",
+      "values": {
+        "cr_trial": 0.12,
+        "trial_paid": 0.36
+      }
+    }
+  ]
+}

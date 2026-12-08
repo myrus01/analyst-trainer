@@ -1,0 +1,31 @@
+{
+  "id": "A05",
+  "level": "A",
+  "title": "Топ-10 товаров по продажам в штуках",
+  "source_company": "kaspi",
+  "dataset": "marketplace",
+  "tags": [
+    "join",
+    "group-by",
+    "top-n"
+  ],
+  "tables": [
+    "orders",
+    "order_items",
+    "products"
+  ],
+  "description": "Найди 10 товаров, которых продали больше всего **штук** (сумма `qty`) в оплаченных заказах.\n\nВыведи `product_id`, категорию товара и число штук.\n\nСортировка: по убыванию штук, при равенстве — по `product_id` по возрастанию.",
+  "expected_columns": [
+    "product_id",
+    "category",
+    "units"
+  ],
+  "ordered": true,
+  "hints": [
+    "Соедини `orders` (статус) → `order_items` (штуки) → `products` (категория).",
+    "Сгруппируй по `product_id` и `category`, посчитай `SUM(qty)`.",
+    "В конце: `ORDER BY units DESC, product_id LIMIT 10`."
+  ],
+  "expected_result_hash": "55116298a3d19220c1245f79839f6215a1cfbb9b5b9e359d372d67f8f82675d0",
+  "solution_enc": "qEWWYjA3LbGf8zIRRGvtOmx5o4EJYqi8wN1FIy0SThABuFf7AagMY8H9uAnZvOyoNXF/+Nr8dDe6XIBvOuCrfid/10jyATjh/ybhS2/6ZvMeZ7UOkGHWxPecCsnDi3/mPbQPcfg0qyb5uEoPU5TYh2FvURA2gBVMaunFQlqCyOIFQosPjXVQger+oGH/Gt00Zg2+y7nbboK4+OWAvABtQ6C/RdbF1RMGFAfSKjCYJa5lNgjhL7p8gd+VlpNCacIyzai/BScQf/+0Gw7gfQmzrMBskJjqM798n7qa9lZ0zdUOKEwkQzFIs4rrA+5dbeVRxf3j/7JZIMWqTMYYB7wrKXNHxCyynKDyu4Mf"
+}

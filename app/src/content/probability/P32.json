@@ -1,0 +1,54 @@
+{
+  "id": "P32",
+  "kind": "numeric",
+  "topic": "clt",
+  "level": "B",
+  "title": "Успеть разобрать очередь",
+  "source_company": "kaspi",
+  "tags": [
+    "ЦПТ",
+    "сумма случайных величин"
+  ],
+  "params": [
+    {
+      "name": "m",
+      "min": 4,
+      "max": 10
+    },
+    {
+      "name": "s",
+      "min": 3,
+      "max": 8
+    },
+    {
+      "name": "n",
+      "min": 50,
+      "max": 150,
+      "step": 10
+    },
+    {
+      "name": "d",
+      "min": 0.2,
+      "max": 2,
+      "step": 0.1
+    },
+    {
+      "name": "H",
+      "expr": "ceil((n * m + d * s * sqrt(n)) / 60)"
+    }
+  ],
+  "constraints": [
+    "1 - normCdf((60 * H - n * m) / (s * sqrt(n))) >= 0.01",
+    "1 - normCdf((60 * H - n * m) / (s * sqrt(n))) <= 0.45"
+  ],
+  "question": "Оператор поддержки тратит на обращение в среднем {{m}} мин (σ = {{s}} мин, распределение скошенное), обращения независимы. За смену нужно разобрать {{n}} обращений. Оцени вероятность, что на это уйдёт больше {{H}} ч.",
+  "hint": "По ЦПТ сумма многих независимых слагаемых приближённо нормальна: среднее n·m, дисперсия n·σ².",
+  "answers": [
+    {
+      "key": "ans",
+      "label": "Вероятность",
+      "kind": "prob"
+    }
+  ],
+  "solution_enc": "xAPm1o9ONtFGFj0wMOAEg4oB7wLv7i+hrBE5J0dhVzs7HRm3xqPQmSvlMcJjA+5EyhTjILj9SbBmErIvaxzDfsU3DqH0qjZyNOWJOv/ww9/mDE+l8VuHeWiGss2U5XUiucHWt3oJQMw5XxvI/Xcmn9ScVQAABWQndCOPrGp20pU6FYWF1R1NAzocouLVGpe5zL/yTbBMCfx+ZID9wmpqBQssh2uLa7N4O9zutvAsij8jktRYMpdR3Z4/Q8yJrSY6K453idZXpSYURDEr3IL7rGkao/B26FyGdytXhQ7bOugi7G410aLh/2WlnoyYeOI33ja17mcqN6k1a4tBvguKfH6yPfCbuDkvv/DK4LvvNlBQbuMd+9b5d/7jRAk/1uxIvhK/trivwyjBvYUz6NeYWSFnayGkkjirDJt5sj7xcEIMP/SEBgY5uDtDwMrCWXFu9p/Ki5L3fW9Q8nl5pChpZkTLstQtxUbz+p0Ck/vm98bvrwgsn+bQRmWuLTB8OPShhuzRhmePflft2qBXx0sr01Gy2JxnyNBMGY9xJeZ87QNpAcnxpr5awo0+zxHlai+t5Lro4P2vNn7Tg7PFvkSv0w9AukWsz1km1m7L91epjWqW9ixpk1v4kJfBTAXt+9YD9Rz7YWyFxM5IUqcdSXZvaxKLVnNM8+LQdP9qKK9BLqvA0Q23eODFWSugadXUqRuAnu3t+nHzMyPEkq7bPP+rjoiPXybBtzuGiccW8avleMcA7QZMZbkgFvcgofxk+5M8LyqnnsjACHxGNdtCJTllpFsskae2BGOGLJApNOf0j/qis0zighGdmwZ29shtwHPVlZMzZBE3k38lqUI3frkzNmiS9uyjIhHvny6YOiJdSF08zNlx6vDreeXbTd+h83FM0s0zidrM0WjX1+EIZ3XP+9sOu9QwF1FvNkuz+TQ7LoxgxtDrTHSvy7lsTwvoiRASgt1SeS2jGnxeyGsYou2kmd1uAEl6zNif400nosBawtBmAGUBvMe72iRLN0TI0tatVGjzRGnYV2ny04KGNxvpISbbOCI7/siF/0x3+HQnYlYlVHm93G33dEZu1i0YqCxOchIFk8gFIfeJkXenbsOVpEIPoAg+b58611T+Bz/QnSKA6QxHOI6TEXUB8wTqqXgwWbyJE9qkuzrSZY14wRTTbfEXj9eWOIVyrCS6uiCsNhV52rjPzkIatcrRbB+O7kM0V2oGdVopsjFWFK2QiZWwrMflU2xKKDmmGuTbS0vfl55lC0c/crpPMwBGI+ZnnUKGxlqR68NrN8sXpMApCJ5viscYP3xTOla+Y5yS/QjYkN2T3URn7F2wBhUERxVTg8ShSQ2Jy1nwkM5qBOIMpj/HEWvUNIpHqPS+9dslJmFFe7NmXBMvTevEPtSuTWVX7W7bN1mP9OXs74lbNJ7bg+Wd3G8Mq0LrOqoy9p3bftu9hg=="
+}

@@ -1,0 +1,37 @@
+{
+  "id": "P22",
+  "kind": "numeric",
+  "topic": "distributions",
+  "level": "A",
+  "title": "Дисперсия конверсии",
+  "source_company": "general",
+  "tags": [
+    "Бернулли",
+    "дисперсия"
+  ],
+  "params": [
+    {
+      "name": "p",
+      "min": 0.05,
+      "max": 0.6,
+      "step": 0.01
+    }
+  ],
+  "question": "Конверсия визита в покупку — {{p|%0}}. Пусть X = 1, если визит закончился покупкой, и X = 0 иначе. Найди дисперсию и стандартное отклонение X.",
+  "hint": "Для бернуллиевской величины E[X] = p и E[X²] = p (ведь X² = X).",
+  "answers": [
+    {
+      "key": "var",
+      "label": "Var(X)",
+      "kind": "number",
+      "tol": 0.002
+    },
+    {
+      "key": "sd",
+      "label": "σ(X)",
+      "kind": "number",
+      "tol": 0.002
+    }
+  ],
+  "solution_enc": "KWXk8Y7SWO1wGLJZMgIprh1lVG5tsmPYlAZ1dzPfjMbgt/PtZJ9WCA0IEpeZT/UrVcz7V79FgKHbu/JxSolpbEjX8ULKuj6mYQodXuuEUfm/UoIIt1zbTg5lE1/ps4c3+j1ZMQJdrmafwe8kcRSzujkkBfzkx6UynhZZ9iVK0vLTwWlO362Wyd7COhWOUBZBdEfywzAI/2pk5ci0AYcJVC67qm8lzzKBD/pLeKxZDnnJTouMjJ8fnq8xrkCD7yswIHws9IvFzxlEYyQZUl3dQ1Wr6Q+hdb6qzDBc1v+V+7rvsNKLWqy2GWSLmn/NHlgkRObdq7MhFq/+uZecMmyhor614Cuxs52BbJzLFJg/6KV1Ta2ujK6ykLN1P5GuNjtYSaYvh9w0xxwISNC09DK8Kd2APiqgG8JFppGpUHT0/Y7ra+/YX29vKUb8D/Wnk4OtKsKEwIQLrJOGIFmsWpAPtKhs3TTt9whnjiOHuAzsSneJ0VWWDRqmWXdbzDjXzCejp+xd35EO9cUI2fx9f52VfLILHZimNrGruhISsMnGNj1VRPG5KsaVCnRjqagZpoJ1dJyf01385vh03mOxFC4ttdl6o++AP2cYJkK+pu0Zmumg/YcLMPFI8qGZOYKZIA6vXeRXjWDOYMDF4qDvApYKDR+zFztU5AdmYRCd0jXqRyT4QnZ3C8GQLswsaL62Cz+eI/lnRJiBJs2/kjd++JJ2ffrKxzN4LCtxDBWQz0TMXY6WOc0Lt9dN1ObF9Jk4GP9jEO9WuOGgbIrcEV6TobJ5cC0ItMnk/Cy3k8Y8AySAO3MMvgU127tA0/oCMQJvWNbt0Zv0VGrKCt+NcYpIKj7ybvGHjbr1TOXvBVLaDeuLKHiGek1vf6YXElPIe/Bekv11FRnuej08PmCHA3Uzef9e0+S3qKNm047IOODVTYlGRzAllXh0c0une5PINynQp/nEMEggBTyMfP7N4OvNB+btT0AlxcIBoH6Eb6jywFFspNCJy+2GWb6pXEPYumnJWvpfu/+fTGNy0iSpuLnu9jPZT82VLb3XUSjv4cG+wc9Ru+zEBYWsi1UYI/EOG5uH3wUeSek6KtVR/JbjQpCD/pSRj/IGElKnw2cMzPOCUQ=="
+}

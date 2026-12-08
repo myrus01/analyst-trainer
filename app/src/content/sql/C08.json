@@ -1,0 +1,34 @@
+{
+  "id": "C08",
+  "level": "C",
+  "title": "exp_reco_block — AOV и t-статистика Уэлча",
+  "source_company": "kaspi",
+  "dataset": "marketplace",
+  "tags": [
+    "ab-test",
+    "stats",
+    "cte"
+  ],
+  "tables": [
+    "ab_assignments",
+    "orders",
+    "order_items"
+  ],
+  "description": "Эксперимент `exp_reco_block` шёл до 14 декабря 2025 включительно. Возьми **оплаченные** заказы его участников, сделанные не раньше момента назначения (`order_ts >= assigned_ts`) и до конца теста (`order_ts < '2025-12-15'`). Сумма заказа — `SUM(qty * price)`.\n\nВыведи **одну строку**:\n\n- число заказов в control и test;\n- AOV в control и test (2 знака);\n- `lift_pct` = 100 × (AOV_test / AOV_control − 1) (2 знака);\n- `welch_t` = (AOV_test − AOV_control) / √(s²_test / n_test + s²_control / n_control), где s² — выборочная дисперсия суммы заказа (`var_samp`), n — число заказов (3 знака).\n\nВсе производные величины считай по неокруглённым значениям.",
+  "expected_columns": [
+    "orders_control",
+    "orders_test",
+    "aov_control",
+    "aov_test",
+    "lift_pct",
+    "welch_t"
+  ],
+  "ordered": false,
+  "hints": [
+    "CTE 1: сумма каждого заказа. CTE 2: соедини с `ab_assignments` (только `exp_reco_block`) и отфильтруй по времени.",
+    "По варианту нужны `COUNT(*)`, `AVG(value)` и `var_samp(value)`. Их удобно сразу развернуть в колонки через `FILTER (WHERE variant = ...)`.",
+    "Корень — `sqrt()`. Итог — одна строка без GROUP BY."
+  ],
+  "expected_result_hash": "a5e57333d0d58926ae5b0e0a4e714ad0dd9c1f998c83175702944551f497a86d",
+  "solution_enc": "cQQleCcKRnWDj5DoeEnS7hA9I6QAm+JzlZMf4G6kNrkk7yAqlcOHgt3g2BCr4YuG+sj93HUHx5m/33N0PNRafTCzcBZ8GClpje7f0b42bpXFkPEY0cCioFJAo/A+ijVWzyObyzCV/N+/VerQBp/JERHQ8KhJvK5KEsZVSVi3Rw/lDfi2ah//9lRhqpZmQBcGXBhqN7rYPqcvGVPReMTCb0lFyOEob272AISjnp6tb5+c4OB+XuIGKLv54jeqagi520pquOxy/xaIFGUw/bNeXjrZqj/64qo4zTmDLF6bsHh/151a/sP5Po6/fRxq8ILd4b79X2e5aYgx3QhaJ5pyj8TUaXkBdRhun1aJymWUTlyV9s99ZbRjAn7ICvp3AUNhhhuom1ascDH5zBGN/gou+a4CfssY23njLreMSkdsubWgtL5TCar7X8dZB3yNXq2wb5Jf9RKqRGUTkaxb8uIBbYHPnlcFynoZdcboBMXQz6VzbDmhdZXb5AnEdHNGcmoB5o3MncKONRMPDWL+LBcUf9Zg+w444gJVO2PmvGcbfW+epDhA0IvSlPXEFzGbiB6eWlOP19UCpllxzL6MTfP2gGzqtDvqypfJNZOJNJWU9/8853GjzsYSz7JC5TVVNPmF2PfMTtlGMOUMfWO8BKfKU77sNquLYxp2/fcP4MpjNoTo5eVJJSe9ludyjFFZZr4Cy7tRCx1w8EwvS4Lg3ePfYdHE6nu0L3jPq4fRP9+eSxYOtIEpPIFlfP1ANei+N4OitTtLQ9EVojbWybNztiAZUBoIPBzbEbHQQB3s9zHdoMVvQZxsVJUSzvCegHMGbaYjLFa892FtTRkHUrMaVaAmhbVczW/S5c183lz0WjBREYm763oD0bq+d+yceAiOrb/aGiAFPu79Izd6tI5VM567dGuUiAN0i+YDqip5kM8rb6f1Rk5EnmAo62ntE+0rswBSBxeEHOrB9f+Y1WIJxsybvK+yDtgr68nNkDFOZlLRH+0TGBXbkBIr/jkCXTUJpb7tjzhmONR75yMWFH9ZrPYnD2nQRe+E46NWYGyvgxdCcRSD5Y3A82EU+xPtz0NsyBx0ikOqNIConTNIasjJ62c/H0lDusUOZGuNoOxQ4tHiYBeDnrkImXdjf3w8b2UySryn/u1ZkPq1Px9M86D5+9H+fwKi+9JCVKw5Q/a4UZNAJiUpH26gDvkZPZu1h5FG0funoAJBcUmWGfCyOVeLvgzYDqKDMZhZZNgenYaTMj5ZUKR5KLPdg1O9AMoLoeVVGMJxna+FAI+OpJmdOWzVTzXWOsQ8ej8kxBA9pYmqsEy1nY4D8vtQhLqevp8X54O4rzPNPh1dV3Qs0KqKcipppTK5gxhfvn1/cefL/jRET6+wTMgpYx+qDnzHLDkunSU8GaaZyoGPlcUUKg1KU2sjCSZKv+eOo8I2rVA/C+9eq5kxUqKVGIslPAbVWcqTuV6clnp5DuzHiCaTQzvrPEQz"
+}

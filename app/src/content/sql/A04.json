@@ -1,0 +1,28 @@
+{
+  "id": "A04",
+  "level": "A",
+  "title": "Рейтинг продавцов по категориям",
+  "source_company": "kaspi",
+  "dataset": "marketplace",
+  "tags": [
+    "group-by",
+    "having"
+  ],
+  "tables": [
+    "sellers"
+  ],
+  "description": "Для каждой основной категории продавцов (`category_main`) посчитай число продавцов и их средний рейтинг (округли до 3 знаков).\n\nОставь только категории, где продавцов **не меньше 250**.",
+  "expected_columns": [
+    "category_main",
+    "sellers_cnt",
+    "avg_rating"
+  ],
+  "ordered": false,
+  "hints": [
+    "Группировка по `category_main`, агрегаты `COUNT(*)` и `AVG(rating)`.",
+    "Условие на агрегат пишется не в `WHERE`, а в `HAVING`.",
+    "`HAVING COUNT(*) >= 250`."
+  ],
+  "expected_result_hash": "92ff397b803ec94a2534f7435cb9d88e67249f7267984dffb183f9c517abec77",
+  "solution_enc": "L1JGakbGFZn0YD0J/tAfAK5GMnhPol8t2DA0RYYt8ufVvMeOdUV3FJx3thJMkOnvNx2lNjveUEeXBPvkK90Vqp69Bv8w6qHTMwNA/iLh77iH2lv6cmtIzroZUqXZBWobDvjJC48USqU8VsaPQsPBcFYF4T2BSZkuwl1vItHAulGBJFT3vbNOuz9ApSbz"
+}

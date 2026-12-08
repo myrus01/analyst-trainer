@@ -1,0 +1,72 @@
+{
+  "id": "P42",
+  "kind": "numeric",
+  "topic": "testing",
+  "level": "C",
+  "title": "t-тест Уэлча для среднего чека",
+  "source_company": "kaspi",
+  "tags": [
+    "t-тест",
+    "Уэлч",
+    "p-value"
+  ],
+  "params": [
+    {
+      "name": "n1",
+      "min": 200,
+      "max": 1000,
+      "step": 50
+    },
+    {
+      "name": "n2",
+      "min": 200,
+      "max": 1000,
+      "step": 50
+    },
+    {
+      "name": "m1",
+      "min": 20000,
+      "max": 30000,
+      "step": 500
+    },
+    {
+      "name": "dm",
+      "min": -1000,
+      "max": 2500,
+      "step": 250
+    },
+    {
+      "name": "m2",
+      "expr": "m1 + dm"
+    },
+    {
+      "name": "s1",
+      "min": 8000,
+      "max": 15000,
+      "step": 500
+    },
+    {
+      "name": "s2",
+      "min": 8000,
+      "max": 15000,
+      "step": 500
+    }
+  ],
+  "question": "Средний чек в A/B-тесте: контроль — {{m1|₸}} (s = {{s1|₸}}, n = {{n1}}), тест — {{m2|₸}} (s = {{s2|₸}}, n = {{n2}}). Посчитай t-статистику Уэлча (тест − контроль) и двусторонний p-value. При таких n p-value можно брать из нормального распределения.",
+  "hint": "SE = √(s₁²/n₁ + s₂²/n₂), t = (x̄₂ − x̄₁)/SE.",
+  "answers": [
+    {
+      "key": "t",
+      "label": "t",
+      "kind": "number",
+      "tol": 0.02
+    },
+    {
+      "key": "p",
+      "label": "p-value",
+      "kind": "prob",
+      "tol": 0.005
+    }
+  ],
+  "solution_enc": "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"
+}

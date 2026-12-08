@@ -1,0 +1,30 @@
+{
+  "id": "C10",
+  "level": "C",
+  "title": "Выгорание креатива",
+  "source_company": "zimran",
+  "dataset": "subscriptions",
+  "tags": [
+    "marketing",
+    "window",
+    "dates"
+  ],
+  "tables": [
+    "ad_daily"
+  ],
+  "description": "Креатив «выгорает», если его CTR со временем падает. Сравни начало и конец жизни каждого креатива.\n\n- Возьми дневную статистику креатива (сумма по всем кампаниям за дату).\n- **CTR первых 14 дней** — клики / показы за первые 14 дат, в которые креатив крутился; **CTR последних 14 дней** — за последние 14 таких дат.\n- `ratio` = CTR последних / CTR первых.\n\nВыведи креативы с `ratio < 0.5`: `creative_id`, оба CTR в процентах (3 знака) и `ratio` (3 знака, по неокруглённым CTR). Сортировка по `ratio`.",
+  "expected_columns": [
+    "creative_id",
+    "ctr_first_pct",
+    "ctr_last_pct",
+    "ratio"
+  ],
+  "ordered": true,
+  "hints": [
+    "Сначала агрегат по (creative_id, date), затем две нумерации: по возрастанию даты и по убыванию.",
+    "`ROW_NUMBER() OVER (PARTITION BY creative_id ORDER BY date)` и то же с `date DESC`.",
+    "CTR окна — отношение сумм: `SUM(clicks) FILTER (WHERE rn_first <= 14) / SUM(impressions) FILTER (WHERE rn_first <= 14)`."
+  ],
+  "expected_result_hash": "8d881ed9e25adf9cb54c9f273c68e93255f056a4428e83264a5d6c0c7909e700",
+  "solution_enc": "il/eePZu7ZfbKnlCfBi3FlAQeKesLJnSPisGELjlqEW5hma6rPzzJF6J9HxWJdJQPqVltyM8NIR/fANHR9LOADtG7eZPsWF2+SWUTq9CZJK65tGwRZObSJVrOpV03Bz1G3quk8GGuUL2s3VvG0xTGXcd5a8u0rRt2LHiC0askjS6HPW6mw//U/E7sUFo4xO1wWBpZXpxYHGqoO4s8D7cVHtaguhfqyCbmtyWA/xmLtpvHOLoOOqqzPJOhsSUQ4agMnM1z9d/MfMfK4iG8OFR3vmlZvDXAZDsTjf8BQzsuVEh+L3/3b8zQmACtPAyccNMOaiZPw6+7cwAc4hwl2cT1Ti/pM59AqVQcGGgkxrW4ztZQyEVUWQ/qG0KFrK2jEJJpbdsaCPa7aLENqFXYDQFOkZyNdfv4+mKz0J5fm4vztVhFmtGYauzCGPfESiRtCHFm6QkdEw21t0oOeRXCUgZ7oLyK9yX3EOKPDEAzirTVP2dtHHLWsFrIZmWYy104S6eXbxFJcERB5CdcposbKVzuIIjp4oH+H151kmWWDgEllOCBYlOJJOqlliYqpGPfeUkbP1dxqdQdwWZJvZbArjdoIU6zc8zfafAjWa1JGAkqFp0/6cVLxvpyeOxroL8CEMy8CMZI5O1SQFYJ2kknlCV4opP7BVJhpkGGMPVndw9uh3Tky5Kqh1vD8bgoA3Gep1sRxNibx75wYTuROmywpOPl13ngZRtkPBNhYl+9FnFp0uw5EbezFrrl+i2+orIaTIn1WLRoWS1Xflfxroq8fm9sZne4p0syz4wfs2p5CtBN/LGwt/EZ6G1sCMhapADjA+2uASjSFkvKNHlBB521PZGMpzKmlJz6To6VsZKqk64v2bVv8dMSHO9tZ06ayH7GsWVRFVYyQ1NJmaY+9NcIDKzEiCmIUE2zCOxlinKoFVZyISn5kEsj4xCxDk5CR6H49IoRXbdS5/qNvvPrULSYYrJPPA3YeknMRvdMYrxIe1A0FwRx/vz4jrYUNtdZ2AP9NWwxvfclDHhdv1h8PB26CjoJMHE7mVuWsHE1D7teg4kvomKOd0Ws9bw65d4Rnwh/M80nSTbsX0nHSnP8U2K/JQjLZTpQLmezR+fOrP3bpJ2K7v7hqcCGqkyc/NjrbNIFDY8ZVIKcFWhCCRz9GxxRJQzn8vhfuhfTHC3a4Q0JSxpejRxDexW"
+}

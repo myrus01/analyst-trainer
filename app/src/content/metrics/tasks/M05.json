@@ -1,0 +1,35 @@
+{
+  "id": "M05",
+  "level": "B",
+  "title": "Stickiness в октябре",
+  "source_company": "kaspi",
+  "dataset": "marketplace",
+  "tables": [
+    "events"
+  ],
+  "cards": [
+    "stickiness",
+    "dau",
+    "mau"
+  ],
+  "description": "Продакт хочет понять, насколько приложение стало привычкой. Посчитай stickiness за октябрь 2025.\n\n- Активный пользователь — тот, у кого есть хотя бы одно событие в `events` за период (день или месяц).\n- **DAU** — уникальные активные пользователи за календарный день; **средний DAU** — среднее по дням октября.\n- **MAU** — уникальные активные пользователи за весь октябрь.\n- **Stickiness** = средний DAU / MAU.",
+  "answers": [
+    {
+      "key": "stickiness",
+      "label": "Stickiness",
+      "unit": "%"
+    },
+    {
+      "key": "mau",
+      "label": "MAU",
+      "unit": "",
+      "tol": 0,
+      "rel": 0
+    }
+  ],
+  "hints": [
+    "Сначала посчитай DAU по дням в CTE (`CAST(event_ts AS DATE)` и `COUNT(DISTINCT user_id)`), потом возьми среднее по дням.",
+    "MAU — отдельный подзапрос: `COUNT(DISTINCT user_id)` за весь октябрь. Сумма DAU или средний DAU × 31 — это не MAU."
+  ],
+  "solution_enc": "7/wLKhrmuNAEc3xLNF0kZtCtLW7EYgQhrnFtMajaculpArcRdGKooNImSXoa8C1TaN0NYOsnxhfipsq0ZZwsclY7EE9FQwNDe3nmAbf0sqId7AX6yBfLVXs3r4OCHFuQvP1fOblLsA1Ermji4Pirz8HtIACjkwLXqC1nKNmbfUqZ8t9b+C5onbe8E4PKttxLsakni6d61Yq4oY7PkhvBf/u+isGnN4IEKguta1AsIXbu95WXzIbzC6y/nCAlsa5BOnVerCOoP6vjOJWjvqOzr8kfK9nDPkeXS73TL7bGLXUL+ZAoFgiPkfEVBpHNcXB/4EGKTqryJ1Aw1eaUrGLrTqPPb7Z9Ocs/Apxt5OHrOXSZGpbagKH1bPCV6PzPGETjQpuRLLurpVUhYBj2miKF+A60bP85EJVUYWwfvJoR9kQVWgGu9rWUIaQWAZViW4GgHYLTMIfIJv+xl5HAJ9IG5ZgS1MeCOreN8lJyNVfZ24BwdYPdhlepsMZaxca67oCrVnameciM/t+R83CvoGUml/O4o50O9yh3ajqzmqRpr0yQwfiPFzE1CZ4VYqR3gh1hgCHxPAxANUQVMA5FLAVouBF+Dk9lU87iiVH6"
+}

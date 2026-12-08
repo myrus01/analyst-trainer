@@ -1,0 +1,45 @@
+{
+  "id": "P13",
+  "kind": "numeric",
+  "topic": "bayes",
+  "level": "C",
+  "title": "Значимый тест — настоящий эффект?",
+  "source_company": "general",
+  "tags": [
+    "Байес",
+    "FDR",
+    "мощность",
+    "A/B"
+  ],
+  "params": [
+    {
+      "name": "prior",
+      "min": 0.1,
+      "max": 0.4,
+      "step": 0.05
+    },
+    {
+      "name": "power",
+      "min": 0.5,
+      "max": 0.9,
+      "step": 0.05
+    },
+    {
+      "name": "alpha",
+      "values": [
+        0.05,
+        0.1
+      ]
+    }
+  ],
+  "question": "Команда запускает много A/B-тестов, но эффект на самом деле есть только у {{prior|%0}} гипотез. Мощность тестов — {{power|%0}}, уровень значимости α = {{alpha}}. Очередной тест показал значимый результат. Какова вероятность, что эффект настоящий?",
+  "hint": "Значимый результат бывает в двух случаях: эффект есть и тест его поймал (мощность) или эффекта нет, но случилась ошибка I рода (α).",
+  "answers": [
+    {
+      "key": "ans",
+      "label": "P(эффект есть | значимо)",
+      "kind": "prob"
+    }
+  ],
+  "solution_enc": "/lba9BPzETbzhNcEsbGAQe9vsiKA+7WY357YtcGfBdTGvstrbcSjUAFKratQxCeebllAIUr1r035gsX/N9DeYWJWWgf5a03uQ6qzcn2+iUrqYEOUv6ygBm4iIpe2K5PEc//o2lwZmf9cHgcmof8Lhwh/2zQWV+6TVjWFafH2HjTvSN2O1SXVsbYBngORRKVvJPVkjrcvO15ZBzGylw5kKzZV8Uk2rKfbbiEFHUyjxllEnNBBtRVGJvRBAOnzYOszZrg5g9iV5Nw9P3yXfmShLJdj+D8xlg+fHwYjCLCbpVLinDawG/mm/uCgCPN0G0PDuJRan7e1gLhqRYRfjsosJlN2iTpk3ruAMypm9BTWUcQyWzY08HMcSLY4Pse2rft24M+N5g7C6KlUjTW/rTda91xNht+EfmHYtJo5OCa76/yE28s9WIJc5yvQOOTMOFDHE1CM4fVZgVc1z1c0biSvZHStezUlIj0qMJuzU226nogEkfeVu/vhv4xOJgJtjWrjIL7MTuCNapi6wOCCN/DIb4vWd3G6oehXIt8z0shiHQLdq3Voikt2IrWKOlngx5pIBU0Bjb8Zk++4O9qBcEcIZ8DQuxJVgFTg3A1eaxXaEA1Uk4nQdAN1PZzAAFjrSTqKE1g6eFuoxJVqNFTtyY6a/mO9Ew8Z+p6ag53Odjehx7G7GMuQQ4bWFMO6mCwj5Xz+d4I2QyQfwA/ikxyaEJ7zLYCfWsrjPoGgtyrD5sCAjohQGPusfHVH4rIeZok1qoV/MbV9P1VPInY1Rq1kJkOTApzJNyUm1Oyfxln8nhil8/3P2vdi1HAf/IceVeTtxPi/aLc+iKNoppBiK9r3GliBWaUzi7ABUqikEzFEHBg2yrH8qDBzyz/xwIWlqxzLk4TVBN+UgIQHXiQz8Y1zq3vH4tILELy5cy874u5H8kFzhbGbvlf7Iy4Unm1pLuuB6vttR7PpN6jQ36KTXw2FmGAaILdrSA2rZD9Fa7q/F2IeW/EKW6a7J5ZemV+CoBI74x1RaRH7uG4HTEvwu5dADat2ND3kWUICbnYyoZz25Jr4YUC896+YE1kXh825jQg6Ymc3YCKpp+qtq4mTKueTJ5RZgYM5Wl+yqELarl1Imy5lMM77k4eGogyCUPbni/H8fl3+VY9YA6097ybQGK009G+yE7EhdlxNznxq+xWTYi4CJqRgkdXRU5SEkq69EVo2tmSZH5c9qO+MSgPx+E09t+8ocL1rRy0ALYkK6lsiMscG3v259rifensIGfRUECSp/tEBD5MI9SlPxj2AawZGk0cTT68vXAdNnU2CT/fNvC5IWBvqvJN7XO0GleAK+MBOVbdQ0Oo1H/5RjjcBwefGiJfdlT/kwZ6Zb30dBuooFY8ePO3CZs3iP7fZzlF8iax3fSGKlHZl2Ki/pIL4SJYOaVnks4Sby0dzfdpMuvzZgyTdKxOAo8RaMyh/qsOuEcvxazclwIlhZ6RD/xRwpUmoBN6s4frLo1/9r+C1WRT+lm381eEyX2gM1QAIoXgZgg=="
+}

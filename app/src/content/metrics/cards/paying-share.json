@@ -1,0 +1,17 @@
+{
+  "id": "paying-share",
+  "term": "Paying share",
+  "name": "Paying share (payer conversion)",
+  "ru": "Доля платящих",
+  "group": "money",
+  "order": 16,
+  "formula": "Paying share = платящие пользователи / активные пользователи за период",
+  "meaning": "Какая часть аудитории монетизируется. Вместе с ARPPU раскладывает ARPU: ARPU = paying share × ARPPU.",
+  "counter": "ARPPU и выручка: доля платящих растёт на скидках, а средний платёж падает.",
+  "note": "Не путай с CR воронки: здесь знаменатель — вся активная аудитория периода, а не вошедшие в шаг.",
+  "related": [
+    "arpu",
+    "arppu",
+    "cr"
+  ]
+}

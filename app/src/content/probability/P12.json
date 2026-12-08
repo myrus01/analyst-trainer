@@ -1,0 +1,34 @@
+{
+  "id": "P12",
+  "kind": "numeric",
+  "topic": "bayes",
+  "level": "B",
+  "title": "Монти Холл в розыгрыше",
+  "source_company": "general",
+  "tags": [
+    "условная вероятность",
+    "Монти Холл"
+  ],
+  "params": [
+    {
+      "name": "n",
+      "min": 3,
+      "max": 10
+    },
+    {
+      "name": "k",
+      "min": 1,
+      "max": "n - 2"
+    }
+  ],
+  "question": "В розыгрыше {{n}} закрытых карточек, приз — за одной. Ты выбираешь карточку. Ведущий знает, где приз, открывает {{k}} из остальных карточек — все пустые — и предлагает перейти на {{?n - k - 1 == 1|последнюю закрытую карточку|одну из {{n - k - 1}} оставшихся закрытых}}. Какова вероятность выиграть, если перейти{{?n - k - 1 == 1|| (на случайную из них)}}?",
+  "hint": "Раздели на два случая: приз за твоей карточкой (вероятность 1/n) и не за твоей.",
+  "answers": [
+    {
+      "key": "ans",
+      "label": "P(выигрыш при переходе)",
+      "kind": "prob"
+    }
+  ],
+  "solution_enc": "cVxlJ9+uJcJRqWJcyqmiSMD9W5NykwUDBEbhiL1s99mYZgQ8b7UIyEhH7z4UpfZYyiH8MMincBv27PjXcO8SchUc+JBs7vZvBOWA0sAKLCQJKYNQwmuaSY2KACg3mDC+ue9biQ25PsuGRJEI+XoEfjzFD35tSsqsV3yPMgapRQNUfEjl5KoNsjPHyMx2OWrhiFx8uto+1iwscGQr8ckQnXCaPsAOzveyG4t97n4dlQj0fnm2OMrL1IXClg0ppS8urvMih6kOrWgsieGmrMH/Kj7MellSfcSMyOVJLBD+8zcai/BGzwpRDx8nCq6knNsl+a7m/uTYWl0OLUPrqIlqrWM7OpysQEncSdGNZE1Xs1WQ8zJVk8tpaIJD8Iqer+TXptnE2BBxgxP6iD5mMmXEfNLQ5KiTizZTRT5XINBqhNv6vL32PfHQJvzMiAXu0HdOANmSBtrgTm5ZNQHq8xMCI0lVB49daJ0vijDUNdOpGLbd0C39TQFyqQD8ow85TCmPIVHzJCeGcubMEAxFWh/cvtnajNZmNXwakFBfrjGbBMMiS23eX2tGKPSFiS9MimBLAng1DbL+nuWw8VYxDCYV5LBTlc+3ZXxjRt78Zh7kl0VYvATbIYoFBed80rEWxvJ4GefSyt0KBNxVYNRe55wemsdhQdzSfVf+HvKcaKlUskEK9dc1XGL802UEMX6abrOUwJf5rBI2+CvnXXvRtx5lo1Sz8nQaZyaKzE/3QIZRA1UjRXLgQAVXPRFD7TMeWzsZ7Mo7uuf4DtAUIiJCCwQl0A64koOUuy63qqK/xELsZJiOGr4a/jai8V8Odb2Z6eWucDLcpUE9yxQbJ8BJghfCo487Vb1OP433ym/dNgLtYRd/bwxYa2yeU0c0xIqNFHhuWWC10b/SERFg6SD3LJwcRmqtOBf8Ziu3C/Z88yIceM6VPKAEaAEL6nN9dtErcMvr9erYZn4bCgXXP4rY2CpFyfadevW/GO97BdPR7Qn+EXkw0hQc+iVQ4GECC7586vBZgCRwKlwGdxe1dAmFTVYRQH6mOxKCP8Iw82EWqy15Gr3PrHnU0hoP0051Y8pKppPy2YZf2f0Px8j2VI7xCv00TOM2ISUknlVkJ9bHACVoemdnS80Iu3sCwxOKRhZrhIORuJ5i5b3/VaatnsH6fCh/9EMRa0RaqVX1G3XFSvZ/5jXRZEPNWCccL2eHje3rJY1A9kdWgJxxiKaMeoSFls2PLLzOHJrXn6EpGHgOnj/eWUKkEhhAAqwqy+M+kBK0drf+xFVVrCV4Tz9uN3ihiYNthVS/iwGYP85KQESFFrEnFOGjyIeqbcmEbOygtX7Evxir7fhZAf7C"
+}

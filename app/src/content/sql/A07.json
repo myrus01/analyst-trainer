@@ -1,0 +1,31 @@
+{
+  "id": "A07",
+  "level": "A",
+  "title": "CTR статики и видео",
+  "source_company": "zimran",
+  "dataset": "subscriptions",
+  "tags": [
+    "join",
+    "group-by",
+    "marketing"
+  ],
+  "tables": [
+    "ad_daily",
+    "creatives"
+  ],
+  "description": "Сравни форматы креативов (`creatives.format`: static / video).\n\nДля каждого формата выведи показы, клики и **CTR** в процентах = 100 × клики / показы, округлённый до 3 знаков.",
+  "expected_columns": [
+    "format",
+    "impressions",
+    "clicks",
+    "ctr_pct"
+  ],
+  "ordered": false,
+  "hints": [
+    "Формат — в `creatives`, статистика — в `ad_daily`; ключ — `creative_id`.",
+    "CTR считается как отношение сумм, а не как среднее дневных CTR.",
+    "`ROUND(100.0 * SUM(clicks) / SUM(impressions), 3)`."
+  ],
+  "expected_result_hash": "f76a58afbaf25c4a39b7805ab55d3c7cf3afb3c01094212651b66d3148f8fe61",
+  "solution_enc": "j46I92VcHM99XEickBlcnmjUn4g7idaru8ogefouBxxhRK4ioIpyO8YxRgUEudpyCi+1vJ3NbMm7i56StkYoaLcBv7TLZHX0q1449/odEoFuhLfNaG8cB53LGm9zi51hM+NLseoE60iZO5O5XE+8bdKwwDakzghL+VP2r08iD2pBvPKnwHAXWZXuQnkTiZhOhX1VYJnBfJwa/7FAJSu5jnT/+qkv5xtwReLNZla6vhHXIUNWFOqVVzDYpllnOCdQAt/vRlqbejeMNqIEnIve1xJVykg/TnHf0C84hOfR88Nxc083uK5a+DyvZHci777YVGh/Ak3tHJlZ"
+}

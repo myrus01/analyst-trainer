@@ -1,0 +1,60 @@
+{
+  "id": "P30",
+  "kind": "numeric",
+  "topic": "clt",
+  "level": "B",
+  "title": "Доверительный интервал среднего чека",
+  "source_company": "kaspi",
+  "tags": [
+    "доверительный интервал",
+    "ЦПТ",
+    "стандартная ошибка"
+  ],
+  "params": [
+    {
+      "name": "n",
+      "min": 100,
+      "max": 1000,
+      "step": 50
+    },
+    {
+      "name": "xbar",
+      "min": 15000,
+      "max": 35000,
+      "step": 500
+    },
+    {
+      "name": "s",
+      "min": 5000,
+      "max": 15000,
+      "step": 500
+    },
+    {
+      "name": "conf",
+      "values": [
+        0.9,
+        0.95,
+        0.99
+      ]
+    }
+  ],
+  "question": "По выборке из {{n}} заказов средний чек — {{xbar|₸}}, выборочное стандартное отклонение — {{s|₸}}. Построй {{conf|%0}} доверительный интервал для среднего чека (нормальное приближение по ЦПТ). Введи нижнюю и верхнюю границы.",
+  "hint": "x̄ ± z·s/√n, где z — квантиль стандартного нормального уровня 1 − (1 − conf)/2.",
+  "answers": [
+    {
+      "key": "lo",
+      "label": "Нижняя граница",
+      "kind": "number",
+      "rel": 0.002,
+      "unit": "₸"
+    },
+    {
+      "key": "hi",
+      "label": "Верхняя граница",
+      "kind": "number",
+      "rel": 0.002,
+      "unit": "₸"
+    }
+  ],
+  "solution_enc": "zQ9Qsy04XjJAH+jssSi8Fu1l/ivqwPqGHgnUv3Z3fEdWYl5Ly8dmirM/IwfRBtAOM0p8MT7N4+52TtCgsLONY322ukPbjiNoaMEasHQF2KOxM4JKcKTrqdP6E0SS6QSv7MwCPUwD1YG4LOV2VudMzSNhYYZDKnqAr+nJMHXMoSVThGxc/yU4j2VX2PCVT1Me6U7Fod/4SLwZADfuQVZ8fSRL/4ZUfhfXQ8XAsk218yO1170bjPCzoe7I3PV4/XYhgQnnuutDY+rjzZsCOadWN6Q7rbuZuI13etsx3XrGuY7NQataO48n51Wgl9r7PG1EazRmX8+USc9hpQlcu6u16pfTVxgeuNdroRAC7pqjOuug+epaDKbO13/T3zSCEyKSQeRWbhiPhevMJ5corr02+HpSyEkOQ4zdGtPrVUFlwBy5ACvtZdAZMUhuM0mODWctgsjYyRSWHSHpfMnxajcf6WOQCeQSjcMwcPHrR4Xfc/GwdVVwJYEK1z0BScIWIEo6dqGUMWUDYRHCdV3P9JXjCA78OdpGCUgbHOeXuHXzMpYeK8/2C00mOWoBWY0re8O+zuodzBIJEvzTuq4+NMWjioGbaEZ0tZTUCkmOuTg+zQU9yZAmqbnNl+buu/zDDz/NCirUNPS2ZBewBxl7qfLiXfCbPHOdTDktB6xRPBjb19VNn1ejQSyio9reTCehClgsHOkL13GwhleBcA2LNZ5+ym3CavXf7rUV+RIcDiyX3wBNBrHrg679o8c+R/k5HxNZL32wl0yry5zYL/8CCw5bVnGl8KzrCovkgqcQi0G447gY2Qp2fqIwvGmVCuY1QmyYK9yL8ap/j2JeZTOFZyoIj/I0XDODhAhwHVtNLGyazvtj2BdyYohs2lnxv2y9ZKtFrheoiQg+yXo7ETtCEW4th5rKd+Ct89hehKKqFm99yB5T7bs9Lt2zyV2QzOkFn7WPkXzIZNndv6LMdwyuxV/kptSqlzLDfMfrQs4FO8vqukcztXKyuoRs9QunYeV9wDtAipzJThvO5Ty0e8mR3wViGoPvS9Db4qQh2TcZrMJRq5z+fkY6tysOm7OT/3h13WeLDlsptJhsB4irMfTiXL6aJO4iKeIJk8/kD9e52Sk55Od7kINJMvo0Om+ilpKOXZ76O03GbWEQZFHxtaVfHu1RLU8RcmSrxf5Galh0+ptWE/YoBRR51GF4X/Dhow5ujMXC1QvAIWjRpO7HiYHvkX/RWpwexCl5iDhRXiffJRHEF58YJ5KjHE5NB+Sj9lC+hz50EGc7Uwd9dgdrW2wrq0RfLhRh5tj/iqtLWrAe/6afYogPIG3AONMMhlxRQjpW7VXKzCO46LffTUs4D8fzPW6VuuRV5OIPQUBA6hpA5NetazaJ4h025GcK15tF1nGtWX+B+M4eODkb5pOy9i1CWxsX"
+}

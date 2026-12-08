@@ -1,0 +1,32 @@
+{
+  "id": "B01",
+  "level": "B",
+  "title": "Топ-3 товара в каждой категории",
+  "source_company": "kaspi",
+  "dataset": "marketplace",
+  "tags": [
+    "window",
+    "top-n",
+    "cte"
+  ],
+  "tables": [
+    "orders",
+    "order_items",
+    "products"
+  ],
+  "description": "Для каждой категории товаров найди 3 товара с наибольшей выручкой в оплаченных заказах.\n\nВыведи категорию, `product_id`, выручку и место в категории (1–3). При равной выручке выше товар с меньшим `product_id`.\n\nСортировка: категория по алфавиту, затем место.",
+  "expected_columns": [
+    "category",
+    "product_id",
+    "revenue",
+    "rnk"
+  ],
+  "ordered": true,
+  "hints": [
+    "Сначала посчитай выручку по товару в CTE, а места — отдельным шагом.",
+    "Нумерация внутри группы: `ROW_NUMBER() OVER (PARTITION BY category ORDER BY revenue DESC, product_id)`.",
+    "Оконную функцию нельзя фильтровать в WHERE того же SELECT — оберни в подзапрос/CTE или используй `QUALIFY rnk <= 3`."
+  ],
+  "expected_result_hash": "43128cfbc68898d7e69493ebb930d24d31fdd69ff4eea83398318c186645d27d",
+  "solution_enc": "BwFwoV1wWuPD80J1vcJuo1HzCCXzrManTt8JWHD0T2I6DrV7nJ/WPjfSeC/4/luIfcWNyALQvB7MqnGzV/jIKVHRvBiYobD9Sifl6ZiourBpWfgGo4/ITvxry1NF/RqOKMdpSCb+hZ6XJF3sY34XnjdtXHSFS5ahXQn9yzOzaWme2JNlHbKx7VCCETsuA05MlrGkKXZQOWcQ8LusDmayKBICrquqxhl3JY7lu9I0enToJDfCXEY8/d07H/aqEX9Au+tA3PmlXZNiPVCg3xyA0mCmjK/pfsvNliyzQDcBWItjHI4TGdqHG2zN3aYVO82uK/g0yN+KVEaz97IyJ6sBojEZrI751LD5vwtLAiltnRUxHFoIMtM+rFNLR6IWJAOdoO0TB3E3KXOrzFhOAakUpOFmBklCx44BguafKKS0hhbKwUHhqT4FWlQL9GpeBPA7PSd7Zs9dc4PEAvaygeKy8TW8Y98CCU/7kbneW2x1oDziZrifUqS+1/VGlxOoGesc7bVtjjfKBkUv+dhCImoGHwtgpDRVvavodfNNSsE3LE/JHFVT8/kA7A2z8suneJ2WYwHPNHIbVyXby1L8+fURua8WE+ZbOxVRMqbaOkqJCkU8CzEGCetEWp4rtBEM"
+}

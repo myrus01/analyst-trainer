@@ -1,0 +1,64 @@
+{
+  "id": "P34",
+  "kind": "numeric",
+  "topic": "clt",
+  "level": "C",
+  "title": "ДИ для разницы конверсий",
+  "source_company": "zimran",
+  "tags": [
+    "доверительный интервал",
+    "разница долей",
+    "A/B"
+  ],
+  "params": [
+    {
+      "name": "n1",
+      "min": 2000,
+      "max": 8000,
+      "step": 500
+    },
+    {
+      "name": "n2",
+      "min": 2000,
+      "max": 8000,
+      "step": 500
+    },
+    {
+      "name": "pc",
+      "min": 0.05,
+      "max": 0.2,
+      "step": 0.01
+    },
+    {
+      "name": "lift",
+      "min": -0.1,
+      "max": 0.25,
+      "step": 0.05
+    },
+    {
+      "name": "x1",
+      "expr": "round(n1 * pc)"
+    },
+    {
+      "name": "x2",
+      "expr": "round(n2 * pc * (1 + lift))"
+    }
+  ],
+  "question": "A/B-тест пейвола: в контроле {{x1|int}} подписок из {{n1|int}} пользователей, в тесте — {{x2|int}} из {{n2|int}}. Найди 95% доверительный интервал для разницы конверсий «тест − контроль» (метод Вальда, дисперсии не объединяем). Значим ли эффект на уровне 5%?",
+  "hint": "SE разницы = √(p̂₁(1 − p̂₁)/n₁ + p̂₂(1 − p̂₂)/n₂); интервал — разница ± 1,96·SE.",
+  "answers": [
+    {
+      "key": "lo",
+      "label": "Нижняя граница",
+      "kind": "share",
+      "tol": 0.001
+    },
+    {
+      "key": "hi",
+      "label": "Верхняя граница",
+      "kind": "share",
+      "tol": 0.001
+    }
+  ],
+  "solution_enc": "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"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "P40",
+  "kind": "numeric",
+  "topic": "testing",
+  "level": "B",
+  "title": "Сколько пользователей нужно в тест",
+  "source_company": "zimran",
+  "tags": [
+    "размер выборки",
+    "MDE",
+    "мощность"
+  ],
+  "params": [
+    {
+      "name": "p0",
+      "min": 0.05,
+      "max": 0.3,
+      "step": 0.01
+    },
+    {
+      "name": "mde",
+      "min": 0.05,
+      "max": 0.25,
+      "step": 0.05
+    },
+    {
+      "name": "power",
+      "values": [
+        0.8,
+        0.9
+      ]
+    },
+    {
+      "name": "p1",
+      "expr": "round(p0 * (1 + mde), 4)"
+    }
+  ],
+  "question": "Конверсия trial → paid сейчас {{p0|%0}}. Хотим обнаружить относительный рост на {{mde|%0}} (до {{p1|%}}) при α = 0,05 (двусторонний тест) и мощности {{power|%0}}. Сколько пользователей нужно в каждую группу?",
+  "hint": "n = (z₁₋α/₂·√(2p̄(1 − p̄)) + z₁₋β·√(p₀(1 − p₀) + p₁(1 − p₁)))² / (p₁ − p₀)², где p̄ = (p₀ + p₁)/2.",
+  "answers": [
+    {
+      "key": "ans",
+      "label": "На группу",
+      "kind": "int",
+      "rel": 0.02
+    }
+  ],
+  "solution_enc": "h5yeIprMY44SUMSObty7uc9JZMTVWgR2YssXDju5rBIT5Y0yOsKIveOlgwwlkVh1lkij+cyVlU7dRx6UxHtdacuOOOavgYNTx5C3ZfnNEH01uAsLeoDWUsPbdPB9PmBET0StAUwNNY8FkcpEleAy1SOnXh5vABF3n5sGDBiRBoy9EA6z9hkwgL9SFn2bGcOIB0W+a5Vy+Z9lSgWGZz2KuwT2rKELAet2y/Fk5LMRJwX6L+n7FxOfjclpUnQzLLLg2WryeFwwSKibShDLUEfvbziGB8K2q37RHqow8gTeIOH48yQp7UKo17x/pbo8VnSB7UuLVBDjZci+Ue0b34B91L3ZDLrEnj1CxMHBG/pY3IydkHrQfiaXg0sojieF50GGKFU9vwJ32fYIfbDH3ocJNgr1AsKYfuEvW00M4FwPQXYXTFP0Abx8YntOX14hxGj7yreN53IOwhryGPCnMvKvbGq+j8tpvxfu8xkZ2zohy05xb10TIXxVD4JHJWIpIJBAviiDH1eDm+y8kVA9IscGxMN+Rl25pZB8tFdaesA/3aCm1a+qZrSscyjqyNyi3kyXBmZ0ngVLSTGlp5/SLwlywQcWEKMdlLP4kIDmEVjDD9CSfZ/cpO/xRWVijlFl6TKH8O4nVYmOkqeWhoESUfB+LSYc5d3VIr8YopAx4gsjJ6DRuH2zx/elUFqjGKJJk6xUHIjQvY3qmRk58cOHDiY1Z8okN1PwibT5B2/f5ig9VfNkdh+jjFO4nlfWViJ0+hO8qO7C3Vjhfd2Gp96a4hEfW2vH7AGt7FsDzsn7WGU6CfjOJRLkrMXOYJccPIqEDFb9iwPVgISJUsSM0EnUpRdbDwcBq+ygqBE3+rB29TqATQg7qtrCXgzhYYxRb0msefJPQj3tDWSRWzUVXENXDfFQks+hKrZBDwKVvz7rbts8IANE96xzig4Cu2ck+J7mU4dShBUjbVwXrO6uiC4lmr+qXboKMHUpMeXLLjWQL9wXPPUcHbo+4zq3/A1EhIQQfeOHpCeZFowImy5J+73vDmavUsoMP59dTCKFym6IXtS31sfz6Fsvqc3pobU2jRiooQ+prUOU8fB+NWXSQwOHSzda+0aO/pxjBm5VhjxMwpa0+LR9nWl4Ufe6vCN9RAaRmll/r+qdHbK5zM3xAQVBL+A4H2Nc24w4taYNCD/jT6xEBGh8RdVcJKXwGezRg9e2Td5pcOY2N33KbXaYw2Tmdy54SNB7htA+VtNBpL/b8yc0TW/dcCPh93F2oV6U7v506ZPFYwzhZO0xTHUzg5oZlSuK0YUqOHMpVruC2JWkdGYut05CnX//kx3Fb5Zuu+gsq2JWVNiHEORfqDYyPvXl7S3J/KpsQsGz4J1xLUKQ3jDro2H5BlhTW+pD9Y31GwvhOKxz28J8dAA7YLnRBRT1pKAA7XglGCwjVGmxwr5vwW1e1OSn2IBhfIJb/hkoZZApC10ElgNeWRKoSSkB5Awqp738FMLQZ3EcO2YwcHcOpdmxwzjjLiJlfJuw6O/0kLwTYKg/6exjlmy333vFkG43zpkJnA=="
+}

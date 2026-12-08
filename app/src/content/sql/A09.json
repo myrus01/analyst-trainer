@@ -1,0 +1,29 @@
+{
+  "id": "A09",
+  "level": "A",
+  "title": "Темы обращений с низким CSAT",
+  "source_company": "kaspi",
+  "dataset": "marketplace",
+  "tags": [
+    "group-by",
+    "having"
+  ],
+  "tables": [
+    "support_tickets"
+  ],
+  "description": "Для каждой темы обращений (`topic`) посчитай:\n\n- число обращений;\n- средний CSAT — округли до 3 знаков;\n- медианное время решения в часах (`median(resolved_hours)`) — округли до 1 знака.\n\nОставь темы со средним CSAT **ниже 4**. Отсортируй по среднему CSAT по возрастанию.",
+  "expected_columns": [
+    "topic",
+    "tickets",
+    "avg_csat",
+    "median_hours"
+  ],
+  "ordered": true,
+  "hints": [
+    "Группируй по `topic`. В DuckDB есть агрегат `median()`.",
+    "Фильтр по среднему — в `HAVING AVG(csat) < 4`.",
+    "`ORDER BY avg_csat` — алиас из SELECT можно использовать в сортировке."
+  ],
+  "expected_result_hash": "2977d5af3c16cf4ba93627e3ff5bb3cd4bac63c683c16a461de4dba4e9fd7497",
+  "solution_enc": "OKAmWQ/0Qa1FZocN+4fdS9YAtFXHk9vuEnlVDlqq1AOZkojvLpNNZJe8N5qfkzIm9jVFs6+rksSTkOo3/plp2QNnD74l5U2NHa+xShSCkvXB7mbjxbgBVbyho9LplZ5SvxxqcHx7bpuOTB9lBuzlk17oLx5rNrYNFyDkH/W/0YwszIN6wDZU2pckufZy4byrsA8C5Y8x39Ex5lyDgLYkRa6IBqlf5jfmHAENEoiqNgWfxxVLXv3ncdwbpFUVMQ4N1ZnhVA5cxbw1hMzl4OIdy1HwWtA="
+}

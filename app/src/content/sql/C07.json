@@ -1,0 +1,28 @@
+{
+  "id": "C07",
+  "level": "C",
+  "title": "Самая длинная серия дней с заказами",
+  "source_company": "kaspi",
+  "dataset": "marketplace",
+  "tags": [
+    "gaps-islands",
+    "window",
+    "dates"
+  ],
+  "tables": [
+    "orders"
+  ],
+  "description": "Для каждого пользователя найди самую длинную серию **календарных дней подряд**, в каждый из которых у него был хотя бы один заказ (в любом статусе).\n\nВыведи распределение: длина максимальной серии и число пользователей с такой серией — только для длины **≥ 2**. Сортировка по длине.",
+  "expected_columns": [
+    "max_streak_days",
+    "users_cnt"
+  ],
+  "ordered": true,
+  "hints": [
+    "Это задача «gaps and islands». Сначала уникальные пары (user_id, день заказа).",
+    "Внутри серии `день − ROW_NUMBER()` (в днях) — константа. Это и есть ключ «острова».",
+    "`day - CAST(ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY day) AS INTEGER)` → GROUP BY user_id, ключ → длина серии → MAX по пользователю."
+  ],
+  "expected_result_hash": "19737ec3f7d5affe5ebf7fb66d5765d66b7991692d7d733bd6e654242af4d5d5",
+  "solution_enc": "z0cMfXEnMq20O2V9/FrWLC/1t1KD9TL2mwzLL10C9bWe5Vra1Tcnmar5Npktx+ixmEZMz/G6GvL8MWYWbxjTDJfJUP/1JMn+V5hbH+8ooiXyhilCnnGR6K2xu4qRm7F3RTqgPD+7fTMbvdt9Uj7J9E4DsigHojGTfxmuZHgqRkmOsPYskVV6gTnJeT9aQBImcCdxU8n2j60j3gf98VGsPtC9uA/3gm3LXGXCvlMGu3bHUaXJ+16cznsMI/WziyFa3MuC3oI+M2xkKXzs0ggWNatKtPbLIS+gr+oGeWLqMpLp0+Li3xGm8HsPeVtixVJUZwp3QDKW2cTPFG4IQWzIeVVtNtDUR05UegPfkzW47IaIEBR4V6M77i/Iiu1JrBsv1ygJ2fpC6a4nwKIA8Q1Rm5fWw+74LbD/zgP8W57XvWtePRXjxowEnss6S/6rw+4JmFyqCoSoMpXhzlVOceFJA0SGtAxKCLV0NE8mdb1n+h7qlEuCm/AkkkPNniYzHMaM4/O9b66733mUGNneqDqZgdw5oi8YIFexm4GKjM4HheaccZpyPd0Mhp8vLNvS515on06v90gmZSj4TkCdeHKm0yLG9kSl/z2d8N1fhTOsV7XcCQLQ1OwndHUkCVXn2s7D2ZuranrV+s1bgI6OWfyOA72eqRqOzn/yMg5bta70iVkVO049y2oS25eGPSQQ9tHs"
+}

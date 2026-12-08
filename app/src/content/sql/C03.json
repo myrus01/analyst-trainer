@@ -1,0 +1,36 @@
+{
+  "id": "C03",
+  "level": "C",
+  "title": "CAC и ROAS по креативам",
+  "source_company": "zimran",
+  "dataset": "subscriptions",
+  "tags": [
+    "marketing",
+    "cte",
+    "join",
+    "unit-economics"
+  ],
+  "tables": [
+    "ad_daily",
+    "funnel_events",
+    "subscriptions",
+    "payments"
+  ],
+  "description": "Для каждого креатива посчитай юнит-экономику:\n\n- `cost` — расход (2 знака);\n- `paid_users` — пользователи с шагом `paid` в `funnel_events`, пришедшие с креатива;\n- `cac` = расход / paid_users (2 знака);\n- `revenue` — сумма **всех** платежей (initial, renewal и отрицательные refund) по подпискам пользователей этого креатива (2 знака);\n- `roas` = revenue / cost (3 знака).\n\nCAC и ROAS считай по неокруглённым значениям. Сортировка: по ROAS по убыванию, при равенстве — по `creative_id`.",
+  "expected_columns": [
+    "creative_id",
+    "cost",
+    "paid_users",
+    "cac",
+    "revenue",
+    "roas"
+  ],
+  "ordered": true,
+  "hints": [
+    "Креатив пользователя есть в любой его строке `funnel_events`. Собери соответствие user → creative через `SELECT DISTINCT user_id, creative_id`.",
+    "Деньги: `payments` → `subscriptions` (по `sub_id`) → user → creative. Расход — отдельный CTE из `ad_daily`.",
+    "Три CTE (расход, оплатившие, выручка) по `creative_id` и финальный JOIN. Следи, чтобы JOIN не размножил строки до агрегации."
+  ],
+  "expected_result_hash": "136bf884e1cdd5de9a19a4cf7e8275818ea2df369645598f793b3a636e82161c",
+  "solution_enc": "GV/dJ2p3Ym0Tbdr8PnaOnKA52S0xFP8F7DVlT60NdKRFjbqTJUo9pGkvUfdQcVRlfrrtj5vyuUBIji7hTUDvDpoNgKLJNAUjoDvmZZnEcKJntEqzUMGrXeDfD/TMlvDigb3gcM2ZUvyU0ckN6TwsKSLErM6RcI1JztPu9CKQIVMNkSA3W+29fkLud9iYs+axf0mPP2tZO1deMeDsWC+oNn8V6fMhO35n3JeflnCXeVnSqgCX+uGoNdLpF7odVADNKvlE3n6tE2712M82MRE0gUz7wvgaGPHZCPtRr/3F9Jtq3YjOXbp55PpMAm4sYOqkYSdfMRCPhHLA+Z7ygGoJ/svj1Eh6C+gqwQCZjRJMLc3VEPi4bGgr8vSNRN7awrb/qP5hjYsLkGQAfQGhh1No6zfc0JT+4zx6+sfrpRB46Lij/QbDF6b2XavlZ8OOnU8+I7zhr5OAe0jTu8i9whTU6O7f5kq8pGSXZ47S1e4WRnwLRrz0hT6l1niS/fp0Q5gNBy8kkOKvTo5ytL/S9bBxskSjvpqjoASV2t2tTkNH1skQcmZ6t92Fd20PeR3XbFlaY/x84CVg7t6JPkA/HONCKI6SYp/klMO7dccEGKdimTmVzBdDJj3wu8wi+GBJfXpcDGE7PC5mJz7e2CwyVB4WsQRT29YNE+ew59FM3F5TJWVUQBu3i6o3uVrHw3jo68dRZGYoum2fAl2jFfIg+UWhu2OY9eexxJ4VoV9lzXjDiwP7Mko+oflLn2/lvVkbcPynWEFj3DWX+X/rWhAJjaAY2fwUEYOhxiH7ZOoeeNdooHVFfUqz8KCDRJfoMnN5yks/dWbkPJafJyipJvHs3/U9LFu6+7ZHAV2olTvitupP5y5SQedConIncrRWWln25kafPFPMccfou+vwAdr9mftr9RslfnYL7J7b4CnJxygjTYoxYXflbX8XwWih1l+tR7TE9kWTxNBocX08LclWpbpUdC1iFmNkM4FKIQYRyIUZcrMrkyTb6Myw1JZZANzoozjjSTaDnOh3GuIhC6Rm9rM6TBryZwqJAlaj2/Qv3jmIPBfUoCZkOnnesQvUAjlvJ4nfofRDsx3KLzTHYBUKtG9tiSJ4t/cj9Ja40i50UxlzLw/aGPyvJg=="
+}

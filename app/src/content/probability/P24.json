@@ -1,0 +1,55 @@
+{
+  "id": "P24",
+  "kind": "numeric",
+  "topic": "expectation",
+  "level": "B",
+  "title": "Сколько товаров в заказе",
+  "source_company": "kaspi",
+  "tags": [
+    "матожидание",
+    "дисперсия",
+    "дискретное распределение"
+  ],
+  "params": [
+    {
+      "name": "q1",
+      "min": 0.3,
+      "max": 0.6,
+      "step": 0.05
+    },
+    {
+      "name": "q2",
+      "min": 0.15,
+      "max": 0.35,
+      "step": 0.05
+    },
+    {
+      "name": "q3",
+      "min": 0.05,
+      "max": 0.2,
+      "step": 0.05
+    },
+    {
+      "name": "q4",
+      "expr": "round(1 - q1 - q2 - q3, 2)"
+    }
+  ],
+  "constraints": [
+    "q4 >= 0.05"
+  ],
+  "question": "Число товаров в заказе X распределено так: 1 шт. — {{q1|%0}} заказов, 2 шт. — {{q2|%0}}, 3 шт. — {{q3|%0}}, 4 шт. — {{q4|%0}}. Найди E[X] и Var(X).",
+  "hint": "E[X] = Σ x·P(x); Var(X) = E[X²] − (E[X])².",
+  "answers": [
+    {
+      "key": "mean",
+      "label": "E[X]",
+      "kind": "number"
+    },
+    {
+      "key": "var",
+      "label": "Var(X)",
+      "kind": "number"
+    }
+  ],
+  "solution_enc": "HEVeqXGvt2qVSUXdGOOa3zpLdqP0rRYE88WCjrogIhvbrQWByhPwDbEsfk7SzK3keHLQcANIy5FmHsdNRII++/sWCWcerhy5hQORvHsUCkCPOSTjaAM5GQ/Rnhp88vgQtLQjEXJovbMmrAf2kHuKy/E5BM6sDWKWZxVMsE2zyiyz9hz13AJQhh8/Pp+IbTO59CUdvCxKKpsnuezeUDC/fyFR/7Y6snKWl3lBfjVZVbqz80d1OIVhzJyOYK+YLcT27f6MK/+KPaDb+0i4NGuDMiOsB2ZCjh8qxZeWrqKXmdVKDn0Kx5vhkFvpuixv46qGVhs84BWKaU6grXEz/Mx5/VvB1kQglOK+KITN1b9SGeqAt5qzWlIWgOTSRABPlikV4IUAOZrt2rgzI8RXL7V0VQKfkU6z0R+44R1xFECoJrho4p0oLRe2y3c3NlyV7SZUiUDmabgoHYtpwypGQvXG96I8TjgFrC1zIIlbJYpyuQQDW9Fy2uds7oCIB0bij3tY21VHj/FxNpfcnYfYVdzZejw3u+1DsxPXSzwHYUZPBGODMDV4XLWbFSQWng0BEJjf9CILLpx4nAkiqp0ckG8zarbhcXkOX5oorfD6B4bOEtcrXtHQtco2GxDwI2Ni4SCOwjkJAL4FzYq1kF82MqhxvDGgfqbnQjFQ3bhywmqgvgLe2KlXbCsvFh12eUdV4mJOWkVtH3MtUWS1lW+TiqrAiPiry55t67/QSdvcNG+yfuwlddIGGGrUA6EAlNI8EAsx+q5JRFMyzSs+MBsmxEPBRiPe6+TaRd9423M1E76izaZU7Vp/+Pvy+H683gb2ROj0k2Uzq9PET4hJZfVYUKDr/KpDCWXl/wi88XtyoUDBrZCVNHQ+FoSCoLAGg62n29X0Pw8KCm1bfZWhdfthXB4jJfOVN1HrBil2hafe7GP29D4edntnW5TttLPwRtPhcBdN1K7qIS21czoWd7XZxsEwjzitVm9oa2AfQPlOOPWm/9xImYs7GOtF30fD0fgw4cRmotn2eK7GjijDgpItSAbxh7uTFNvBQ4B+8Y5SLVH7CKKJumnLhTf+zedT//a4xgnbT7zEvWmZzkESP9aBXFroRiyizjFSzvStcJm5lnfVqlJTKFEiU9KmCh1Ekl99mHeFOoiONzaczFgMN1Hy2BrA2JwFuTZv1EPJG3kRCPS/I1pXd0rCvCwo1sUk2368FXNx7pvMn58HhpAdzj6D+7gAkBC0aWRAXSyyc7Sv1K8flN1YHW2X8CKEv01IsSUajL9sIclVDfB+r3KiAhxV1w=="
+}

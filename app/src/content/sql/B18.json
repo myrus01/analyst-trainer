@@ -1,0 +1,32 @@
+{
+  "id": "B18",
+  "level": "B",
+  "title": "Лучшие креативы в каждом канале",
+  "source_company": "zimran",
+  "dataset": "subscriptions",
+  "tags": [
+    "window",
+    "rank",
+    "top-n",
+    "marketing"
+  ],
+  "tables": [
+    "ad_daily",
+    "campaigns"
+  ],
+  "description": "Для каждого канала найди 3 креатива с наибольшим CTR (клики / показы по всем кампаниям канала с этим креативом). Учитывай только креативы, у которых в канале **не меньше 50 000 показов**.\n\nВыведи канал, `creative_id`, CTR в процентах (3 знака) и место (1–3). При равном CTR выше креатив с меньшим `creative_id`.\n\nСортировка: канал, место.",
+  "expected_columns": [
+    "channel",
+    "creative_id",
+    "ctr_pct",
+    "place"
+  ],
+  "ordered": true,
+  "hints": [
+    "Агрегируй `ad_daily` по паре (channel, creative_id), канал возьми из `campaigns`.",
+    "Порог по показам — в `HAVING SUM(impressions) >= 50000`.",
+    "Место: `ROW_NUMBER() OVER (PARTITION BY channel ORDER BY ctr DESC, creative_id)`; оставь места ≤ 3."
+  ],
+  "expected_result_hash": "4d14b0de6d7b00ff7f73786c0d8b316cde7e549a91bc24e0258e8f0f89afb51c",
+  "solution_enc": "BUG8knDGDDM6TiZSJOwdgy2eiPpfQDrztdBdYajZenTrp82kD05X3agQ5SioE4rURSnzEa1o7juJUsAxZDGm//G7Z5Nd4xatTghAWug3Ut2gofduqL0loztKhxdv+ToxNyD4AO8CEXlYjBjBX/evXmRYQ+QHW5pOYanH2Zk3o2jcCTG+RG6kBE0Rb9sZ6p4Mzx8tHZW6aHgoQmMrv2aPbgoTzJXfMqwY4AvfQ9rJ0Fjf53p5JSMNL6NaO8vK8V1i6lTtADN3CG9QjrOcGBs3d6SaAtZAo6mHj3BCPWrFF3m5c2JgCLS0LNfgROhRfm2RZP9M2jw5WvnXouTQTXMK5dDyeQPYtphvdCFq1qSCUFm8syqNg2jHF41kV7rtnjITNtPSx0saG3eGJwVD102IkCg24LXYBTjQZ6x5g27qV3jpxECWhtwREIelk/Zwu76zWaBTDC5QzuWwH5e0NQflpMuoZfyMokag+khApssFRYqzNSgXb2GEz5MhvADx2BqsGcrUIK0nMBiYLTpt5FhbWNz18r7MBvNYMzcfeMar6XiOwJxPtffYycHlC4xVw0w8tP8qsv2r+TW8iycGKbRH2XbpI2ENPjTaGjI86mjSaY39Tg=="
+}

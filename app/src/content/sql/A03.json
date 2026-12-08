@@ -1,0 +1,28 @@
+{
+  "id": "A03",
+  "level": "A",
+  "title": "Пользователи без заказов",
+  "source_company": "kaspi",
+  "dataset": "marketplace",
+  "tags": [
+    "anti-join",
+    "group-by"
+  ],
+  "tables": [
+    "users",
+    "orders"
+  ],
+  "description": "Сколько пользователей **ни разу** не оформили заказ (в любом статусе)?\n\nРазбей ответ по платформе пользователя (`users.platform`).",
+  "expected_columns": [
+    "platform",
+    "users_without_orders"
+  ],
+  "ordered": false,
+  "hints": [
+    "Это анти-джойн: нужны пользователи, для которых в `orders` нет ни одной строки.",
+    "Подойдёт `LEFT JOIN orders ... WHERE o.order_id IS NULL` или `WHERE NOT EXISTS (...)`.",
+    "Осторожно с `NOT IN`: если в подзапросе встретится NULL, результат станет пустым. `NOT EXISTS` безопаснее."
+  ],
+  "expected_result_hash": "5601c0b4fc11a3a7a062569228592ffae0288cbf5ecbf7d96af63ca2ea77fcf7",
+  "solution_enc": "tNhYoIVLtGYgbBxev633WK03N8Z9o4cc3jecq15rWOhLc+a0CMUY5Z9XcVAYgqSoP1jXE4QACYiSrLQ7MQrzaGqFiSikeOjQFKnpyC6h9UAfOZ05oTayHDDeum8AHZJiKtEVHC+HsWHMXBYOMfr6XllwD8tVBD70DmxxsegRSstEZ5WCJl8iMpFI60/jfhzZOA+Lay/5XqVcJQ=="
+}

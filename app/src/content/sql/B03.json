@@ -1,0 +1,30 @@
+{
+  "id": "B03",
+  "level": "B",
+  "title": "DAU, MAU и stickiness",
+  "source_company": "kaspi",
+  "dataset": "marketplace",
+  "tags": [
+    "dau-mau",
+    "dates",
+    "cte"
+  ],
+  "tables": [
+    "events"
+  ],
+  "description": "Для каждого месяца посчитай:\n\n- **средний DAU** — среднее по дням месяца числа уникальных пользователей с любым событием (1 знак);\n- **MAU** — уникальные пользователи с любым событием за месяц;\n- **stickiness** = средний DAU / MAU (4 знака, считай по неокруглённому DAU).\n\n`month` — первый день месяца (`date_trunc('month', ...)`). Сортировка по месяцу.",
+  "expected_columns": [
+    "month",
+    "avg_dau",
+    "mau",
+    "stickiness"
+  ],
+  "ordered": true,
+  "hints": [
+    "DAU и MAU считаются на разных уровнях агрегации: посчитай DAU по дням в одном CTE, MAU по месяцам — в другом.",
+    "Средний DAU — это `AVG` от дневных значений, сгруппированных по месяцу.",
+    "Соедини два CTE по месяцу и раздели: `ROUND(avg_dau / mau, 4)`."
+  ],
+  "expected_result_hash": "9d5deb4d4ce76b486b685c925478f1bca348a652255c7b6097b12a91438a86fc",
+  "solution_enc": "5vGSqAZHpPpPZbt5C5afOfMvT1NYi7k63ElW0GIKkA18CtrzTfTHgdHydxKHxbLgqa18tqp4MZvaNGI6nd/nhwZG5tXmS0qmAs4JmEDia/6FMtbwao2n6Xp1jPYwqEg3zB+YWegLASR+tXzdeRSgRUfOOm7Ld1JVyoVmadnbIGBo2F/mkYj961Ig1WWmz4doj/NtWhdznzkm9bgMr38MqXAFx3sC3E0MNWLIImmQaohC55nxN+nWbMgURDw/8D2w8wiVfz7xqSFg2Ux4AGi0nMgNJf6aSKtqm6bkpEC2tYrSsB/P/qQbqzWEzsKY4wdn1EsXAeOP5aSUTCclQ45CEIFu2X6CcufMssSvJ5naFrnMyXl+9HSw7+zhgqGvRi9kcCWIhgxhdX4NEMHOJNaAHnPE8/anijSVMYspRFoo8HiQoWQ89Qrxitfa19CRzUTCJNgS6CiRrILEhypAax5VcheexQ3kcG6UdruEXsgU+YTJFH+GteHQQYI+GFdqeGNpvZoopVDjBzvEEoRfPiWHCNiNGq7mqrRqmZpRn5yQbwEH5/WZYMsJPPEWmQ4a1zN9rMXmUuBWY0SPoFqZCY3aHcyLAUTnd+nex3f4xKX4IX/6ADL9Xy2axCWS5WJC"
+}

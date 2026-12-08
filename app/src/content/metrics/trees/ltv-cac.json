@@ -1,0 +1,130 @@
+{
+  "id": "ltv-cac",
+  "order": 3,
+  "title": "LTV/CAC подписки",
+  "source_company": "zimran",
+  "description": "**LTV/CAC** — окупается ли привлечение. LTV здесь — простая модель подписки: каждый период продлевает доля renewal, часть оплат возвращается (refund). Среднее число оплаченных периодов = 1 / (1 − renewal). Числа условные. Попробуй понять, что сильнее двигает LTV/CAC: +5 п.п. к renewal или −10% к CAC.",
+  "root": "ratio",
+  "nodes": [
+    {
+      "id": "ratio",
+      "label": "LTV/CAC",
+      "hint": "Ориентир: 3 и выше",
+      "formula": "ltv / cac",
+      "display": "LTV / CAC",
+      "children": [
+        "ltv",
+        "cac"
+      ],
+      "format": "num",
+      "unit": "×"
+    },
+    {
+      "id": "ltv",
+      "label": "LTV",
+      "hint": "Выручка на платящего",
+      "formula": "net_price * periods",
+      "display": "Чистая цена × Периодов оплаты",
+      "children": [
+        "net_price",
+        "periods"
+      ],
+      "format": "money",
+      "unit": "$"
+    },
+    {
+      "id": "net_price",
+      "label": "Чистая цена",
+      "hint": "Цена за вычетом возвратов",
+      "formula": "price * (1 - refund)",
+      "display": "Цена × (1 − Refund rate)",
+      "children": [
+        "price",
+        "refund"
+      ],
+      "format": "money",
+      "unit": "$"
+    },
+    {
+      "id": "periods",
+      "label": "Периодов оплаты",
+      "hint": "В среднем на подписку",
+      "formula": "1 / (1 - renewal)",
+      "display": "1 / (1 − Renewal rate)",
+      "children": [
+        "renewal"
+      ],
+      "format": "num"
+    },
+    {
+      "id": "price",
+      "label": "Цена",
+      "hint": "Цена 4-недельного периода",
+      "value": 30,
+      "min": 5,
+      "max": 80,
+      "step": 1,
+      "format": "money",
+      "unit": "$"
+    },
+    {
+      "id": "refund",
+      "label": "Refund rate",
+      "hint": "Доля оплат с возвратом",
+      "value": 0.08,
+      "min": 0,
+      "max": 0.4,
+      "step": 0.005,
+      "format": "pct",
+      "better": "down"
+    },
+    {
+      "id": "renewal",
+      "label": "Renewal rate",
+      "hint": "Доля продлевающих каждый период",
+      "value": 0.55,
+      "min": 0.1,
+      "max": 0.9,
+      "step": 0.01,
+      "format": "pct"
+    },
+    {
+      "id": "cac",
+      "label": "CAC",
+      "hint": "Стоимость платящего — см. дерево CAC",
+      "value": 20,
+      "min": 5,
+      "max": 80,
+      "step": 0.5,
+      "format": "money",
+      "unit": "$",
+      "better": "down"
+    }
+  ],
+  "presets": [
+    {
+      "label": "Подняли цену",
+      "description": "Цена $30 → $36, но продлевают реже (55% → 50%), а возвратов больше (8% → 10%).",
+      "values": {
+        "price": 36,
+        "renewal": 0.5,
+        "refund": 0.1
+      }
+    },
+    {
+      "label": "Онбординг лучше",
+      "description": "Renewal rate вырос на 5 п.п.: 55% → 60%.",
+      "values": {
+        "renewal": 0.6
+      }
+    },
+    {
+      "label": "Агрессивный пейвол",
+      "description": "CAC −15% за счёт конверсии, но refund rate вдвое выше. Модель говорит «выгодно» — а чего она не видит?",
+      "values": {
+        "cac": 17,
+        "refund": 0.16
+      }
+    }
+  ]
+}

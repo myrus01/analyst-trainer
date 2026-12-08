@@ -1,0 +1,35 @@
+{
+  "id": "P01",
+  "kind": "numeric",
+  "topic": "combinatorics",
+  "level": "A",
+  "title": "Хотя бы одна покупка",
+  "source_company": "kaspi",
+  "tags": [
+    "хотя бы один",
+    "независимость"
+  ],
+  "params": [
+    {
+      "name": "p",
+      "min": 0.03,
+      "max": 0.15,
+      "step": 0.01
+    },
+    {
+      "name": "n",
+      "min": 3,
+      "max": 12
+    }
+  ],
+  "question": "Покупатель маркетплейса совершает покупку в сессии с вероятностью {{p|%0}}; сессии независимы. Какова вероятность, что за {{n}} сессий он купит хотя бы один раз?",
+  "hint": "«Хотя бы один» проще считать через противоположное событие — «ни разу».",
+  "answers": [
+    {
+      "key": "ans",
+      "label": "Вероятность",
+      "kind": "prob"
+    }
+  ],
+  "solution_enc": "aIIaaJSxfUYBIhunXgXmtHNet9UeMjllOAkdkXOyoMSNX6iS66w5d6QTwTYvsaSEpU660tXjXx8X6zGpT+hbY1kkgkGj7Bi/2N9evUJ1Xk108LTJwoBBRzR1fqb1k3Ns5K6ymPGv/+YpPTaBThmkbSm18o10fDqyV6SY6LvY7dzOxZcsM5XtH1H3HXRxaAFCy8Bt2oy9hOOyiS9+CuQZzhpGWHLKuXw4uAZHevgsVU2CwPpKhDrpr4PfUu1yZhGlxXCHFJVSVuIaiCFXzK17mYAym/zARFTMco805nZhG91JNKXwEU3anX7qjjFGdZcuOZpEBgiX3TxUbqqCm3afbTB2TaUjsdpVdHfctWsab9X8m35iy1mN2SQfUoiRedJtyyRAH+0y0ZGZobtc/+jKhpAxxV8HGCS7Cf5+y1ZMy9N6sHjK0BlBb54UGQfFwfadKWrDJrsMez4L3lkOCgKftn322G7XgELndAPlg7huO98x5MrWs53Hub0U0DKYK4k0HECZOXI+ekqA6JNRC1Zq/NkXLD8R+3+lhHnxMNuyysGt7Z4JhHguQ+XcreBnqSLLfDbPFFfllwY99T20fC4zY/FvGxO2uGSn5Fitkm6iOMXk7uwRTwewMFcB76rgU8vyisSzGxomCDTezDj28KInJm3/TvFnk4FZQCl1/j25Yb+10ujMc+oGLxC0a5YlqhyO3CNtccVOG1VVJIDDFj8cumuuJ6viK4gTHqYc8807EPgpKnwu7rLq6DCgx6ezdTbNDm4gKGjDwxaZScSn32rsX/GkFZ/xx1nKPPnxRfp20cpZr9TlW3ifH2rM6bVe/P5kA14FaJZCRStCPYwpm8k+GlDMe4qpI7o2y+HLlD644Lq9WfjHl98jczCk8rNbAqpFY9fKn/Ci5T18FNwtbgyfo505SA/IAPqMQlpm3z/J9AhJfLnP5dgjDRC12dQlyuVkTXilm+h82Wpc6zu1JErpkOo4zY7svPnKsKuIcBCFMFKqVamnpoMc3NzX3t3Y5pR/4vMHIdPquDr0nxCoweQyb8VLgPmx2TP0usShWIC0SCeGW9SaVV/7grrGIsakQPHfI7YsCzg0soKukbdAJ+aVjnsl2oeOjmRAiSo37o3ivsR7CC2L2SukFucixhaGn9z098rYwoo8czxz4OIU15fNiD1fMtw="
+}

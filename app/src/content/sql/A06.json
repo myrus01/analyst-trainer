@@ -1,0 +1,31 @@
+{
+  "id": "A06",
+  "level": "A",
+  "title": "Расход и CPC по каналам",
+  "source_company": "zimran",
+  "dataset": "subscriptions",
+  "tags": [
+    "join",
+    "group-by",
+    "marketing"
+  ],
+  "tables": [
+    "ad_daily",
+    "campaigns"
+  ],
+  "description": "Для каждого рекламного канала (`campaigns.channel`) посчитай:\n\n- общий расход — округли до 2 знаков;\n- число кликов;\n- **CPC** = расход / клики — округли до 4 знаков (считай по неокруглённому расходу).",
+  "expected_columns": [
+    "channel",
+    "cost",
+    "clicks",
+    "cpc"
+  ],
+  "ordered": false,
+  "hints": [
+    "Канал хранится в `campaigns`, а деньги и клики — в `ad_daily`. Соедини по `campaign_id`.",
+    "`cost` — служебное слово в DuckDB: алиас пиши через `AS cost`.",
+    "`ROUND(SUM(a.cost) / SUM(a.clicks), 4)`."
+  ],
+  "expected_result_hash": "d8178a778c6b298c35c73cc07b2514e76721eb82f9f06b2c99c7408b565e089b",
+  "solution_enc": "Hyu4KWj9acqolD1NFkXFAWxNk/GXYS1qxGGyD0K+BKdWpdRgv1BCE++VE/4TOKC3356WDdgWPoJHgfqvdwVvd39MQrrFNUQV3Ry3jWFcSFLhdO/1yMsmFColCgM/cz3EAscEAq2PuN+c5Bqrl5E4IpVbYeELXsc40FkuOtl4bRTEjXhEJCbJL5KF4L8rBgxA7r81uhHnFfxHEEHCDKBS14HCvZz5Q6Ogxzbr2ECHAbP6KBlbjd5HiHPX+Iq16bSKRKZaQqpb5eVdXlRb8Iph4CERz3Us5pD75vH0oK5jY2A="
+}

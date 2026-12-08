@@ -1,0 +1,38 @@
+{
+  "id": "P17",
+  "kind": "numeric",
+  "topic": "distributions",
+  "level": "A",
+  "title": "Обращения в поддержку за час",
+  "source_company": "kaspi",
+  "tags": [
+    "Пуассон"
+  ],
+  "params": [
+    {
+      "name": "lam",
+      "min": 1.5,
+      "max": 6,
+      "step": 0.5
+    },
+    {
+      "name": "k",
+      "min": 0,
+      "max": 8
+    }
+  ],
+  "constraints": [
+    "poisPmf(k, lam) >= 0.05"
+  ],
+  "question": "Интенсивность обращений в поддержку ночью — {{lam}} в час, поток пуассоновский. Какова вероятность, что за час число обращений будет равно {{k}}?",
+  "hint": "Пуассон: P(X = k) = e^(−λ)·λ^k / k!.",
+  "answers": [
+    {
+      "key": "ans",
+      "label": "Вероятность",
+      "kind": "prob",
+      "tol": 0.005
+    }
+  ],
+  "solution_enc": "YtwOCN9n8hf2NS0rF8FERnPOQwAlOo+Pivgl7d4xqHZrIaXIQU3H58vSV7QeVsCoVuaz5O7Nc0T1CUej+oR3dzDIxF38Caz4XNsE4gBo8i67iHg1nqBMbYBq4Ds9frifd9t9fm1N8pwnJtCxLXn1ufXaHVkdPCfFSAvuWt3wa0ji+vHo/Tvi67mmSw45a6Hji4ZGCUZ72c3hnZxUS0Twb9FpJonDB6TjeGgmfrdmlrE+6/7QJ4QkwnB0tpwdJaRsia8dhIx7NAoL+AwFFsi7ia88SU0PkhUdatSdWGy30tcjxWgRnPgBa2/TqamjuBs5wIuYk4kwEsXDwvtrij2PnQ1v+pxrBMy5PeFT0m+6H12F/LDHGZXoVjlk8QMRKuxvXpneXHyflC42aYWZw6ibtcU4kvqPqAaCIaQQet1YyRDxwkMkOGl+99pWeCm283PUcdxU8fIelyggQ3FVd2hzSqw9BNtYwpO71XKkQOit5Xqt2Lr/kG7pzIDgxy0AKNSlOtU9i7++QKigJq8EfJCvmkp6eue8Q4pqvlXzHVwVWQ56P1vXJyN5U3E0uJVhkh5KM3x3HNRjlIhcmPdlSrmgxSAX12cBUlpP34t7/YNCT+fOR7S65ON1cgXm9r/wl6a3JM/t7H9Gnt38zywh9FWKBe4SpqNmFCef4tP9YHy5fAb5GA8qhBgyuQDIK5vrSEfr6LARfLA1t1JQgcQUmQZ39IoW3g3MFPfsQJBpQsoeOXjS2SCq9BPooeJQvy3yB+UzEevlfIMhvlSnYNsN6AMqFcCfiaVay8/To4R7stZRyIhIQxYx8QDfmhlFiuo2O9AVURw3476yH78FHIugAPMslpZH7GvNc05EEwJfjhpe3aE06Vx2F3L1+F7prAA="
+}

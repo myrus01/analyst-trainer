@@ -1,0 +1,51 @@
+{
+  "id": "P33",
+  "kind": "numeric",
+  "topic": "clt",
+  "level": "B",
+  "title": "Выборка для оценки конверсии",
+  "source_company": "zimran",
+  "tags": [
+    "размер выборки",
+    "погрешность",
+    "доля"
+  ],
+  "params": [
+    {
+      "name": "p0",
+      "min": 0.05,
+      "max": 0.5,
+      "step": 0.05
+    },
+    {
+      "name": "E",
+      "values": [
+        0.005,
+        0.01,
+        0.02
+      ]
+    },
+    {
+      "name": "conf",
+      "values": [
+        0.9,
+        0.95,
+        0.99
+      ]
+    }
+  ],
+  "constraints": [
+    "abs(normInv(1 - (1 - conf) / 2)^2 * p0 * (1 - p0) / E^2 - round(normInv(1 - (1 - conf) / 2)^2 * p0 * (1 - p0) / E^2)) > 0.01"
+  ],
+  "question": "Хотим оценить конверсию trial → paid (ожидаем около {{p0|%0}}) с погрешностью не больше ±{{E|%}} при уровне доверия {{conf|%0}}. Сколько пользователей нужно как минимум?",
+  "hint": "Погрешность E = z·√(p(1 − p)/n) — вырази отсюда n.",
+  "answers": [
+    {
+      "key": "ans",
+      "label": "Размер выборки",
+      "kind": "int",
+      "rel": 0.005
+    }
+  ],
+  "solution_enc": "WMPEtJvT2dCoG1JCCOqKEOSWZi6Z78HVCQKT5ewfHLYaj30G+XEIgaQTgQLedQAffPKowrZ0giYfmbBMz3s7Sg+jRwOnkQYcvsiLWUtxHbwfPj6teVvhR/jGieFYTmJcn7puRdSR/iyMNmQrncWBERsc8rCxBpBpTTL3VBOq9ua+UGex41Ul/k5QJnBeUrHNvq/UY1Golr2UBysI/ugcCqGn1dd3ape7YS+bp4vFmMB12zG8auV8Lwx/rDiyzTOd8+fjlraS6hPxXS5WFpfcO+iS+lRwHOh7xixard4PiLWYXwkAtRKP+r18MmQdEO0dTUBwbLTcmj0i32dnkR5KMP/+LgE9mz5x19lFrzlMfEzFQOtYsPrSoKSZ5Y3pqY5tp731Qds045v9WKe6k23zhCj9HwWInt3OR4mZ0ZPXAVLCxp6OABIApewvmlyEREvUg8D+NXU1rA229FlV4RdXIMruk0OFMQ+uof78p65T9MNZM+gaG9CL3rBVxjxrvIg2teGAjeGKC0ZXA6qs34cNiVCU+xWEzoDJioo8IDIo7/wEHq2stu5WHOlFweLRvgH9dvp/dmfKvySb4qFUaIXGSkU+0qo21GAc4d7/VIzyg3SddSMC2X2Nyr17cqkqpelK3YuEeuJOqNGgfMpaE0T5E7GKo/2VISbQr1kxj9dYbCes/325vsVcP4rCb7B4CA9ss1pNG1RmKsmb5g+l4mIP5p0U2Z0n5UJ6Wm3/TDhPvRLjDr/WewfGFYr/ufXIn5DlZrqrZ2Po34V0Q/QaKOKLvLXDFZbc4UoUbkBWDpMESOvG+SkcgXMg+OUc2I0KorJYfvd9MIvWquCzCUowi+7r0ggNaHILCeXjtHr12NtiqWulIDF6R8hvVmuOTxtdQlWaRQPgDNQTCy3uToWGeWU+NqdKWLYvwmJH2DTZcUqARKiu4IyuS66cnGAJ99IbsVEnBowzUy0diBKO51ahh/v9K6BI2GcxLMD9v+5jt+GtJCPshgSXUc16bft9IFaHB1y5g6JU+ZOIoANEIxZBNYzdxkFb4u8mnlnr0JPfFb0="
+}

@@ -1,0 +1,32 @@
+{
+  "id": "B06",
+  "level": "B",
+  "title": "Средний чек по месяцам и MoM",
+  "source_company": "kaspi",
+  "dataset": "marketplace",
+  "tags": [
+    "window",
+    "lag",
+    "dates",
+    "aov"
+  ],
+  "tables": [
+    "orders",
+    "order_items"
+  ],
+  "description": "По месяцам посчитай число оплаченных заказов, AOV (выручка / число заказов, 2 знака) и изменение AOV к предыдущему месяцу в процентах (2 знака): `100 * (aov / aov_прошлого_месяца - 1)`. Для первого месяца — NULL.\n\nИзменение считай по **неокруглённым** значениям AOV. `month` — первый день месяца. Сортировка по месяцу.",
+  "expected_columns": [
+    "month",
+    "orders_cnt",
+    "aov",
+    "aov_mom_pct"
+  ],
+  "ordered": true,
+  "hints": [
+    "Сначала CTE с выручкой и числом заказов по месяцам.",
+    "Значение прошлого месяца: `LAG(aov) OVER (ORDER BY month)`.",
+    "У первого месяца `LAG` вернёт NULL — и вся формула станет NULL, это и нужно."
+  ],
+  "expected_result_hash": "8a718900e0e9a1a648b2607698e2f76e3f7b40c52c0caf4c8bc8b355ec241d31",
+  "solution_enc": "131MR46XZHCu/BlUufPjYNuZF3WqqzXpXKiRd/FXz8IE3q1gZFx2a/vZ35sZ/SV1PkJBAQJYw7OhTUhhA/+xocWQgNOTg3uKRSD+xprfwmfMSttxbOBUfn8+eHX0p8hOOEIJTdtpl8F7M6iGxBejnBklxS+XMD6i5Z9Lrzjg7lwpkS5GyzqFMSk0aMcy1wWUjbvG+ZI74BtXh2JYpE9QDPNl5Sr0kJsDlHNaCfVtFRzlDzclQHAjc/Ec8zZHamJlBj48LUri8Na8gX0qHsiJ5koES3u8RYSs516kvLVJRwRajOOEHLQLsW3ucRUodqp7nARaXpqVOuh2z16i7e0J1fwK0NH0PwR/LfXL2wEO7jZnCEeC9obbynIw5LzWCDKbHy/99riNxWTuLp/H+zKPl5Ae1JvFCcDmnSfQ+yvLruLVgALqgZ+NcsFdV08GALiHP8hC1jbDdZuBdh2A3lWChR/N8a1fJBiSflazIqc3n6QCgQ0ahjWecFzu4EfnO5fEfT9Ut3lle628ZWk7FcdvyRx1d8VRk5pErr6UG0d4OsfDc7n/Ho+3BAEGTMKY+99JX1ApBw8X2g=="
+}

@@ -1,0 +1,37 @@
+{
+  "id": "P14",
+  "kind": "numeric",
+  "topic": "bayes",
+  "level": "B",
+  "title": "Кубики: сумма и максимальная грань",
+  "source_company": "general",
+  "tags": [
+    "условная вероятность",
+    "пространство исходов"
+  ],
+  "params": [
+    {
+      "name": "f",
+      "values": [
+        4,
+        6,
+        8
+      ]
+    },
+    {
+      "name": "s",
+      "min": "f + 1",
+      "max": "2 * f - 2"
+    }
+  ],
+  "question": "Бросают два честных {{f}}-гранных кубика (грани от 1 до {{f}}). Известно, что сумма очков не меньше {{s}}. Какова вероятность, что хотя бы на одном кубике выпало {{f}}?",
+  "hint": "Условие сужает пространство исходов: выпиши пары (i, j) с суммой не меньше заданной и посчитай среди них пары с максимальной гранью.",
+  "answers": [
+    {
+      "key": "ans",
+      "label": "Вероятность",
+      "kind": "prob"
+    }
+  ],
+  "solution_enc": "fBzh4Cjj/TQWSOzQ1TgryPEYFvBWRHmmefrVctukNYhtc2CDJuyDBqN3oFuwOCZ80vguNR4OKMMNraYcIMLd0u914AzyY7PSC6XfSeP2OWSPTindj1sgtOcIwXpUXbX0kmW3be6tPhB7iAK52RRfMA/dLBwl/VnAqsGyJh5ytAMN9ynf9ZIBsTORlwVAv1mhonBHjM6KrggZjgbFc2LxE2d+3L+wIwyQBjqas9Wp2qM7p+88bQzWP+FGkbstwJFKk9p/R3GhzjqcZtzWfWUY1FWa2dwkVyUOEexcJwsI1E8t3vlFkk7xdo86kaLU8N05tQjLYtjaR1tPTotrqPHUjnb6zu5J3ikHdVgrqPzSh9taU2BKCTapnUcWx5Y3k345udKDIsIeDtPNLnDdNUu7r4NtMsUrNPSUaNGJM6EjS5NxOqc+nq3453kADwEmWrXp0u7eOBRmxTeZVlZV1+W7cEDAmIhg6ng7aAY7pEUmZ2lBXuB5T+H95gmwFXALljxg473nlR3li5o82zn2f2GSadrUc9x1TAoLiK2QPTNUHRbpYW89mmPZIhKhoLX54+n0Je28FF7RLeedDuN3zuem8RVcP7d4AS64GEQdDturwqbjyApUXi1Zkf6L4UhOkdmZsNyDEIAfYpISSzlaHFI9ffv3xVMTICroo/0CVKpOn8HMDcJeoDzDJt9LbACoiVPsTskC6zr0hVBQq8RvyfaQfSAhsVRBYSPaFwM97fW7iVh64vDzhfLja3yx8BOxyu63N/kOoJ45xtImwx6QwuQFAXCNcVphIeVVs0SlRjiAzCuwDJkk44+7rJihGwP/OEt14Ag2p/TFd92GbNbT+yLexyUbQB/jy53R3Sbul4YfQQoHNNp/WxJ7KxehQUu0qGMsl2oTOyHdsgM3Sr8PkKsqVXEr+InBVWzJtH8hxNWWlzIgQm9TmsajLmwf7D2tXy0vV4SIfpYhEJFTGg9RlQUENOaapewGV5h4Gt5JiD/gsyCAe/Ud1UeqDhw/+slDC+loFlK2eiw0K48OgPxeUOR607rhK0hN5A+t0VwShfEbhGUvGU88IMsWWZMl1shS/Ubv3dl2p/19HLzNaYERXXDkxZGdkCknVYwNPRvm13fKi2la9qceSzHpSmMFSOsQZjHjaLzkjXuIzE+qp1xy6GdFKDMTSEC1izSI6SYiQBe4VR0HxCUcFgvKu10OH/U="
+}

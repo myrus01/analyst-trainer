@@ -1,0 +1,30 @@
+{
+  "id": "B16",
+  "level": "B",
+  "title": "Сколько минут до старта триала",
+  "source_company": "zimran",
+  "dataset": "subscriptions",
+  "tags": [
+    "dates",
+    "cte",
+    "percentile"
+  ],
+  "tables": [
+    "funnel_events"
+  ],
+  "description": "Для пользователей, начавших триал, посчитай время от шага `landing` до `trial_start` в минутах:\n`date_diff('second', landing_ts, trial_ts) / 60.0`.\n\nПо странам выведи число таких пользователей, медиану и 90-й перцентиль минут (`quantile_cont(x, 0.9)`), оба — 2 знака.",
+  "expected_columns": [
+    "country",
+    "trial_users",
+    "median_min",
+    "p90_min"
+  ],
+  "ordered": false,
+  "hints": [
+    "Разверни шаги в колонки на уровне пользователя: `MIN(ts) FILTER (WHERE step = 'landing')`.",
+    "Оставь пользователей, у которых есть `trial_start` (`HAVING` или `WHERE trial_ts IS NOT NULL`).",
+    "Затем `median(minutes)` и `quantile_cont(minutes, 0.9)` по `country`."
+  ],
+  "expected_result_hash": "6b673397eb4d848508539b6d3a0e074f47780d19ccc6072049954653edef694f",
+  "solution_enc": "VYG4DW7Rh+WkZTIHtCdOwekabIl0LkgjNVotLUSq5Ar/YN2b1i/ua3dPHQIB1G+blVuH3aLrw01Zvl9JRAVQLpUH/gEYl/bzGREbKrrYnHVn4IvLbI0XiO8daE3q6cMLER93mEqpUmZMANrs42LQSFKeX8DwHRDYxekWAbFJRrAjxpzCxj+Y+GTc+Rw0zmYjDRgU9yfkhNmK+7QELck55NQvi8WTejgaurDcW0eGKHziIJNp53zu1IL36z4nT0wYSec51OkHWPPVyE2pIzkHyD444i0tUVwU4qm1B4NorVSvhihSKY11ZdlDAM/k/7UAza0De+zlIgOyfolWA65cZbt9pk1Jgr+RgFzLWtMl7eM+OxruT9CG/oNW0np5ekbqeQ6bnddMZLGm4FtYm+xwQj6qnC4i3K5bSPovKaCqV4bHoceD9jLXSzbOZp6lZ8plfk/IIlut3IPc/B68uSs0lYwvBCfisOQWuLDH6f6VAtRbGFMKXGXCTsUIGlUAKrSXvcSljUK+zt92rlnE5UBgZEgAgJqUf3eLNlPYR3kKUPRUQXn2n0es9w1fepx7Qg292OALocYl8GnXAHFMVBf9VrawM91/4TyCyOb6Q55pv/BCAfilIzIJoL9q5X8/yF8ft2oka28IUEFUFGsDl8xcE8Gwe9YvU7Zo0Z3pzX2g1VhQ"
+}

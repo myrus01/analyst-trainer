@@ -1,0 +1,29 @@
+{
+  "id": "A01",
+  "level": "A",
+  "title": "Выручка по городам",
+  "source_company": "kaspi",
+  "dataset": "marketplace",
+  "tags": [
+    "join",
+    "group-by"
+  ],
+  "tables": [
+    "orders",
+    "order_items",
+    "users"
+  ],
+  "description": "Посчитай выручку маркетплейса за весь период по городам покупателей.\n\n- **Выручка** — сумма `qty * price` по позициям **оплаченных** заказов (`status = 'paid'`).\n- Город берём из профиля покупателя (`users.city`).\n\nОтсортируй по убыванию выручки.",
+  "expected_columns": [
+    "city",
+    "revenue"
+  ],
+  "ordered": true,
+  "hints": [
+    "Выручка лежит в `order_items`, статус заказа — в `orders`. Соедини их по `order_id`.",
+    "Город — атрибут пользователя: присоедини `users` по `user_id` и сгруппируй по `city`.",
+    "Каркас: `SELECT u.city, SUM(oi.qty * oi.price) ... WHERE o.status = 'paid' GROUP BY u.city ORDER BY ... DESC`."
+  ],
+  "expected_result_hash": "1a16b25c837f0e44d7ef1aeff67b65adab666e378c926895619cef1f2df27443",
+  "solution_enc": "4gKDmGwpBvHk0XTb2CmeoiWphXeCiDsTXJawJlOup8QYUEbWjxKELIzbn9ezBrlJ9Y+JOcldNxjEuAY0wquv5i7qXAxOv71P+dq0g8rf3/JzS76I/RVWzOCMzjn2nt24W7VQA3ogPhenhz5PyGsnOEaNDP6TiRKYo25kjiMDE4sSzlloCW1Y1NHut77UmO1CCWhUF0Fg6MlZ/hlaZCqhkFJDSXCDnP7vZ4bbkIZVPOzUiyHGWWOctY1unB+LerRVU+jbFVHZVcO4DFOmYJxGTYGW"
+}

@@ -1,0 +1,43 @@
+{
+  "id": "P38",
+  "kind": "numeric",
+  "topic": "testing",
+  "level": "A",
+  "title": "Много метрик — много ложных тревог",
+  "source_company": "zimran",
+  "tags": [
+    "множественные сравнения",
+    "Бонферрони",
+    "FWER"
+  ],
+  "params": [
+    {
+      "name": "k",
+      "min": 3,
+      "max": 20
+    },
+    {
+      "name": "alpha",
+      "values": [
+        0.05,
+        0.1
+      ]
+    }
+  ],
+  "question": "В отчёте по A/B-тесту смотрят {{k}} независимых метрик, каждую при α = {{alpha}}, а эффекта на самом деле нет ни в одной.\n\n1) Какова вероятность хотя бы одного ложного «значимого» результата?\n2) Какой уровень значимости на одну метрику даёт поправка Бонферрони?",
+  "hint": "«Хотя бы одна» ложная тревога — через противоположное событие: все метрики незначимы.",
+  "answers": [
+    {
+      "key": "fwer",
+      "label": "P(хотя бы одна ложная тревога)",
+      "kind": "prob"
+    },
+    {
+      "key": "bonf",
+      "label": "α на одну метрику",
+      "kind": "number",
+      "tol": 0.0005
+    }
+  ],
+  "solution_enc": "0sPzCl2muy6rsJ9+MXcrUQSc0iLxNwHVEHYaAMI1Uyhgki7AyArLNJQGQdMi/gNdEMfoKRytsIVaeS1mFbeaEwo+g6HkKKup1uW0FD4uZn6BHMnvYHAvGr+g0p72h5gxNoLB+7uJyvVTZREAeRhKuvJ+N1K6FPQO/1Kswkl+BeKyRR/k+9P0lQ1D4dhxq810Kp6jIaCJzvgSIrHXiLdEJuv9QedBeWFMrnS82yGeZAlPjatl+dLsqhjjgURuHztf/YoRLsIUSKHkCGsGEtArMUIinSw/f4g6Nila0UqcZCRSOB7hmcZjwvrA8nyBqg0VDgCxtrtykZ/HDlDigN5TzoLmt3Ha9vy5obhE1uO2tMtcY8XRJWz6UVT348KN4mbCa1HbhCl6tzGNG2eOn2sVjwCR+iDD77uWPsnTs/h9F/8c8WOKe9AMre5Ol4dkMJhjK4GEI9GnI12+vcm6OC1EmXHDnnRM+vny1Q+1iYxNC2cwO9tt5Rl67fMlzIkwqpdvVMgU7auvWcqAT0gDAZBWG4UDtu7UvOWE3xtOhxCrKDAJEVqe1VTcV561mTALbDjV0PZFP0ueIqZA7S/3QnegG2YJ+GgLK8qptBN6p23z+tRh4YZ7+I89bBFupRJNmy5vRHmIM0ocI2VoJQ56o7tLyUGcdohbFH5k8JujtR2kmk7NrDKHWcBYQGLgfoOtf6EyRZVPlr9OIPACjaTL8PorBZ84+BxJA0JFO3CbjXztL/50ZdmQNrO3nNZAG3/bUCD5s5yINEJ3jHKCSA0Iyi6a3b80PqXwzZtixnt8FFCbEB35IYYGzLuuTZ29NwxbCP95E+54lruqotFXmvZGlX5/5Tt1i+ffV8ZAscedKKLoucrkCSmEkWPO4tlUg0J3IzUZF7Q8+P9drwSqWbuWRXPq08kpGbUyzoc3pbqQl9+hbaLMcNYSe7eu6eLB2BeI2Zy5o5VtjHlC0F7Qv5edJhO/kJnCNcvmtkaMcnZWF4rhG4nm46NdWvvQRkxFVPP9IKEcmQxiuTexuHAjKiqTuQSAd7+mM3v4LuBiTSOwHgCvq03JfEwXaREY4Ro/xtEgNqisaivBGLzgTctDW+4/VBfiS9EQCPTH8i9UroVWSkDn+wvUgTzVcqdNxIDqEkuWaDgWugetgY2fqvxL9FQvlg4v2odNoi3F+17vJfm3lgQN1X5xK+ciZ1OVqWpT+AB2iXYCzXvHYOKs1T8Eo8M6zjzDG8CdomcBKPfqG5NMAmscpynVXc4Cd+Yfr9S0BElHUEXy8qpQmTtXUHfJEX2HAD4VAIpJG52R"
+}

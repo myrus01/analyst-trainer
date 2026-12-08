@@ -1,0 +1,48 @@
+{
+  "id": "P11",
+  "kind": "numeric",
+  "topic": "bayes",
+  "level": "A",
+  "title": "Push или email",
+  "source_company": "general",
+  "tags": [
+    "объединение событий",
+    "условная вероятность",
+    "независимость"
+  ],
+  "params": [
+    {
+      "name": "pa",
+      "min": 0.2,
+      "max": 0.5,
+      "step": 0.01
+    },
+    {
+      "name": "pb",
+      "min": 0.1,
+      "max": 0.4,
+      "step": 0.01
+    },
+    {
+      "name": "pab",
+      "min": 0.02,
+      "max": "min(pa, pb) - 0.02",
+      "step": 0.01
+    }
+  ],
+  "question": "Push открывают {{pa|%0}} пользователей, email — {{pb|%0}}, оба канала — {{pab|%0}}.\n\n1) Какая доля пользователей открывает хотя бы один канал?\n2) Какова вероятность открыть push при условии, что пользователь открыл email?",
+  "hint": "P(A ∪ B) = P(A) + P(B) − P(A ∩ B); P(A | B) = P(A ∩ B) / P(B).",
+  "answers": [
+    {
+      "key": "union",
+      "label": "P(push или email)",
+      "kind": "prob"
+    },
+    {
+      "key": "cond",
+      "label": "P(push | email)",
+      "kind": "prob"
+    }
+  ],
+  "solution_enc": "77aJgzNqh0x0gotiDjZbVH8OgYBo3p1XW0HXJEo3eJ9QzZhxSXvDgHejGc0H3LWMMfXjOtdNEF8j+ICvUdONOj1C2Jd3ctlsgfVwHfUvetbhGgjuVoblLdNdIGFFG7eqcsPXJ8Y/XMYdfzc56kZ+OQb967CpjdEEvI4HN75oM7Q7BUROFxCKLtEZ7FL6NwAssvl+XYi/4TdT8tLYf8R7wQoHOa7yTHZTmEjk2qYofgWyi4VL/Aidxt8H+soemR6Hxbkp0x6UR/w2eF2HyyJKDgaXRmYw5a9DlAOySKOUhHyT1mIBoJJuPSbj+ekpUXVV6qBTaMs0Mi8HvEUhuIPnQ8xMKvcBcdw7Qltoht0K5YWxPbRlWctat8ByvKUW96cQrMJ4A3RI6JKrnmwxFA8a1FeGM1AISGqmWAGv7VRUK9soOGIAac5pvMSUKiNy51/1gnNjcNABMXRzjBTk2bqYFSmc8kx2PYk1te8MFk7qFiyfY9jCelGDZwtf6SdIfXrQdXbJOtMlbC7I3V4y/tRf0rlsYR3uSXpeEp4RzXIJ2wnBiyKDR+vy6224PmpA8XO4sBouu6wmDRDNGBVU4DMXME8nnme5oGKm+xOhJG4RJR5xumQCTQJMaX/r+ihFAl7I7t59s5KW1w3DhG1lNwZeewqT98cu6XzgLGh/QE/TO9lBkbT/yXfOGOgF9m82fTtkQIeK6m3p+yd1XJuhP6BQkrSd9hHFk7eCcXhqVvJiTexKzUBzeMWH7Nj+cLa7BgxJuvMNYhFUIJ+NIvFZsFIdHWyHK3mADtDAy9FK1ughoLWZ5zOdV1XAtv83LQj/AEkuq0ilAM7izQoPF7jhoXDCU+L5YGST5ZDDpFLxvY1wzrlqb58CUT0zsXg+ycIbG/vwKBwvKsFn0uAI/F4ipXaaqPxlGfAUdgSxOGnh4U3/44pVAVxT8fiwhs/c8uP2bRzYCX2AdEql1T7c1uLGp2pRhwytVx0c6JDxjLdRAWcdwLY+O9NNvl49lUR2pNxXu1GcHWnvg/ZafVI6+RuMb233zZGYAtZJVBrBWRFvyLQfB7+DqAdqlaub0jnIOU01n8QeuvPZRjgc7qTZ4kK8yvGQ73kgP2mZXHkXwt9KHLmp4mo41hZKe4QUN+igbaf52ZGZ14S7jPdgjUNvqOx1G6XDNHXHC1Zp1Gipx1sPhWZVexj4kt+87fjJXihRs+YqT1Kcvbkc4OLR3dLYXiYwRhcUtF1FvWemDRemg5gojH1lrTEgBhHOTGKd6DtcvxxkvxeesFci/8MP/YP35Dyw6IgFhNntJk4JR4y7GZyiX68Xo4EXAm9tS8ffYaDwT/EYS9BgYIKqOGWgATycrGA3TJRcfIxX61CFjP7KZaka/wMUT0TJstAMdyax+fa6fpS+3CHnxI6TAPux9GbdNEoey/9rcxRy4ZD3QLUgr8Jdwb5fGGl9eVnKhUxfN9LTEUQZKoLh+Ur05QPNtsKmABlkaxqLrYJ3PP/WqxswTRersJnSi3wJ6Ofb/HySPNtqg+j+UVPkPFOt2tsK"
+}

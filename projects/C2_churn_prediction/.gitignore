@@ -1,0 +1,7 @@
+# данные не коммитим: их кладёт в data/raw/ скрипт data/get_data.py
+data/raw/
+data/mart/
+.ipynb_checkpoints/
+__pycache__/
+.pytest_cache/
+.venv/

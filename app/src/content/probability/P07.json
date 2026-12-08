@@ -1,0 +1,47 @@
+{
+  "id": "P07",
+  "kind": "numeric",
+  "topic": "bayes",
+  "level": "B",
+  "title": "Антифрод пометил заказ",
+  "source_company": "kaspi",
+  "tags": [
+    "Байес",
+    "базовая частота",
+    "ложные срабатывания"
+  ],
+  "params": [
+    {
+      "name": "base",
+      "min": 0.002,
+      "max": 0.02,
+      "step": 0.001
+    },
+    {
+      "name": "sens",
+      "min": 0.9,
+      "max": 0.99,
+      "step": 0.01
+    },
+    {
+      "name": "fpr",
+      "min": 0.01,
+      "max": 0.08,
+      "step": 0.005
+    }
+  ],
+  "constraints": [
+    "base * sens / (base * sens + (1 - base) * fpr) >= 0.03"
+  ],
+  "question": "Доля мошеннических заказов — {{base|%}}. Антифрод-модель помечает {{sens|%0}} мошеннических заказов и по ошибке — {{fpr|%}} честных. Заказ помечен моделью. Какова вероятность, что он действительно мошеннический?",
+  "hint": "Формула Байеса: P(фрод | флаг) = P(флаг | фрод)·P(фрод) / P(флаг); знаменатель — по формуле полной вероятности.",
+  "answers": [
+    {
+      "key": "ans",
+      "label": "P(фрод | флаг)",
+      "kind": "prob",
+      "tol": 0.005
+    }
+  ],
+  "solution_enc": "KtPZ9McYrfOkvfcf73Rj58TA0pyhwD4uqVx4yd5Stv8XYq2MN/516lpDGtJCXjDPsd3UAOeYa4erBgnhu2l1h83oTNDRBADDd0NQrJl4b0MMMX7VKa1o3juGuRg2fJvRj4o8pik9ush6aUM/6+bIywiCiC+Zoq1YrOrdiswguj8r4VlR2/dtUsHMC8gmhz8M8Nlz3Dlnk4SEXxquzQxiqo+V4t6pcEti+0UnKW+ET4+mT0O96ikoirbm7h8vuX5d+ne6YhzHKo5wpIKDannCYFI0s48Ehl0Ae14SNob1ifXjOWOs8pmcoRIYUd6y+BEWjkzKfJxoRY0IFoqrXNH+oAGNkxbv6a5TQQoQBZjPv0u0/2GsJrpaLciQoTwoBZYMLmFtTZN2Gk5XMftFucOfLQ89iRNv6U/7JuBfAVyWD+5wlnHf7arv6iVl4D3/NzHWseTCctUVmtp7TQAgVv/ZR74Z0709v9sq5BA+CaWsYyTGf/ZkIJp7r7NBNb6QZx5A7DSxbgeppQ+1BkrY6Ev4QuEeMC5/AxDcA0J77hPeJZ27E9UJpWn8StkdcR6EBUU15B0YFcHjEHKw5HueSgYxtCy5+aDxkRicaNxK/WMdcXif04sH2XihfmncyjjUUlIp+UyZLgvSj220QP1tlrLBI76F7Q8svsnKjdJTkzMHrZy56TW1vxdBw47cRTFiAIii3vu5BGW+tJYjJybSwMEYRfuHFRDOYij2O4tV2zQoVbAy10OGM2LVS+gVEKJ1FHdrkv8YoPVWmhBW+dXBoLLQo/pds5nj+qqOem8+SMocfnKoQxfqTBX1JssSX5eUH8R1IvhSPeXVSQ9Fhg1puZMw+lS7Q0gDBwh0DMYyoAE4szWMTMPQzwaYS3YapCL8IvydhdLZSO5EgiesZmlmtCBQ7IK1cegXTVkevnR7dveKRTXpJ40jOJXtd2q8wElYEVo8GY1IQ83RNg/8PNzALhtG6lkHBrUGofg9uU2+Fqw9bS75TrCR0MioxbE8Qx8cbX7Xe1SCb3Z/4sYKf83xNnTmg9Kvzz63kwfEiBVRfHNR9SBsmfbSD+BywrZSJbrsaIKV0RYfbzyBKMBjge4nkiRWq70QEqQx3LcmheM5TouMHQ/uenrRKYXixoLMsI2l1LohvEfP5s0M+SaKhUU4qfKh4psh7ihmkfhmmO/ZjlDP0+/bHl8emUaCQ1xxdjYiSmHb9TknseJN8qVQkKPwG464T0jjyC9JDGdrvEmJxZPvyn26wuWvWQOU1yVks8ln4AeoPfhdVX89bGuMCatWZHF4PL9gQfdV8xAvN6rSLSR2ovw/tdyAFBB5+uGgXZjHzFeuRWc3QtdaHXnqTbvQsiRh44zx/y+F9U4Tv4L0oUB4LK1uQLCdkg7xSBzOkLqT8wrscaQJCMq0uYSDsm5Ply1wfEDkkTEYiMwcFmQyKvBZkvrHgZwbvsmWJ1FJ3vPRIavgdGtw7FCmTF/Yzqzg5MNiwYQiv6QtAw=="
+}

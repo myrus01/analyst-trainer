@@ -1,0 +1,49 @@
+{
+  "id": "P20",
+  "kind": "numeric",
+  "topic": "distributions",
+  "level": "A",
+  "title": "Доля крупных чеков",
+  "source_company": "kaspi",
+  "tags": [
+    "нормальное",
+    "z-оценка"
+  ],
+  "params": [
+    {
+      "name": "mu",
+      "min": 20000,
+      "max": 40000,
+      "step": 1000
+    },
+    {
+      "name": "sigma",
+      "min": 4000,
+      "max": 10000,
+      "step": 500
+    },
+    {
+      "name": "d",
+      "min": 0.4,
+      "max": 2.4,
+      "step": 0.1
+    },
+    {
+      "name": "x",
+      "expr": "mu + round(d * sigma / 500) * 500"
+    }
+  ],
+  "constraints": [
+    "x > mu"
+  ],
+  "question": "Сумма чека в категории «Электроника» приближённо распределена нормально: среднее — {{mu|₸}}, стандартное отклонение — {{sigma|₸}}. Какая доля чеков больше {{x|₸}}?",
+  "hint": "Перейди к стандартной нормальной величине: z = (x − μ)/σ, затем 1 − Φ(z).",
+  "answers": [
+    {
+      "key": "ans",
+      "label": "Доля",
+      "kind": "prob"
+    }
+  ],
+  "solution_enc": "C0lEv5S75uuYXJTnUeaGWxgPAJbh/FGHQA9Am1gbLNGqneXPxUk06s84MJo0kaLRkYKJzQ6+WF4uiw6LxYJODnFUWD43UviG1f3LS+dinaoRZE22sF43jb2tNiNOijWk1SEiwkamRawI4Ygcb23+FxBGAPjVy2uJBi8b2vEJcGT+04zECqOHXQnBE1V5UB/iETtyNqhfwBXuaKL95u3d9E5E+4aEFFkZ8cBSaXmhMsklbPmBolPujjbFRmy0F7ekn4MORHKZnESva87byTH7oxE/IntjnIioM/24UXgF9okifzUa0lWmqHmU1fVGE794v/3zGcBYkNl8SvAia2LJkP/+wurKCpklQsoC95YHtYoZMlTaVbC1k/Lq5xbu5107J5krTQBMAEkLDH9fXSYxOqAZVjPiB8MGMH5PaGgH2a4g+lLVNo51yuwqeDfL77YjBVVv1atyQZJcYYT4CG1+sU8IiSgOC2NoEVNXTrkTRgeWTEsVpjwA7s/SMI+thXxyEOyJ6txhSaIyZbR5H662xkpYuFQ8XAKGummG4nCZ/6zole9q7jIZxpFsEERfRpeh+zBbvxqm9/hvZLW3aUVEwjbn63i+egOeP+gXPTmMzDCCuHwViOSzd562uKNOoDcPyI/CWa4I7VP73wIXYBOB/xgwaTw/JuGYBr26Vbmk2m0NdeZg0TNKjsbE89VYBdEj2OEpYDDp9MR2cLa5l+T2MsylafpEsCOeaOXiI4kXvyVwxtw/TH2+wIuHADIzuvlHuJLyo7hQQMxueJNXN3ggmL9esTlDi/BkBme4323dZp+UKJaIB+tqwjm3Z+yivC1TnXvxnxz//KniimJcMEFRndvoZVGuUGb+U8p/rCF/OJ9BN54yLbvr4bnEI8U9yPuZzIyXsKvXh3A/O467Vp9YlzSinnH9tgC63KEyfzpgutIZrfA+1c6d9RM8NH6YZ8lGN+AkXKdLb5RA+jYl1aX4Q2PY9TnuAxUo+dkYkc/Qs+N+XLjuieorVzJTol1dDQ1z+ROMtnAoR4lEGK3ob37fYxb76rfc4M7MG/HB2vPdZHLHXsd0elAyraqGr/739hqw7S4q0U8tjU9ZN3A8kACkfVmVvl+BE9xE4p9x5fX0eIRjUdkJZ0hUfBn0cKrttl0zNBYx+TfgHvFVCP5geXEogcgoaQiSdiuMUu23qMqdQ4MAUcnqwBFs2w=="
+}

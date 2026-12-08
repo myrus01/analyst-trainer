@@ -1,0 +1,36 @@
+{
+  "id": "P26",
+  "kind": "numeric",
+  "topic": "expectation",
+  "level": "C",
+  "title": "Собрать все значки",
+  "source_company": "zimran",
+  "tags": [
+    "матожидание",
+    "геометрическое",
+    "сборщик купонов"
+  ],
+  "params": [
+    {
+      "name": "k",
+      "min": 4,
+      "max": 12
+    },
+    {
+      "name": "m",
+      "min": 0,
+      "max": "k - 2"
+    }
+  ],
+  "question": "За каждый пройденный урок приложение выдаёт один из {{k}} значков — случайно, равновероятно и независимо от прошлых. Сейчас у пользователя собрано разных значков: {{m}}. Сколько ещё уроков в среднем нужно пройти, чтобы собрать все {{k}}?",
+  "hint": "Раздели процесс на этапы «есть i разных значков → появился новый». Длина каждого этапа — геометрическая величина.",
+  "answers": [
+    {
+      "key": "ans",
+      "label": "Среднее число уроков",
+      "kind": "number",
+      "rel": 0.01
+    }
+  ],
+  "solution_enc": "17QevWr2kYwWToCAtFJzcE0DkDciaJp4s6Ab/AizllajXDlBhyK1Qqx8wKfwU4rshwQaaquB7ahb77jmhNxRkPFi2ZSj7G9F8GAh7dv1fiWMGQx4sIEfI1uY2352lQu+Q5CwuxJpvFQzmsjQcyF4iM2lQDJlWPYyAuIA8+5LlbSPTcmqmDrvH7iQrNSdO3tBxzalljrmzDpFI2hSEKrJ6n1pxAKIv2sx2Gy0lMMIcI3P08uJ1hDDxITAZMaZs/o0GjS4Zbx5D0CDalHJL/p7i31QzcF7e3g4t1EOKhLsajxczeGAYvxqWlchyqw5FhA4FmPcsBagA3R4xBtfPIVY6HPlln5Xm6n7hmhwPJ67AV5dZD2hLDOiiG8O54iOjYRhhuhldSFffph4MVpuAM5dwx6oFgxvy8J9AlsenKZrt7K+rdBWTI0t5Pw9mw3rLHl5OG+MI/IV5KAQv6D5TUwg5VzCSFklg0D4C3laPs7f9UbfZmNY/qOAgVpp0lnLSzbedYUrETSbM/gd/6xQfyOR0sc/17eY7SSaa6HXOTHoszTsDDdlXZT7gjVaK5C1r/PRE5mzuMzcVi1WPC2WZox7ftDO4NGTLzfydLxMhMRGHcv4y+R+pYc9dd84FEwl71o4R9QfM8dsMkUXGYXqDA3gQcLrQs1caVHDtXk8kr9p74v5IPdVxfG+RSKhNhisDjgBrpz6z4Ovn4ZvZiPXTlybPQng5Q7e23drdmIRi4Uib7Ox33y/fHW4dNBRi7pzFNDLThQMDEPGZoBE0i+rde6UHjM54kiLfDX/OkNFZ9Ibdlt0Qn4U4JCVrPSYdaMGerVs0+qC+WOwWUrKh+QgZ2ASSh86o+OgP1/5JJovyXcwuZxdZ1DFJRmrfzTvLZPlMhpmKg0r80qwmlAQ7ILGaEsdo4icHsdAxCVZT0RRTYIhZthabNYjBxCNNrXu02t3PhbFAW8+mUUF7bp2nrWlmfo/xFa85U4I5knMwfXA2kg7ZSy0Vw+IvCLvSaxRkjRxb2OlBfOO9rD5itgLKFSAcwqs28NpOpoZgDd0GA9XdVN5sf256z7hHPk7RiWuDlDhrVBGtDeoowtWzL7ZwPSQGZWrg8mb/b//3cZTuxthl2Z/u5zDcLsaHpKyPiNXIFer51wAPE+uW2VWdCkkmBd5wSnDTD99VlIPXnb/MgGum1Um6f3Oz4g7QNXqrj8NWaNb+YHdR1rZp6m6m/JSBc1Rlryk0aRdSpHDfujMMNg2CRtm2c9Ahe+Zu7MW2dAlI/UGHRvRoPEFv1uKu0TqJ9ELgfUgIIjICswBn/Sgy7EtwQX6"
+}

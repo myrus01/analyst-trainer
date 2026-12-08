@@ -1,0 +1,58 @@
+{
+  "id": "P35",
+  "kind": "numeric",
+  "topic": "testing",
+  "level": "B",
+  "title": "z-тест для конверсий",
+  "source_company": "kaspi",
+  "tags": [
+    "z-тест",
+    "p-value",
+    "A/B"
+  ],
+  "params": [
+    {
+      "name": "n",
+      "min": 3000,
+      "max": 10000,
+      "step": 500
+    },
+    {
+      "name": "pc",
+      "min": 0.05,
+      "max": 0.15,
+      "step": 0.01
+    },
+    {
+      "name": "lift",
+      "min": 0,
+      "max": 0.2,
+      "step": 0.02
+    },
+    {
+      "name": "x1",
+      "expr": "round(n * pc)"
+    },
+    {
+      "name": "x2",
+      "expr": "round(n * pc * (1 + lift))"
+    }
+  ],
+  "question": "Тест блока рекомендаций: в контроле {{x1|int}} покупок из {{n|int}} сессий, в тесте — {{x2|int}} из {{n|int}}. Посчитай z-статистику двухвыборочного z-теста для долей (дисперсия — по объединённой доле) и двусторонний p-value.",
+  "hint": "Под H0 доли равны, поэтому SE считают по объединённой доле p̂ = (x₁ + x₂)/(n₁ + n₂): SE₀ = √(p̂(1 − p̂)(1/n₁ + 1/n₂)).",
+  "answers": [
+    {
+      "key": "z",
+      "label": "z",
+      "kind": "number",
+      "tol": 0.02
+    },
+    {
+      "key": "p",
+      "label": "p-value",
+      "kind": "prob",
+      "tol": 0.005
+    }
+  ],
+  "solution_enc": "/K1tQKDZnQ+mDZULTwg1ioYjMkw7GWei1EIMua1ESW3AuXEh+21qyBR60IzEMV8FY8gD5savx1DPOphoFF/E1st22M7t/mYLRQPL2/CKV/8EulWPC7ZE4xwRm8097klsNNRQvCH29XviQZpY98Dlr4V1BmHLDhKyTMe+KLR+gUfQXVKLFXUbNO/3XqSLN3LDxTqmv7mSdfOQi5zd6SFP4WVia6vF/RJsIdaBsMVn43wUz7CWv9fKKSHBUfnrFljf4CJVHtLhrIEYhx+I6LNBAYpJNUASOfE4rlRmnbXd4ReWx53MbRpZ/JkXgRHu/zrsViGlYgYUquK4BvPBxpAx3ub6Nc4OL9jh624y7Ncgn027AA9SjriLFimcyqRR3e1WqMJyhR0OvZECKYw+qy6F9B4QYre40xbHYgzkLLRzcfKa4WBpxY68fTYIovs5IJPukwisJSKgwWpyqWGHtZ8uIvnC+3QxQBTfYibmY6cuGnZ/VjRUrhwix7fC2cFwHUTiet+X0/NmL0fwlPUICBisuMBfLq5gt+ss40lec/ByxryS3lpFAaOdX6/V9xdmYM9BK55kT9L1yIuhRnWMCk3fHtLEPvmqx/LSJt/FvBuWggjQUAaQqRagnAjBz42DXyV+E7BVe1iKysUElm/a55dr6bE+/25D8tPQ/SJTf7IqmKY6LwYDPj+0crHxXywybvH9PyqybainfcNv+GXBi0RUjIltp2ARsKaBfcSrxQfvBfkgy4ia8FtU5s2Z8+1URKo8Df8WhxEW2HX/f78X2H030HxuHNsy8fZ5zJNju58ojbvYvsLB6WDXPad8OKGx+wvG4pfkjo8jd8EmRNP6slQh+k92IpkdEU9hh7FogYNDoE60GJmL0by6hrgV3/tggIdP64ryG1E9ez1NYGPKyBposxEowhPcPsPcbezv3DhIjkeQ9IulTWInGeschr74shIt1AMG7s5fsqbYJ4T2prjmiMKbnPqGOelWSIXAw3uZfeRNefPBIZ0WIVwnJpqiSpj7AkN9fWCgltH/q1ikl4DZOUTg2WEjy0D0MxaMueeQSYFec1GHJMyw7mPkjOS9TIkSA/mtQhD3fWSJ8Y+WSI0we0ouYPDMztD/TSmCK4aJ9qLnG/0lJrdce57F0nrEPq1Rx7HLfZyf3f0/o7OabQkgsHSrWWOYUSPJ3bcBss1UB0zuETZp3uF+tG9qUI5NEbHhB52wzPppl+QsMLO2+Ry6QpKdi5GHderrOiwed/4CgssfmaLH7uUECVACELGGT/NpB6phcmyO23lBXIpBQ8zekog4BwoRfh6giitRFfLbLMsw+Cxwc1k9zt1jAhWdzfuqB7cRTTQkkRVsEJww8JcidTSzYjeZtca5KMIZtSeukOiusl3HE05oMRWqUeiRHldiJB28QMzDSHjtyV90QyZFO3Tr/MfYjuU/k9Vqo+ivS0D+KPAVJkoLhYBlRLvuDpVdVo5gXAAOt2Ll3hjEnToP48ICckjTYz4/obxAN/Nep1UxWLCn8/RuRloyD9W4ADKGgPbM8t0SHpnulzrxRAG8XWADqpCJDfL7n/YeNIq9Jzxd5xqYCIL3tj2pfxk6wCE8YaN2CYlCzwLMcOHPvZN5aK2X6xlur0cefReWy6zszgI7Qpx7Awa+DW3ek+CajuD9EPTMbbUOmb9PMa47tPJHJnHLB1w0sxdqJ2bHl2PgM61KYezHN+J11724zjt8FqcS4D4XydHQG/34069ZZfA3og=="
+}

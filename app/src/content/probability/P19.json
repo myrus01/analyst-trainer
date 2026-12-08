@@ -1,0 +1,41 @@
+{
+  "id": "P19",
+  "kind": "numeric",
+  "topic": "distributions",
+  "level": "A",
+  "title": "Первое открытие пуша",
+  "source_company": "zimran",
+  "tags": [
+    "геометрическое"
+  ],
+  "params": [
+    {
+      "name": "p",
+      "min": 0.1,
+      "max": 0.4,
+      "step": 0.05
+    },
+    {
+      "name": "k",
+      "min": 2,
+      "max": 6
+    }
+  ],
+  "question": "Пользователь каждый день независимо открывает пуш с вероятностью {{p|%0}}.\n\n1) Какова вероятность, что впервые он откроет пуш именно на {{k}}-й день?\n2) Сколько дней в среднем проходит до первого открытия (считая день открытия)?",
+  "hint": "Номер первого «успеха» — геометрическое распределение: k − 1 неудач подряд, затем успех.",
+  "answers": [
+    {
+      "key": "pk",
+      "label": "P(первое открытие на k-й день)",
+      "kind": "prob",
+      "tol": 0.005
+    },
+    {
+      "key": "mean",
+      "label": "Среднее число дней",
+      "kind": "number",
+      "tol": 0.05
+    }
+  ],
+  "solution_enc": "NdOY2A+OvFyhXH8H07VXg03p2q/NZUgUQ6M05cQYxklH0fDv3ub3xF+qTN+QcQzSnUEa3yaG9mIHWjqUdnW70UyYJ/awmgGrPmZI4/vketvgV11/MQTq0CrCp+Dwgd86GN6swqB+bi8Lfam1DGEkM7TCGp+6j/FT/2KPaPgkoIIw6bSYu0HNwH+dlB1LwDLZ2ZpzZJmNmvGdemjdiCoVgfX/yO+vLuSr+z9nW4bgyJ5YX+jW8dk13QC9gJOTwCbdnS+YcowEBjovfQssviqogjJMeUjaiUsT+y+YF6mAWgrwbIocKltag80UqTRDLLpa117g173YdIJgsO/p7TB5AdvGUR+QxSos2bbQQiQes0MginzsqmnwO6wL3jBBdYCDzC3gPVN/zaoXENHrXkm+Dpra8FQWDHiwfzbPp8VKlNPl869jUZeWKoiyMZws/Sp2BLBhTUFdVKFMmwjJEyaFTraG5QUQEXotXXQZynCkv98Mny1WwOtvEhiOo7UzENLpCYVn/S75WNEanyN8wPKz5DbU8LV1p2Jx9GpaeqkrkywHzEbjXGIrNf3tgWZDVPil+mcO6PKw/Yp+iACU01YhAZZa/E2DovGopaGHDq9yAviqfgWkQkMe9vrQFzi+ryUpEVEvZDYvjjdb38+woQv7pbf7TFPgccMU8Zc0EAkB7yrgIBs6EqUWV0Oi/6+nk8bYTW4UJYrUCtRSJ4pUy1oOF5NF685MSk3xVI95220FvqmErowg/6bCTS1JQsxxDkjC6H1fjD4tDWaM6wNRzRREEE/uouk+zfOrTSaMSRDoGcEsCCBwjvDJ1CsR5ZqO/z93i3UCE+cwgm3XX9vN3RRY/AEXiaSAidEJkdK4sCjwkRY0fTjS5YSr0Vhl7iv68IYo81sS7mF9cWTSi0MhMbfm7/w3UPDrxZNzhOv76JnXPeEi+a7LzLEhVKC6AINJ0l8h4rQsQZRI6Uwb75v5Hgb02PYusM2KL8pA1d5GEx0TB2yiHbsa8ZtdeyAlUNpZ9IgaWcwDvSh2P/fYsxpf"
+}

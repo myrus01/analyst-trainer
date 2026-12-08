@@ -1,0 +1,32 @@
+{
+  "id": "B04",
+  "level": "B",
+  "title": "Накопительная выручка и скользящее среднее",
+  "source_company": "kaspi",
+  "dataset": "marketplace",
+  "tags": [
+    "window",
+    "running-total",
+    "moving-average",
+    "dates"
+  ],
+  "tables": [
+    "orders",
+    "order_items"
+  ],
+  "description": "Для каждого дня **IV квартала 2025** (1 октября — 31 декабря) посчитай по оплаченным заказам:\n\n- выручку дня;\n- накопительную выручку с 1 октября;\n- **7-дневное скользящее среднее** выручки: текущий день и 6 предыдущих (для первых дней октября — по доступным дням квартала). Округли до 2 знаков.\n\nСортировка по дню.",
+  "expected_columns": [
+    "day",
+    "revenue",
+    "cum_revenue",
+    "ma7"
+  ],
+  "ordered": true,
+  "hints": [
+    "Сначала дневная выручка (`order_ts::DATE`) в CTE с фильтром по датам квартала, потом оконные функции поверх неё.",
+    "Накопительная сумма: `SUM(revenue) OVER (ORDER BY day)`.",
+    "Скользящее среднее: `AVG(revenue) OVER (ORDER BY day ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)`."
+  ],
+  "expected_result_hash": "8f880cff3e07c4ad2f60186693655d92d78927f56fbf5735bafa224445e1a37f",
+  "solution_enc": "DqaBbQirUZyowD3i2JRI/Y5rdubuuKH+Ob2rrCLJKKfJ/aBjHB2HHWfHcCk1dMcu7R3wzW/FUaH1FQSki5DzgFM/romW7wpy9eXq6XFttjbtdsjwtALoEEQSKvgUsvnzPgD9Df/AiFf2vFyWSUGF5ElEQQgFT9vdSSr67CO8KfVhkWwHvvFwJk09vlABg82M2nP3G/L0pWMnYfb0RcnPMk2xAB+qZHMmQa793teThQY/9ujIIZctqS3gMFBIm2FYpg5u7JJhSgtb7WMWc97kCY7+AYWaJyaH6U4I7nqzHUSTJvPVamIlRcGVYG8nHkZe0PgUJpPxBwHQJ3jHiRI9n11eEgzJhi6mvOW+NxaeXOgsSoMabowIfQORP9OjCxPX+S76ugkIbFCiO0N7MsaMlGGigjwPO0Y/w3awDqvLBAhlBpxFxcbAeF6/71swk28EDemzs+bUqF6sY5+mhMT6bgfPVOHjm5c7IDFEDyKECdD5Wp1HeDSTAj7gsGgO5cHAamPDxkWTSwMXDgdhnJkSyhObRoBmmb4m3VN4OYHZ+lhqIG33GtxS1LEk5CqDR+YujlIk1X9uckLwyX//ldJ+aySJX8ijMqAbuhaVRQ8kKtphfoXbRsgB"
+}

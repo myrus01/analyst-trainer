@@ -1,0 +1,28 @@
+{
+  "id": "A02",
+  "level": "A",
+  "title": "Заказы по способу оплаты",
+  "source_company": "kaspi",
+  "dataset": "marketplace",
+  "tags": [
+    "group-by",
+    "subquery"
+  ],
+  "tables": [
+    "orders"
+  ],
+  "description": "Сколько **оплаченных** заказов приходится на каждый способ оплаты (`payment_type`)?\n\nДобавь долю способа оплаты среди всех оплаченных заказов в процентах, округлённую до 2 знаков.\n\nОтсортируй по убыванию числа заказов.",
+  "expected_columns": [
+    "payment_type",
+    "orders_cnt",
+    "share_pct"
+  ],
+  "ordered": true,
+  "hints": [
+    "Отфильтруй `status = 'paid'` и сгруппируй по `payment_type`.",
+    "Общее число оплаченных заказов можно получить скалярным подзапросом `(SELECT COUNT(*) FROM orders WHERE status = 'paid')`.",
+    "Доля: `ROUND(100.0 * COUNT(*) / (подзапрос), 2)`."
+  ],
+  "expected_result_hash": "5cfd4e4e9e22fef8629e4ef1d85c12a62fed6409f70f14901111e229b6b130f8",
+  "solution_enc": "Yn8fVt+PzQHJj8JslqqmVEQftY3sbGugCHIE7zB4gUV25cAbvQBuIhou6nTxSGe3GEvl5lVOkm/3TCq9vddbuG8pn6wLTJhDakiIsXSliXqBewNjgv20jC6xy+8JU3K8TOXdgQQq0npHFKKJhdA6kpKU5LIrJfpEFZoImljDrLn8x6vKd7Dq/YYROd4wG5q4rEQhJph1b41O9+DHloJmaVhtJhgTRnuR/BJ18ZhRa6qbI8t4wp5QnFhU7YlZKgZ/K3tV67tVW5e5bUWIFkSU13LzX5AxpoS7XJIaUDKxn7kKZsYERN7YPyo="
+}

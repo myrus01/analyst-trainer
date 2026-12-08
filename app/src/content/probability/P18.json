@@ -1,0 +1,47 @@
+{
+  "id": "P18",
+  "kind": "numeric",
+  "topic": "distributions",
+  "level": "B",
+  "title": "Успеет ли дежурный оператор",
+  "source_company": "kaspi",
+  "tags": [
+    "Пуассон",
+    "хвост распределения"
+  ],
+  "params": [
+    {
+      "name": "lam",
+      "min": 2,
+      "max": 8
+    },
+    {
+      "name": "t",
+      "values": [
+        0.5,
+        1,
+        1.5,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "m",
+      "min": "ceil(lam * t)",
+      "max": "ceil(lam * t) + 5"
+    }
+  ],
+  "constraints": [
+    "1 - poisCdf(m, lam * t) >= 0.02"
+  ],
+  "question": "Интенсивность обращений ночью — {{lam}} в час, поток пуассоновский. Дежурный оператор за смену {{t}} ч успевает разобрать не более {{m}} обращений. Какова вероятность, что за смену обращений будет больше, чем он успеет разобрать?",
+  "hint": "Число событий пуассоновского потока за время t — Пуассон с параметром λ·t.",
+  "answers": [
+    {
+      "key": "ans",
+      "label": "Вероятность",
+      "kind": "prob"
+    }
+  ],
+  "solution_enc": "HbH7h2QHZ4ppl09TQSodKsxYzz9NMe5ra/7hjMtP6tf5+zyhi+pJzWG2lt9G+MGyWROAXj4EZZMnwj0jtYd+HKzil5GBLxImF3Xnk7T+oaV+vB0XKcMjd3vfXGiPMXGk7vLa8bw8x6t6JSusfUsph3blepB+fZ+b+NT2vh067OHbaeXJHVW74NsqZ3QxAqw8+ktbAuMG7YwxlKzdRRx9M/YmPUIvXhR7vi6EPI6zxRdA5ApYlwEksNvLvvk+eEdc75EM0/kLXY3NU5gkNV5pBCHMu1lbIimiaqeT++HWt3GaNSexglX2/qprPEznZXfKIRXjPikj4/O1dHy51K2kGNMlpVRYi03YfNnm9PLGFxjdrCEzJpKVgM9qjEsGc4o8C12rMArrBZBmpzdF2p8uElXLtzpq8jHuVU1zei1HHzB+PBzldcDwRtOxgvClD5X6oyqoE/ZSMcwvfox+TFXwyF99fMvzPpfaGCctk4YmOOt93wRfgxuy9aYaYegjU0Vz21FgVoIygUFRP9rELvDhgQo+nuhhwARnCVdljwsRZEfcBqcB4K/tOlj1UltQ3adolOne53c+rgU+33v7URE0FeqLbWxOdLLYE7odmjqWo+cVmT1OQWHAV/y6fP0jcqnKvfhiFYYSFMiRKP02S5FZSmDw/+RmqbLF33WD1PNSVkRKvpaqu+VG3bshmAL2oYzhKnB+wp1UBQcDx5xDj/QbuJwm6gGiynpNLafIPA8Vfk9q2JZ87SgivMTUXkkNseyWI8AW+QT3gkyVPl1cyA+xj3e/jjAaVEAWfLNFMsqFCNHvV8CoQH0WOLkndduqMTRNiA4HmhEbVGf+VM3bHNZUPmnfIBpXkiuwYkE61cQ0OI1iQLj/lzoCDW4PF3VCFuLNfULIwRK7C9JquvLytlGcxyKzib99bcVl1lDOWTn/k82pJupGwl0uh5UXEPxElTL0D9ZhjJGFIiqLvA0XAmc3FVziiO/3UbKl2r8aYQxbdeZvue4t3D+sYP0Ygjhw/oLuVGG85vjR4GF/"
+}

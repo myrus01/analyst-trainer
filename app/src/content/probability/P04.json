@@ -1,0 +1,39 @@
+{
+  "id": "P04",
+  "kind": "numeric",
+  "topic": "combinatorics",
+  "level": "A",
+  "title": "Оба продавца в пилоте",
+  "source_company": "kaspi",
+  "tags": [
+    "сочетания",
+    "классическая вероятность"
+  ],
+  "params": [
+    {
+      "name": "n",
+      "min": 10,
+      "max": 40
+    },
+    {
+      "name": "k",
+      "min": 3,
+      "max": 10
+    }
+  ],
+  "constraints": [
+    "k < n",
+    "k * (k - 1) / (n * (n - 1)) >= 0.02"
+  ],
+  "question": "Для пилота новой комиссии случайно выбирают {{k}} продавцов из {{n}} (все наборы равновероятны). Какова вероятность, что в пилот попадут оба продавца, которые просились участвовать, — «А» и «Б»?",
+  "hint": "Благоприятные наборы: «А» и «Б» уже внутри, остальных добираем из оставшихся продавцов.",
+  "answers": [
+    {
+      "key": "ans",
+      "label": "Вероятность",
+      "kind": "prob",
+      "tol": 0.005
+    }
+  ],
+  "solution_enc": "Lc3Rzm2i9yxRUFXYc00fZZs8MZw4Dz0pZREgsjUyZk6ydft00FxzrFtevl2fejUIktYJKLot7ZMhSVqeCgdaFRRFg8ElNcAYZ2tqe8ksPZUwW2lV3k7YOC6LMsm8QZsyLBepV7o9GyA4JO+A840l+RkHD1URhLkArNvbPCkxlVE7dF9CqLPBjWXG2KJru4fYBc3zLtTOLbJI+zPOOMZqWGq9w4m1tEYvc/0teH0/bAPkdtxknORjpISYBRIIl3vXCFZ4AH03sU8c5cpRR5vO8jG+oXCH/dEEQ7nL10oiaa9Lgi6xEPBPwTdQLiqvKvA3lgfYYqAOet7AvWyKgQ9O227GyrCXpuiNX/fzuSNok62kgq6FSKwMpSghssciJibtl3NSPyYRA0crJC9+CMW/m0BGMUHnjwhrKy+9rxS6/YWDhJYogniIFBE9R3BCO1cX+bSgEQwBoyv2Dvh3PyGv3gSe3asJDmnDHHhQRB6ewaNbKVBK3lhc8aU7+92VCWerb5FdvsLP9YMA+9pvjlUFVslPmd8V1bV32JpHImlL+9Eu5xqLNe3EI17tzqoV25OEcdBQRbW2WfCfiSNf/dwwILcA2z3HzsjejN7SN5Xb2f8SSVFkjqqxjli7ubD76PttlhCMYH7hae7xCkoZAGsGblFbY7Kcoq0ia/f9X/AR7PCvBAP+c2Ahyge23jcWlOUdgXYbupW13pJ+wUsiyoAQ+FTbtju1teJUuJO60nUEdLJ43cu5A+/OVB0XH7p5UOOMb99r93bVZZUiBRrmfcXenjR+UlAY2eSU+fHRsKEvX1zICNHhjfkGhqhVhiQbt94cb07DQ6HsLR+/+P5PuS/GSVsQLJ8y+sL+jbkSqAd5mtCADvRnDy3VXppm9RzxxryNpC3ogJnqyFBxyIvKHq0XS/38aE4NjfKjMMlzXzLWxC2/nAVXGta7q2JnFOIPCfNu7DzMrfVPoH/mcQcGoaxJYVE1M1U1bJeCTQpQxNUJKxvUS+OL6BAJD7TU0SWF1dPXfuPrW/bEOFOQqx3XPcPlmUhMghRm+Kc/iQBlgHuc4NBrbB/HTzgFsMXm/7Y3kvyWnzGbpEwPH10K7xq9aChQ5ChjpOejNPx4LEjBb5dwuxoq3XZLsk69HdirJZuIuedT44l6pR/JTnrwZn9bxEOUbPGDxqoSOtrmX5mCAz8gAQ=="
+}

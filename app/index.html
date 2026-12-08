@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Analyst Trainer — тренажёр аналитика</title>
+    <meta
+      name="description"
+      content="Офлайн-тренажёр Data Analyst: SQL на DuckDB в браузере, теорвер, A/B-тесты, метрики, кейсы."
+    />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#020617" media="(prefers-color-scheme: dark)" />
+    <script>
+      // тема до первой отрисовки, чтобы не мигало белым
+      (function () {
+        try {
+          var t = localStorage.getItem('at.theme');
+          var dark =
+            t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+          if (dark) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <p
+        style="
+          max-width: 36rem;
+          margin: 3rem auto;
+          padding: 0 1rem;
+          font:
+            16px/1.5 system-ui,
+            sans-serif;
+        "
+      >
+        Analyst Trainer работает в браузере и без JavaScript не запустится. Включи JavaScript и
+        обнови страницу.
+      </p>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,45 @@
+{
+  "id": "P06",
+  "kind": "numeric",
+  "topic": "combinatorics",
+  "level": "B",
+  "title": "Хотя бы один брак в проверке",
+  "source_company": "kaspi",
+  "tags": [
+    "гипергеометрическое",
+    "хотя бы один",
+    "без возвращения"
+  ],
+  "params": [
+    {
+      "name": "N",
+      "min": 80,
+      "max": 200,
+      "step": 10
+    },
+    {
+      "name": "D",
+      "min": 3,
+      "max": 12
+    },
+    {
+      "name": "n",
+      "min": 5,
+      "max": 20
+    }
+  ],
+  "constraints": [
+    "1 - comb(N - D, n) / comb(N, n) >= 0.1",
+    "1 - comb(N - D, n) / comb(N, n) <= 0.95"
+  ],
+  "question": "В партии {{N}} смартфонов, из них {{D}} с браком. Склад проверяет {{n}} случайных телефонов из партии (без возвращения). Какова вероятность найти хотя бы один бракованный?",
+  "hint": "Противоположное событие — все проверенные исправны. Выбор без возвращения: нужны сочетания, а не степени.",
+  "answers": [
+    {
+      "key": "ans",
+      "label": "Вероятность",
+      "kind": "prob"
+    }
+  ],
+  "solution_enc": "o4GOerHjzC4gX+kecjbaypl7EYUojiMOohB5DWEMRYBqmNaBEofjz1giPFJJVv1WN+pGP8z028WtbsFbBTeAaSgb8dH42qL0C2gpZ9fNa/ROxMmST6PjqKre8UvPjDd6unbeaSk+SPb/BupvqFnie9upVI6cFFoOtqQsUDhyJ/a6iPPkAii6OljwT07294zTRDMzy/9JcSNVTDbB24oc2UnDkz/Qnn6jRbfpiD+kXBsdrrABU+HPBGxNxu7tobTNBWp/4e7bLUSW9Ujdv7PcjY6kkwmF6mQ7niP8GG9gv5Vdv4LT94krh4GbrnUontPfAls641rWJRnyfrrcs07cmxKLZ27nIeEMNEyRMaa8+qEHixSjcT2KclGncx/Ngh2n3xq35wC8mwNuHiPuLRQtoorPcyWfK8NNnLx9mLuwFZrd1oWnrLkmfzl/hxU/wIdxEnuneMgpzJ1zUXYdamL1zBm3sewtQJEe/h847fu8pXA2wYtAd7Kt5h4zdMalHMY44wSC9UupsKZg237dFxa9RkIdYu+xSyplsaJfaZ6bd1u1+aS3vOxayDHFw4CyNQIxwc2JcL5+gxNbZtA0sre/zbksA0E5lBH2S0nfQN/P3pQ13Wi7hh6BOh1dF6piRrfHujOuUdhC/AeZp63lAxI8sQ8XWVhFH6SJLx+l0YMXEYl8tCT0pOYgTzR7FIF6lHyyYpYQPEAKQwfMSwvn+x0dvrJudckCuNh4oMGvE1qxNeOb0CAzGKT6bO11c8WcPDoC+kgpp+3sNJBzF9uq9V5rkPzYq/jMeBx9zCC4HRQC0EADDjf46+rFwEP1mfK+ASlDSJC0BhsJbbPGkxRAS77X2HogrgBGmJIHZYCiirzu9pX1TeTmqrIt+ITIm+1WYBR+Po+r5igmrbAtndgA080JMNaK49Sh1b6P3NBl0RoZGY/f//fPb0xAQiub/8Mq5HyxOC1zRE6IrG3zcsAuij9vgOg2AqcA4uTZg4HtwoZsp0lwfe9cx1y29KAlFvk2RxACe0jS+TJjMurCoMix9XR+0TcHVrhs/7Ufp8gWuxqOhspnUiRZ/ru7fFoLUCrZk7s9JVB4YuR0b2gNOFVih6XD87e6AFwHS/pK27Om2ZzOIJ73JuDspH/7dHXgMOCvxwbPX0xgwWQApVCaOkf1mPtDJM+SMp8y51nKPMnO1X9LLMkx0Xn3oWudor9jiyBJXhUUA4RyxyQ/LJk20on5YwdUlPf5P0ZHdrF9a0yKAZFtz1dKUYwefgWL3yU1g/hDIC/k0Yb58ZpYQrvZkzwI4igJ5kHqEE1D8qik+h7ciSSoneNYGVD5T9D0jih0tQUpn7Pdo9WaTUPNQaFHllneR6Am2rHEX8n1XSnEkkxn8E7BUvh3XN41zvbFzw=="
+}

@@ -1,0 +1,30 @@
+{
+  "id": "A10",
+  "level": "A",
+  "title": "Средний чек по типу доставки",
+  "source_company": "kaspi",
+  "dataset": "marketplace",
+  "tags": [
+    "join",
+    "group-by",
+    "aov"
+  ],
+  "tables": [
+    "orders",
+    "order_items"
+  ],
+  "description": "Для каждого типа доставки (`delivery_type`) посчитай число оплаченных заказов и средний чек.\n\n**AOV** (средний чек) = выручка / число оплаченных заказов. Округли до 2 знаков.",
+  "expected_columns": [
+    "delivery_type",
+    "orders_cnt",
+    "aov"
+  ],
+  "ordered": false,
+  "hints": [
+    "После JOIN с `order_items` у заказа может быть несколько строк — заказы считай через `COUNT(DISTINCT o.order_id)`.",
+    "Выручка — `SUM(oi.qty * oi.price)` по оплаченным заказам.",
+    "`ROUND(SUM(oi.qty * oi.price) / COUNT(DISTINCT o.order_id), 2)`."
+  ],
+  "expected_result_hash": "3cc55942cf80167c0911caabe248cbf5c1f6d52a2235ef6fce2a98071b473aa9",
+  "solution_enc": "d5LNHRSuL+G3Hqxvl8bTNFP8MlP7TNlXnQarluKDZ8fvsuz5ksLs5esdYdPH/WJMgBpbG5quTDd0hhcIellUkSkOhwdvm4LyxuOjJtxjt9jfFerxe21+n/Nm8YqaRxvlNPor+G8gf/bUymYOVbrJXc5poc2/SF1GwZo8GaOeyiOVFvHbg99VQwsrNpGvop7aG2/vCaSf1EE9SR5H+pU6v+sFQyToAICZlEcXPf3aMJug0jssr6oMvFN4Z7FdkiC7CYgePW/Mo2vu/NwrtDJvLTpzwf9XBwEekH1lIzC1llBnbOUGJDnVjrdmRyYuH9/IBwMxU1P1hE22z+n2iED1RvZxww=="
+}

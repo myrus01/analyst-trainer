@@ -1,0 +1,31 @@
+{
+  "id": "B02",
+  "level": "B",
+  "title": "Дни между первой и второй покупкой",
+  "source_company": "kaspi",
+  "dataset": "marketplace",
+  "tags": [
+    "window",
+    "dates",
+    "cte"
+  ],
+  "tables": [
+    "orders",
+    "users"
+  ],
+  "description": "Возьми пользователей, у которых есть **минимум 2 оплаченных заказа**. Для каждого найди первый и второй оплаченный заказ по времени и число дней между ними:\n`date_diff('day', first_ts::DATE, second_ts::DATE)`.\n\nВыведи по платформе пользователя (`users.platform`): число таких пользователей, среднее и медиану дней между покупками (обе — 1 знак).",
+  "expected_columns": [
+    "platform",
+    "users_cnt",
+    "avg_days",
+    "median_days"
+  ],
+  "ordered": false,
+  "hints": [
+    "Пронумеруй оплаченные заказы каждого пользователя: `ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY order_ts)`.",
+    "Время второго заказа можно взять через `LEAD(order_ts) OVER (...)` у строки с номером 1 — или через условную агрегацию по номеру.",
+    "У кого нет второго заказа, у того `LEAD` вернёт NULL — такие строки отбрось."
+  ],
+  "expected_result_hash": "01fb11b630f1af1bc8b49a51fe8113ae1525a5e275fdb5edff143907037f73e8",
+  "solution_enc": "ZxOc7JNcIKe2eMkaQSZw1tUYQ11P+gCsErvxE6ebPXsxwh/hBgJEcgtMGrC+JzmGnOiqSK2jbF4CO2DS8Wxhshygen8JbaB/Q0XIUcy5acGVEx4LbRrXv+fXVeXHobUSgp4ukzjmM+RPBXVGzApFWPhTa7bybwSpPxLlSwGlfCmsK175PzUVWsGV8novCH8o2O+H9JRBriTJcjV3KO0/szGPy5A9r1ONR5P3A0nwX7pypv/pxlRa+4mJp2pMbZghLgusvJBI+SYTV/vLyclNDmm2YPOqyY2v2ltigjugrYrrURfXzJPXp4gsWTMJZUFwlifslxKCesuQGCxCpiyYHPUySy36oxjy+iRApW/dAYQRFKQAdoZcldpkNXloSJzhcldyjwXgkpJDMxKJaHmGloKm9+jGJkd2UNBIJjqAzkSjiI6tgpzXs/DyDsfRaT2Q1aMF/dmz06XN8pxVjKCz0vKgKcLrztZlaunJzYW+MJnD+W1whDX6PkzumSyOZCGI6vu4CcZrbsus2ST4z7xBES43hbRKAOqSo2u7q/zLTO6FS+JJXs8te2WirEUWjibuagkg5HI/cHg0K2MEaHoryaeXVesac8WJ5zScM2MfMHMUn2NqeVNFz8ZTvxxP9QU/nn7mQUjAB/sjFTfNScNrns23q1yntdc45Zg6dU3NwStTZTKKWxUu/RUuOK9GucW9j2B1DMLDZgQRpkFc37xH9cJ4agkmZJHriGp5+g1JIZIh8Ni43Fjmzmh+pMfKNM+7i7rMpXVFrEtA5kYcXfq0SjLS+NOtXZyDd7N1MnYEnUj7tV+dEzylKyU2dYZRi1CM"
+}

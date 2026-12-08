@@ -1,0 +1,27 @@
+{
+  "id": "M02",
+  "level": "A",
+  "title": "GMV за IV квартал",
+  "source_company": "kaspi",
+  "dataset": "marketplace",
+  "tables": [
+    "orders",
+    "order_items"
+  ],
+  "cards": [
+    "gmv"
+  ],
+  "description": "Для отчёта совету директоров нужен GMV за IV квартал 2025 года.\n\n- В GMV входят все заказы, кроме отменённых (`status <> 'cancelled'`): и оплаченные, и позже возвращённые — оборот фиксируется в момент продажи.\n- Период: `order_ts` с 1 октября по 31 декабря 2025 включительно.\n- **GMV** = Σ `qty × price` по позициям этих заказов.\n\nОтвет — в тенге.",
+  "answers": [
+    {
+      "key": "gmv",
+      "label": "GMV, IV квартал 2025",
+      "unit": "₸"
+    }
+  ],
+  "hints": [
+    "Фильтр по статусу — `status <> 'cancelled'`: возвращённые заказы в GMV остаются.",
+    "IV квартал — это `order_ts >= '2025-10-01' AND order_ts < '2026-01-01'`. Сумм в `orders` нет — нужен JOIN с `order_items`."
+  ],
+  "solution_enc": "OXAq5ijr05yUOYts+CKMHNSwCrHmVcYKeEmV+A6tdw/kFVXN24UR4lfo8bpPZgINeesN/5PMoU5/dilLNFdoCL2X4lgV3COslTv4RTXMJSPa7gBAEPHn+lVpnFkTvJci6VlzofSLnHJBZlcscQz0j2CnvsMhcVY1LE+32yQ1BDMnKRHVlrzNssU7kRdgZIlkKAPNBHls9/azA6GZX3m1fIs+zju7KlSa1ou74Hs9aSNQb4rNDDA63NJUNLiBZIPxDFgd3OwNf3RXmqERnWMUBnI9Es+tXsb4ZKI1Bbc="
+}

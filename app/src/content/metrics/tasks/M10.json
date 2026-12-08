@@ -1,0 +1,33 @@
+{
+  "id": "M10",
+  "level": "C",
+  "title": "D1 и D7 retention мартовской когорты",
+  "source_company": "kaspi",
+  "dataset": "marketplace",
+  "tables": [
+    "users",
+    "events"
+  ],
+  "cards": [
+    "retention",
+    "rolling-retention"
+  ],
+  "description": "Посчитай классическое удержание пользователей, зарегистрировавшихся в марте 2025.\n\n- Когорта — пользователи с `signup_date` в марте 2025.\n- Пользователь удержан на день N, если у него есть хотя бы одно событие в `events` с датой `CAST(event_ts AS DATE)` ровно `signup_date + N`.\n- **D1** и **D7** = доля удержанных на день 1 и день 7 среди всей когорты.\n\nОтветы — в процентах.",
+  "answers": [
+    {
+      "key": "d1",
+      "label": "D1 retention",
+      "unit": "%"
+    },
+    {
+      "key": "d7",
+      "label": "D7 retention",
+      "unit": "%"
+    }
+  ],
+  "hints": [
+    "Сначала сожми `events` до пар «пользователь — день активности»: `SELECT DISTINCT user_id, CAST(event_ts AS DATE) AS day FROM events`.",
+    "Для каждого пользователя когорты проверь, есть ли день `signup_date + 1` (и `+ 7`) — через `LEFT JOIN` или `EXISTS`. Делить нужно на всю когорту, включая тех, у кого событий не было совсем."
+  ],
+  "solution_enc": "3quSOmPaqb4k6tflDxBeWI20Zh+Tq/zppHbXzO+jivtcG4PeOxf7fvhXeO6IHPejS0J7wcFbfp+2whaHhm5U3VVwQDDAKsUXV+eYhQyLwR0DFCx+AEdNuHN1I+BvJDfhJJUc/R9mHe6ng8Hnf650f89ibrijC+EbY9EtPq0pYW2cUqBnOKOxgZyvfmD89sIZadFMO7xA8UT4BiW8hxbsrGq7D2LXyrhN/sitH8x/byP4hEsVlxTqMWUrSek96++y4b/RSyWGqmOmk0c/sjGpzfnr1WwIdrUG0I07jiSUNnvB8gDeTjCXYRSSd13Q6rxo3mDMzxIjXMHo9UD4VTqyku1eTfsicz/kguzdYyVS1vvrbyysCsRnJLGLwT4kAlZM+qsK4FvwJP3xqRr2n0e6A3FRX8AxETeU3581pP2tOuIod6IhvbjSNwOkOjCz078mmtACOdf2s9FvNFVUDJNKbHf7YMcJHo+tlPSmgOFBNGuepm8b6GFCOk2xFn9PeFRz7gyCbr4zbcyHs6GFAUXuRWIHHo+0SqHzrIPhSehgVKkWHSxVXtcKcmptVeVq5LfS6VHrqF6GFwvCE5nJT8YuUnyPOfm0cFmMmtt5OaVtMAKehIXBUlX3lxgEP25u1yQ+pNRP6Ylsdofl3jOeJcZVEaf4XZkSveyaD7g6Fgy6inTAqOoNEf+UXgEn+/ClXvTjzmdemQVMTGufPvIVv3jwf7zbNsaL2gNVpTf1CtVoQRB902LL7B301impdtsobEUkbNYNrsIlZzoHSfppPEd3eKdQXdY9HYDJiqRkeMSOmhces5HUM9ApeBzLK6iBUvV+hv/HSXwVRGvcBx4lAuDp0ZDUYjPk1mmXp9I1Zpuu8z7N2uW/EouKaMy031pZSBmwzog="
+}

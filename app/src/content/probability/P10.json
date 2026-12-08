@@ -1,0 +1,55 @@
+{
+  "id": "P10",
+  "kind": "numeric",
+  "topic": "bayes",
+  "level": "A",
+  "title": "Рассрочка и отмены",
+  "source_company": "kaspi",
+  "tags": [
+    "условная вероятность",
+    "таблица сопряжённости"
+  ],
+  "params": [
+    {
+      "name": "ni",
+      "min": 2000,
+      "max": 6000,
+      "step": 100
+    },
+    {
+      "name": "nc",
+      "min": 4000,
+      "max": 12000,
+      "step": 100
+    },
+    {
+      "name": "ci",
+      "min": 100,
+      "max": 600,
+      "step": 10
+    },
+    {
+      "name": "cc",
+      "min": 150,
+      "max": 700,
+      "step": 10
+    }
+  ],
+  "question": "За неделю {{ni|int}} заказов оплачены в рассрочку и {{nc|int}} — картой. Отменено {{ci}} заказов в рассрочку и {{cc}} заказов, оплаченных картой.\n\n1) Какова вероятность отмены для заказа в рассрочку?\n2) Заказ отменён. Какова вероятность, что он был в рассрочку?",
+  "hint": "Это две разные условные вероятности: P(отмена | рассрочка) и P(рассрочка | отмена). Нарисуй таблицу 2×2.",
+  "answers": [
+    {
+      "key": "p1",
+      "label": "P(отмена | рассрочка)",
+      "kind": "prob",
+      "tol": 0.005
+    },
+    {
+      "key": "p2",
+      "label": "P(рассрочка | отмена)",
+      "kind": "prob",
+      "tol": 0.005
+    }
+  ],
+  "solution_enc": "WwOabuOpKv1xd3pfcDF4ACDrT4OiVdcvXV9LaNBx9/McyxnvWoLaL9wix846NeqNIs7txT2j35IjkoFkYCIPd7vAmqvdi63hEJAh7uRgb2kvPIoRW/8RTXp8cJSreI+AjA6yWelg0uhwgHjVGGt1q+ZoQG3i/O4cGhstCsupLCo7Oq1d+zkr0ydRCcX808Os4X34KH+9BUumFbJ9XQbraXOP8EQgtZ7SBU6pPvqoqRYxNnFIVt8snr/VtIr+891Ih/5XbFz/FJedzsKTx5BFuZs8YcLFrJy6NwwxgmmcvIAvLx2GdrVGADMyFs+9hZvlob6eFMKyq5Y6069Ca7iDK6OO9WjCNzZySl9aJ/DKWwhWyqPAzBdXbjyzum3vDvFP1EzunyRnkw/PB5Ff0S/PPSKA94+ZU7/TbY0oMEvU2WrHHRWrCQ9fUAncXx63swNwgV3djAtX48H1kgCe3dKTtEJfhU3N1gQ0Udf2rN5DhjtgxExt+rEQvPZEhy5tQh+CVeodRA5gidAfUvKDzi4RThwjilv/6iwOvw++E6InVyf9ZuI2J1JfibITQl34Vb4aAVU/aFHM3kN2819WTtYsiG/ndP2KyPQn3UhpnNc9LmyJjJLMBJYuvVtcAfVy5zls/ztrTsgbGVcUyygatHSn57XDVpH3qxuO/DvIlwPPLookk/U9gI6dHIIY6TuRx+W6Rzpi6kEgb64Nvs4/zVl84UKWEUb23Ikp4oenGz779M7dMP3PQMHrEU4+6BCLzZSqLbZnk2O0xcIRFFosE1ceLc8qA7wSdwyvuhTPjEXgmWNlbzdFxBAXYyLZji4zYzX7wC3Bz6Rl5akI17iXS5+8TnARYnHdFWqm668ScZHoJrwIDJhG2imIkZKDgspd5vqiNepm0QG/+PGsG0J9csujYiR6iU4teuzXHKK9qlo9QV2N05QVITK+MnjC6ZGjMXgE278aHcCGYnjK+kp7FOppw5yRWbngdcKlsZ+sGTy3I8wBz2C49kURo85OQG813dChv97oCEH3KIiYvs0Rzr5vpK7sKRxS1QZshxSA0UTuYxFuKogKbTXTwRPNklTTPuKoTLzGcdmvNkXiKfQw6T3+VAnLw9/snu3v9RAE4SRiJhw06X26pGC86BZiZyIvTBQFcpNcsxh473yjlLXGFX2bGAELIRYYyMwdRA2LnPZUh0ovgjG8G3ZcOG9G//wvvh1MQDpMLUtiRrOtnxJnTm1Y10yX51M2e3CrXWQTrxQ3j1yD4cImlca4ju6LHhQqEGikDWlC7ITpl529EOIMPRkEe7H6GOVKD2mcRD7ZQ5imw3b3vxoFyQF0/NWZnrnSEs3oOrs/4hFc20kcX7TWBnQp9+RX/h8tIJ4iYvWIdmnbSq1LCAA0/yNJKSuBZuTxXaPuQVoeW7LxOtuF2BX/8oqQOP0gbB9WBj4sOmOI1ZEmkkFMhyTkhhXNa0MGU6sxq5RqoVHGjBGWrGm/wj5rO2+u+iuSP6963DkDiht9gl6secRmkSHfy/Ohodb73CrKk4hGfwZisN5LHr4="
+}

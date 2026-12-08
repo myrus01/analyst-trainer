@@ -1,0 +1,50 @@
+{
+  "id": "P23",
+  "kind": "numeric",
+  "topic": "expectation",
+  "level": "A",
+  "title": "Ожидаемая выручка карточки",
+  "source_company": "kaspi",
+  "tags": [
+    "матожидание",
+    "линейность"
+  ],
+  "params": [
+    {
+      "name": "price",
+      "min": 5000,
+      "max": 50000,
+      "step": 1000
+    },
+    {
+      "name": "n",
+      "min": 1000,
+      "max": 10000,
+      "step": 500
+    },
+    {
+      "name": "c",
+      "min": 0.02,
+      "max": 0.08,
+      "step": 0.005
+    },
+    {
+      "name": "r",
+      "min": 0.02,
+      "max": 0.1,
+      "step": 0.01
+    }
+  ],
+  "question": "Карточку товара за {{price|₸}} открыли {{n|int}} посетителей; каждый независимо покупает одну штуку с вероятностью {{c|%}}. Затем {{r|%0}} покупок возвращают с полным возвратом денег. Какова ожидаемая выручка после возвратов?",
+  "hint": "Матожидание суммы равно сумме матожиданий — посчитай ожидаемую выручку с одного посетителя.",
+  "answers": [
+    {
+      "key": "ans",
+      "label": "Ожидаемая выручка",
+      "kind": "number",
+      "rel": 0.005,
+      "unit": "₸"
+    }
+  ],
+  "solution_enc": "DoLoYHqaSKD9HiT/Ya27VA1O+0/dVTg/BZS4Ivoerqj80guKcsRtB35P9YfNGJfLmHgoho1aDdgv6sP1al/QhDo8oIcgcw71qucIWKmb0fbKWUmVFvvs1VIR8x7PnVlwvp0jNLWgE+3BX7ej0zTZrIOUo6Zu7Ueddj6AUQmuwxPebLXABt5zn175GWqxJhU+JPD7ivSUEekXtszieBnc8hyl+TVwaFY95UVFpNlgHn9T12rs7P3qy716HX/6H0I9aSHUqTFWaj3NYpVGH9A6MPhqHn0Gn5LraJJKIDGsG+gekuFaQ1ShrUmBcbZ5+h6S5S/wut2fxwH6uu2n9NShPwrjKCizXZyQYtRKBSFOblJOBZ9GuEZgVizU0X4xzGijd5bVlYt+8gHpzhGKzNAFfe4ScM0OVT2jncj9Dnx9qjz8jC6z13YWSzZDQTlztOEF2tC6if4UwJ7mOh7pOVM5z+U0GDt5gx6C2Ag4J4tnjtnKvWPz4u6/89aNPKyxLIDaNxphoiCHIYlOy6V/7dJHj1psQUVnOq0iR6zjFLg6d7J/99XqM00FuSG3NUdGZH4sRd6twnd59syuSyqdPDf4teeHG+kMzKOgjbSS0Ux2AH8QFZVn4qSK9hSFQcKggiI8ElBKc665ygxpMwGPJK8zG1eEC+GmdVAuhMOno2TVXTVDM3TEy2SAF4oAgOQ8Pbe9rLjDkAr1PrZGNkZ0Ttkpx6MTkyTxgBry0u6deYtaBEH/RVP2ajjpR+vMNvIxsxBSXSvucYXy+pnX5nLT9XlcskqySeoLUwg2+zrYkgM/s+rEwjr+uTogJfvydnjJQ4ik8BWt/m7sOERChloQBe/kq31JA2uo1PpyRvWj//lXyIEqJRO2uOGlP/PUbJGooMu/IEmSUSKGpmfwo6PdVMJTj2eaFEGnHcTscOc1lcXzBFwIUZ/i/zOhzxZ9qeoGZIclYrjjrMYKfBvXU9jb89sGw3zEq/BqUOa52grrPxPNcFv3QGzd1jlRCM0C1TxyX1bMNealaHP/sUrvV6tuvm28oCxyLXHf2BeInYPXSOGMiJ1LlKYW+xQ0rZULhIl4Wy/UnJ7Xu93Vy2jqrHzZ0N5dv+6ZwzQboeLt0LccbKC+FRGqk4IMwaHL5ThZysJJo2/gkyyV/1S5TWQTZpcKSN/GqxtohWzsdoP74hTmnghEy1kL27Ywqbnv0/jA0DdHcF2V6WB9nHBQoBN2p457FhOQR63O"
+}

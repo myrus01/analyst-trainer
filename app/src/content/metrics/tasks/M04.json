@@ -1,0 +1,33 @@
+{
+  "id": "M04",
+  "level": "A",
+  "title": "CTR и CPM креатива в сентябре",
+  "source_company": "zimran",
+  "dataset": "subscriptions",
+  "tables": [
+    "ad_daily"
+  ],
+  "cards": [
+    "ctr",
+    "cpm"
+  ],
+  "description": "Маркетолог сравнивает креативы и просит итоговые CTR и CPM креатива `cr_04` за сентябрь 2025.\n\n- Строки `ad_daily` с `creative_id = 'cr_04'` и `date` с 1 по 30 сентября 2025 (креатив может крутиться в нескольких кампаниях — берутся все).\n- **CTR** = Σ кликов / Σ показов за месяц.\n- **CPM** = Σ расходов / Σ показов × 1000, в долларах.",
+  "answers": [
+    {
+      "key": "ctr",
+      "label": "CTR",
+      "unit": "%",
+      "tol": 0.0001
+    },
+    {
+      "key": "cpm",
+      "label": "CPM",
+      "unit": "$"
+    }
+  ],
+  "hints": [
+    "Суммируй показы, клики и расход по всем строкам креатива за месяц, а потом дели: `SUM(clicks) / SUM(impressions)`, а не `AVG(clicks / impressions)`.",
+    "В DuckDB `/` между целыми даёт дробный результат, так что приводить типы не нужно. CPM — это расход на тысячу показов: не забудь `* 1000`."
+  ],
+  "solution_enc": "f5jb5WiCTuoL1PS46yqbqGxIkDQk5ocrqirFKIN9ZKHJqRgI8rmflReXGJR8HUa129TiK4tfz1sj/pJCSqegJ+c5OYTBRSDsv5Fzb6n/IrMb1iX+dZmstClmw4A+uu6SWWU6AAv92Rr+KFOwgpaQDQJSkpm60x49mQ3HSox9ZiUg6f9v3mBxHjEaCXeOoTFiJm495BAL/Dg9E3x9cAtnmY+VwwB4GLu25NsDdi8isc+jHdeWbx2FZrUJZhlV3HpEorvtm0KfYx79exO2q/5DkcU++SjrTwnMzSdlWZwF3gU00ZzsBJqrzwm8Yxb6RTfVSokmdM4FJc2ALn+cQ8WRu0LYiAqFS9oLvwzF"
+}

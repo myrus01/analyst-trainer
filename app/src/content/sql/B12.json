@@ -1,0 +1,33 @@
+{
+  "id": "B12",
+  "level": "B",
+  "title": "Квиз-воронка по странам",
+  "source_company": "zimran",
+  "dataset": "subscriptions",
+  "tags": [
+    "funnel",
+    "conditional-agg"
+  ],
+  "tables": [
+    "funnel_events"
+  ],
+  "description": "Для каждой страны посчитай число уникальных пользователей на каждом шаге воронки:\n`landing → quiz_start → quiz_complete → paywall_view → trial_start → paid`.\n\nПоследняя колонка — сквозная конверсия landing → paid в процентах (3 знака).",
+  "expected_columns": [
+    "country",
+    "landing",
+    "quiz_start",
+    "quiz_complete",
+    "paywall_view",
+    "trial_start",
+    "paid",
+    "landing_to_paid_pct"
+  ],
+  "ordered": false,
+  "hints": [
+    "Один проход по `funnel_events`, группировка по `country`, шесть условных агрегатов.",
+    "`COUNT(DISTINCT user_id) FILTER (WHERE step = 'landing')` — и так для каждого шага.",
+    "`ROUND(100.0 * paid / landing, 3)` — удобно посчитать в обёртке над CTE."
+  ],
+  "expected_result_hash": "4861e9f6b768d357247da0a7322d1979ba0e4b46328d6436e1c31294b327ec94",
+  "solution_enc": "LUuXhO8y0ElL/W8dXuWUJkICOsEqjGd945MZ84V1W+E8exoa6LzbsbB+IGEk3sZQJJuQ95p6RH23+wgxOh8q55CNocw0TnvLDQTb84f53sYnmvBFFaPP/9CIzBjFatNiKi6idyFN1VsrgxcYatp/dOcK6MnFCz/+3igA/LZr0PZc16ncwk+WhwBodLD1wCTU3u5NVDiNHQLS8XTnc2Iy+hTEl2jle3pxu4WnNlMkiJ0IUzTLEkQcMk5LQdjWPGtjzqFGeqqf6kWFPuoKvz8ztz7vpAOmq7EiWOJLSgFBG+NfEs8mGNaMkYxXvZAjyJtV1dTr1feeI3uhmTyACQgwCpSLtPWgyaIi808AyCLnTyKfFZ23qOlSGFVJKi07gQGVCiYepG13SuYXbGgpRqshxnHErAmr74zLF59e6sa7XrXHfOjfbjecJx947E8CnxcwjiHYTdckCXUX1BcJ1N7Q0wT705Sq/RpIoET/l/uYssvf9OjaVt2GxDWlQbrtawUH6atenvUV17kcUB/wddDB85ivfq9gjkaivPOa+M8KtxrpDSgV1iDu1WR5Gyf3duINf0jK5ZMgkF23E79MPG7ty9Bxmm3i+2ZRNA+oj0vePYo4WvK8ijc0Wv37dZTgdmmYbzqmZM1WSjEcRgXwExzPTfxXuVtqFhn3VCGOJytxXHzl070TYjXtyhJUQMasrnloyHRdRZsBpf0SIiAtzqDGgtUHIaeOdJp2PjqTwByVjn+7SHmlxTAYrZVKCPQYI9ymK27f+k6y9CKykFo0aCdMCbV2vIiQV6NeLHiOVrdeTGqLqkJHs8YnhPOBUY0m3KsWY1Ow0BFqPE8w6YY="
+}

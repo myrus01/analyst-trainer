@@ -1,0 +1,95 @@
+# Конфигурация генерации синтетических датасетов.
+# Все генераторы детерминированы: одинаковый seed -> одинаковые данные.
+
+marketplace:
+  seed: 20250101
+  start: "2025-01-01"
+  end: "2025-12-31"
+  n_users: 50000
+  n_sellers: 2000
+  n_products: 20000
+  share_signed_before: 0.55      # доля пользователей, зарегистрированных в 2024
+  target_orders: 170000          # ориентир по числу заказов за год
+  browse_sessions_per_order: 1.4 # сессии без покупки на один заказ
+  short_life_share: 0.45         # доля пользователей, которые уходят в первые недели
+  short_life_mean_days: 14       # средняя "жизнь" быстро ушедших
+  life_mean_days: 300            # средняя "жизнь" остальных
+  loyal_share: 0.25              # доля "остальных" без оттока
+  onboarding_session_prob: 0.9   # сессия в день регистрации
+  # сезонность: множители по месяцам (янв..дек) — рост в ноябре–декабре, просадка в январе
+  month_multipliers: [0.78, 0.92, 0.98, 1.0, 1.0, 0.97, 0.95, 0.98, 1.02, 1.05, 1.38, 1.62]
+  yearly_growth: 0.15
+
+  cities:
+    Almaty: 0.30
+    Astana: 0.22
+    Shymkent: 0.14
+    Karaganda: 0.09
+    Aktobe: 0.07
+    Pavlodar: 0.06
+    Atyrau: 0.06
+    Kostanay: 0.06
+
+  effects:
+    android_bug:
+      platform: android
+      app_version: "5.2"
+      start: "2025-08-11"
+      end: "2025-08-19"          # включительно, 9 дней
+      purchase_drop: 0.40        # доля checkout, не дошедших до purchase из-за бага
+    delivery_city:
+      city: Karaganda
+      change_date: "2025-10-01"
+      extra_ticket_rate: 0.10
+    experiments:
+      exp_banner:
+        start: "2025-06-02"
+        end: "2025-07-13"
+        p_test: 0.50
+        balanced_on_outcome: true  # эффекта нет: конверсия в группах одинакова по построению
+      exp_reco_block:
+        start: "2025-08-25"
+        end: "2025-12-14"
+        p_test: 0.50
+        target_lift: 0.03        # +3% к AOV в тесте (вероятность доп. товара калибруется)
+        extra_item_frac: 0.20    # цена доп. товара из блока рекомендаций относительно чека
+      exp_checkout_v2:
+        start: "2025-11-10"
+        end: "2025-12-07"
+        p_test: 0.52             # SRM: 52/48 вместо 50/50
+
+subscriptions:
+  seed: 20250601
+  start: "2025-06-01"
+  end: "2025-11-30"
+  target_clicks: 80000           # ~ число лидов (landing)
+  n_campaigns: 60
+  n_creatives: 24
+  special_creatives:
+    high_ctr_low_cr: cr_07       # самый высокий CTR, самый плохой CR в оплату
+    high_cpm_best_cac: cr_13     # высокий CPM, но лучший CAC
+    burnout: cr_19               # CTR быстро падает со временем
+  plans:
+    "1w": {price: 6.99, days: 7, share: 0.30}
+    "4w": {price: 19.99, days: 28, share: 0.50}
+    "12w": {price: 39.99, days: 84, share: 0.20}
+  trial_days: 3
+  countries:
+    US: {share: 0.40, cpm_mult: 1.30, renewal: 0.72}
+    UK: {share: 0.15, cpm_mult: 1.10, renewal: 0.68}
+    CA: {share: 0.15, cpm_mult: 1.00, renewal: 0.66}
+    AU: {share: 0.15, cpm_mult: 1.00, renewal: 0.60}
+    DE: {share: 0.15, cpm_mult: 0.90, renewal: 0.48}
+  funnel:
+    landing_to_quiz_start: 0.55
+    quiz_start_to_complete: 0.70
+    complete_to_paywall: 0.90
+    paywall_to_trial: 0.24
+    trial_to_paid: 0.45
+    refund_rate: 0.05
+  exp_paywall:
+    start: "2025-08-01"
+    end: "2025-11-15"
+    p_test: 0.50
+    trial_to_paid_mult: 1.18     # новый пейвол поднимает trial->paid
+    refund_rate_test: 0.11       # ... но повышает refund rate

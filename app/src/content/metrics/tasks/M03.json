@@ -1,0 +1,33 @@
+{
+  "id": "M03",
+  "level": "A",
+  "title": "Отмены и возвраты в Алматы за III квартал",
+  "source_company": "kaspi",
+  "dataset": "marketplace",
+  "tables": [
+    "orders",
+    "users"
+  ],
+  "cards": [
+    "cancel-rate",
+    "return-rate"
+  ],
+  "description": "Операционный директор хочет понять, сколько заказов покупателей из Алматы не доходит до клиента.\n\n- Город — по покупателю: `users.city = 'Almaty'`.\n- Заказы с `order_ts` в III квартале 2025 (июль — сентябрь).\n- **Cancel rate** = отменённые заказы (`cancelled`) / все заказы.\n- **Return rate** = возвращённые заказы (`returned`) / неотменённые заказы (`paid` + `returned`).\n\nОтветы — в процентах.",
+  "answers": [
+    {
+      "key": "cancel_rate",
+      "label": "Cancel rate",
+      "unit": "%"
+    },
+    {
+      "key": "return_rate",
+      "label": "Return rate",
+      "unit": "%"
+    }
+  ],
+  "hints": [
+    "Город хранится в `users` — соедини `orders` с `users` по `user_id` и отфильтруй `city = 'Almaty'`.",
+    "Доля = среднее индикатора: `AVG(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END)`. У return rate знаменатель другой — ограничь его неотменёнными заказами, например через `FILTER (WHERE …)`."
+  ],
+  "solution_enc": "6f1oHCR32oYHCi2SGli9Ake/jupAcBnjOEXV2iHiXLKX0kNTRVITp0CdOtVZZLTP2TPsUPjAB2y8efZWiGQ1Dx60jTUSWrRv8fcwfHoSJS4pJ3ToXSzkH3wCuPQfIWJo+CMPNn1TLNDPx3bP2tJtIxFOjSxcg4BsvGhXWF7x10mjXRdjoqbTkQTDyl5lHWNYL9wqhLOxkkaJpU1x0Lm59FKnNjQtf80tyrBpBiaoc3WDooDUJyM3HLB4Jtv6vKQbH06Y93gtZ0tTmHONcloEk0n68eRW13V+QsCD3a+rELlmnUMm4Je7ZnwCnqv7pKbfplr43HM/rtAIKRQkwHi3MBSoJMEUy1lmWzOB74ibsU1qGfg8dlzxPYW7/Yqyi1YBOWzO+x4PEkbY3jSQEYxF1QeE+PVj/5UcNZoOC2b5Bkfjj56rBZSBgW07XwGYG8LpwYettHP8Bn3yMltfBVWynU4t3BKYPun18WK5cKE7XAJHayobrL6agplse5rE5jCVsFddY1YDJUJHe7TvaYh/k9t3A8AUo/2P3Vu51X6wEk7Nzr9WWXPtSvMXSGnCzA=="
+}

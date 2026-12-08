@@ -1,0 +1,4 @@
+product_id,seller_id,category,subcategory,price
+10,100,Electronics,Phones,200.0
+11,101,Fashion,Shoes,50.0
+12,100,Electronics,Audio,30.0

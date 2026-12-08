@@ -1,0 +1,55 @@
+{
+  "id": "P27",
+  "kind": "numeric",
+  "topic": "expectation",
+  "level": "B",
+  "title": "Сборка плюс доставка",
+  "source_company": "kaspi",
+  "tags": [
+    "дисперсия суммы",
+    "независимость"
+  ],
+  "params": [
+    {
+      "name": "m1",
+      "min": 20,
+      "max": 60,
+      "step": 5
+    },
+    {
+      "name": "s1",
+      "min": 5,
+      "max": 15
+    },
+    {
+      "name": "m2",
+      "min": 60,
+      "max": 180,
+      "step": 10
+    },
+    {
+      "name": "s2",
+      "min": 15,
+      "max": 45,
+      "step": 5
+    }
+  ],
+  "question": "Сборка заказа на складе занимает в среднем {{m1}} мин (σ = {{s1}} мин), доставка — {{m2}} мин (σ = {{s2}} мин); этапы независимы. Найди среднее и стандартное отклонение общего времени «от заказа до двери».",
+  "hint": "Средние складываются всегда, дисперсии — для независимых величин. Стандартные отклонения не складываются.",
+  "answers": [
+    {
+      "key": "mean",
+      "label": "Среднее",
+      "kind": "number",
+      "unit": "мин"
+    },
+    {
+      "key": "sd",
+      "label": "σ",
+      "kind": "number",
+      "tol": 0.05,
+      "unit": "мин"
+    }
+  ],
+  "solution_enc": "1NHNQ1krZeZuEYE2XzNsUBlqXvHXw+F08k/kTy621ztCK27ACMnVXv+kZe94WUxXu+uwEJZtbAIJkX5r7BB3NVj/6BvlBZGR6z6E6kzQfE3uesRjwuXMPb3ow85tOWG6P46/xbn/v6DWHsEBYQXrAn5Zte8g3fE0JXp8Y9xDlA1UNfqju1AaTFVCVNF+MKogkAgwC3shUKpyXADx/QYyJQ/lyyfXCuJVqsfC7i9mJfJvLn/J3AB0PuHl+Y28gK+vnvP9DgEaARv/c1aMw5szIPHKsewnj/O4ry/jYfR70mG67OXhfxJvIPWDS6ppYQ0R/SO2w8tjdiDQCAwodnJIN9ZbPyFfamRgTULICMN33QNoFMM40JBGtAOyspaZkScksqvfuzg7fhloDn0fyQjn5OYAMUEbyft5w/6IAO/QgWyvlxO6mAHWHgdlX/eSEyq3ai8dUibr80AAeZw+/duTpyWgNBQ/FihH/kpsOCG93gTbg5alolMZWbAnYUrj+6aUu++53toEy0yugB5iyqtgdz8v7P+lvCJmLKtMpAp5gmQtDECXWtunFD+KFdcMwjrEg3L+8e3HagIVxOphjy0/usLtMWvbLI1bbszdj5AakeVo+TvlJHfU9pnAetmbuOstc/GIerkj6mal08VvBsgmQs22ebEQi9JSfrG4cytGFAApkqVu2RPGjihPFl2XZUYyNxtc2+5+GXZ92em/6dZAv8Aa9hBZLr72JPk84RA2Sub6DriJU/UeEPvopZGojkI75DJl9yh6T4/e67aLsaz/jCVLkg3bNvmW20P2q2qn0vmqDshsJEQGd0kbRl33TZToTuZZxGBMgyHw0A4osLR3dOvuWc2emqMR2H6dLQIfduBxHgqH0DUS0CU6sE1FzjFLLre2oqsVYQwUg+Xpo6FPeYnNilu1Em5FYAJH2n3FkO34yW1jeQGuKVRxf3xAAiuYAFsQKWZvUuLaThuOMPxnZxhSEsamoWgKDdNedrzESQj/FH43YkBUGz4q4x4G5XaY4Flmzz6k1AKF9VJ3oJ1ENdpGZNR9iIudPhQnIRJVxakbqT3nui65un9wAiaiKorRJlFMO6UNDKtrCRWdDU2UyITeppHY6jpDL0hhJcMdpx3C4W9AtoEzw5WHbPznVRhPnku87xcdNTPnGr7eCDkZzHi7Ojpnoi963UfvMKu49YOGeIR8C1+dKGMDsZ0wTU+tvZUrycDMMynS4DbLXe+zw4WF+nfUqaSAHh0o29oEk18OiXuQX7QvTdSejJXsZh3eW0ffjZDMKHEz/lmSU40YHCuyKBkEl+EUItg6MLfKH96qpNQx"
+}

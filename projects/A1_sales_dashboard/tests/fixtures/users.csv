@@ -1,0 +1,4 @@
+user_id,signup_date,city,platform,age_group,acquisition_channel
+1,2025-01-05,Almaty,android,25-34,organic
+2,2025-02-10,Astana,ios,18-24,meta_ads
+3,2025-03-01,Almaty,web,35-44,referral

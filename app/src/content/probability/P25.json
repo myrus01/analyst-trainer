@@ -1,0 +1,52 @@
+{
+  "id": "P25",
+  "kind": "numeric",
+  "topic": "expectation",
+  "level": "B",
+  "title": "Бюджет кэшбэка",
+  "source_company": "kaspi",
+  "tags": [
+    "матожидание",
+    "дисперсия суммы",
+    "Бернулли"
+  ],
+  "params": [
+    {
+      "name": "n",
+      "min": 200,
+      "max": 2000,
+      "step": 100
+    },
+    {
+      "name": "p",
+      "min": 0.05,
+      "max": 0.3,
+      "step": 0.05
+    },
+    {
+      "name": "B",
+      "min": 500,
+      "max": 3000,
+      "step": 500
+    }
+  ],
+  "question": "В акции каждый заказ независимо получает кэшбэк {{B|₸}} с вероятностью {{p|%0}}. Ожидается {{n|int}} заказов. Найди матожидание и стандартное отклонение суммарных выплат.",
+  "hint": "Выплата по заказу — B·X, где X ~ Bernoulli(p). Для независимых слагаемых складываются дисперсии, а не стандартные отклонения.",
+  "answers": [
+    {
+      "key": "mean",
+      "label": "E[выплаты]",
+      "kind": "number",
+      "rel": 0.005,
+      "unit": "₸"
+    },
+    {
+      "key": "sd",
+      "label": "σ(выплаты)",
+      "kind": "number",
+      "rel": 0.01,
+      "unit": "₸"
+    }
+  ],
+  "solution_enc": "Nl0EDoPFeTzLHXwSSZH3KEc5KMpCB/WyWFLNT5NzmVYTKPpKK0Oim7gOe6DwExchWQPHdXjtL/e14CpJzaS+k0SjPRM2KXRCr2RR+8w8wgcuNDjtlpAQomnm/KikvOr3W+Q86uk8aVBEYVp6oyklUfRupTTz8iR+/8X3vzQGtknIv5PIZ66sTdhbWo9X+BulYSXO1IR+sLDvZnnEx4JUhR3Fn+35huiAwa67whkw7t6J7lASH9Is+HEvq3NRJbRd/R7AM/dCf9Brt1ZZT3RbzhNha2a/Jfxs666mKUabGbCFG8uajPqlMR0BcQnbyN9hpsSx4Fgg6sGGx/BNO8i1SX5dqSH86eCf+S2E+IgO8pXTBeSf7SCkLkJLReNd2ZJyf2yrmEMAXO89oiw3h+RimtOGONoPeZrO64xCzwrKWwNQchdDhb8DCLZCs8tq+EbaRgk7991QL40xIqP49dVRML/zDDlGLfa4AiPpYN1oHWVck5Gwfk82zEx3cOSOc84K3EsxfNWYXHFfn5e5P/8rvEZ++E0BkRikCrKGHinlvJGi9VoKVZfiPAkBAZs8K6fC+SCOxz1PF/BtsYaSftB5nmyYIWM1jxf+tnnOZjVSyr5R0Fpuwxdz+sLK+9T6oKNPownTrdM0X4jDQxMP3OQOyOAat094V158OQpgl1KM7Vn4PH3hbNmLBpBtDL9v8z/GzfBfEXLQiQIihBZ2kVv3w/eD+zuYPIm8aonkThhTK2ZrlhlNfq+ftoCItJAnegumV2ozbZcczuf4yWyTIeaZTSWAjYshrwS+lHXlp6PQ8a/gHuasdjjhZqna+CqbqzgvJxSO6ZXCqHHzOUOCluA6Bq5d8TpN3pjtwwdJ5ZO2oQF0mMEMcFcURaaZgJojqqNC2P8PaELUERw52GPvWgVr8SfwasD4Oij3B6BlW+f+j7O6zMLB/bWpCKEaAhdtLAw7VChingtWyXHqCbm8mdBupJRCfuZke5v+3hBml9aF26kXyfXbB5WOZQvPNP4XR/mIdK7npAcsdF7CVcv4lv55bkmS50ys4Zhe+i4Rt354zy+9pAJZn6y77HsgRVwjFEiqkbAS1Ev47x68kn4ImD1DXys65c3BbCjOlhSB84vKGlYiWD/ZC990k5L/jAh9eERcdt7icP2W0iqXCHH6Wh2GIjgEJehczAHRuhF9MGDHslhb8OLr5YCqWJPm4kDF8TdVYFwvgvRcCLM/LFS0b0BXd7A7DMLDrLBl/PNor5vOlonE5uRLIGQcB4mHncTT9jfzXsbT3/Cch7ClBr+j"
+}
